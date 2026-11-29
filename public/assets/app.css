@@ -629,3 +629,6 @@ body.admin-tk .tk-saludo { margin-bottom: 16px; }
 .tk-ir-boton .tk-globito { position: absolute; top: 8px; right: 8px; background: var(--tk-mal); color: #fff; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 1px 7px; }
 @media (min-width: 1000px) { .tk-ir { grid-template-columns: repeat(6, 1fr); gap: 12px; } .tk-ir-boton { padding: 14px; } .tk-ir-boton b { font-size: 1rem; } .tk-ir-boton small { display: block; } }
 .tk-ir-seccion { margin-bottom: 18px; }
+body.tk .tk-ir-boton, body.tk .tk-ir-boton:hover { color: var(--tk-tinta, #0f172a); }
+body.tk .tk-ir-boton b { color: var(--tk-tinta, #0f172a); }
+body.tk .tk-ir-boton small { color: var(--tk-muy-suave, #64748b); }
