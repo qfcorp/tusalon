@@ -8,6 +8,11 @@
 if (usuario()) {
     redirigir('inicio');
 }
+// App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): la app no tiene registro de negocios ni pide demos (las cuentas las crea Tukán).
+// Ni el formulario ni el envío: va a Entrar.
+if (en_app_ios()) {
+    redirigir('login');
+}
 $errores = [];
 $enviado = !empty($_SESSION['demo_pedida']);
 unset($_SESSION['demo_pedida']);

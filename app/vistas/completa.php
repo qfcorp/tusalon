@@ -4,6 +4,7 @@
 $play = en_app_play();       // lo propio de Google Play (pagar con Google): solo en esa app
 $ios = en_app_ios();         // app de iPhone (regla 3.1.1 de Apple): solo información neutra, sin precios ni cómo pagar
 $tienda = $play || $ios;     // en cualquiera de las dos apps no salen los precios de Tukán ni los pagos por fuera
+if ($ios) { require __DIR__ . '/mi_plan_ios.php'; return; }   // iPhone (29 nov 2026): Mi plan neutro aparte, sin nada de lo de abajo
 $esDemo = $detalle['demo'];
 $wa = fn(string $texto) => 'https://wa.me/' . whatsapp_ventas() . '?text=' . rawurlencode($texto);
 $filas = ['mensual' => planes()->textoPeriodo('mensual'), 'semestral' => planes()->textoPeriodo('semestral'), 'anual' => planes()->textoPeriodo('anual')];

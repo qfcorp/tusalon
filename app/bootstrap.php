@@ -372,6 +372,18 @@ function en_app_tienda(): bool
 
 /** Mensaje neutro cuando desde la app de iPhone llega una acción de pago, cambio o cancelación del plan. */
 const TEXTO_NO_EN_APP = 'Esta acción no está disponible en la app.';
+/** (29 nov 2026) Pantallas del negocio de Tukán en el panel del súper usuario que no se abren en la app de iPhone (precios, demos, cobros). */
+const PAGINAS_NEGOCIO_IOS = ['admin_planes', 'admin_nuevo', 'admin_recarga_comprobante', 'admin_demo_correo'];
+/** (29 nov 2026) Estado de la cuenta en el panel del súper usuario dentro de la app de iPhone: en palabras neutras (sin «demo» ni «pagado»). */
+function estado_admin_ios(string $estado): string
+{
+    return ['prueba' => 'Activo', 'prueba_vencida' => 'Sin acceso', 'activo' => 'Activo', 'por_vencer' => 'Activo', 'vencido' => 'Sin acceso',
+            'suspendido' => 'Pausado', 'cancelado' => 'Cerrado'][$estado] ?? $estado;
+}
+/** (29 nov 2026) Ayuda en el iPhone: si la respuesta habla de precios, planes o cómo pagar/contratar Tukán, se cambia por la neutra. */
+const AYUDA_VENTA_IOS = '/\$\s?\d|\bUSD\b|d[oó]lares|precios? (del|de los|de tu) (plan|m[oó]dulo)|\bplanes\b|plan (B[aá]sico|Completo)|Mi plan|contrat|cotiz|suscrip|recarg|renov\w* (el|tu|su) plan|'
+    . 'Plux|Payphone|Google Play|pagos\.tukanec|wa\.me|366 ?2181|\bdemo\b|gratis|transferencia a Tuk|pag\w* (a|con) Tuk|TuFactura/iu';
+const AYUDA_NEUTRA_IOS = 'Esa información no está disponible en la app. Pregúntenos cómo hacer algo en TuSalón: citas, clientes, cobros, caja y más.';
 
 function marcar_app_play(): void
 {

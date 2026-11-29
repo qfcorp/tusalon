@@ -17,7 +17,8 @@ require_once dirname(__DIR__, 2) . '/src/TukanLegal.php';
 $pideTerminos = $esDuenoAqui && !$adminViendo && !TukanLegal::aceptado(db(), (string) $u['salon_id']);
 ?>
 <?php if ($diasPrueba !== null && $diasPrueba >= 0): ?>
-    <div class="tk-tira franja-prueba"><span>⏳ <strong>Demo: <?= $diasPrueba === 0 ? 'termina hoy' : "te quedan $diasPrueba " . ($diasPrueba === 1 ? 'día' : 'días') ?>.</strong></span>
+    <div class="tk-tira franja-prueba"><span>⏳ <strong><?= $ios ? 'Tu acceso ' . ($diasPrueba === 0 ? 'termina hoy' : "termina en $diasPrueba " . ($diasPrueba === 1 ? 'día' : 'días')) /* iPhone: sin «Demo» */
+        : 'Demo: ' . ($diasPrueba === 0 ? 'termina hoy' : "te quedan $diasPrueba " . ($diasPrueba === 1 ? 'día' : 'días')) ?>.</strong></span>
         <?php if (!$ios): ?><a class="tk-boton chico" href="<?= e(url('completa')) ?>">Contratar mi plan</a><?php endif; ?></div>
 <?php endif; ?>
 <?php if ($adminViendo): ?>

@@ -7,7 +7,7 @@ $titulos = [
 ];
 if (en_app_ios()) {   // app de iPhone (regla 3.1.1 de Apple): solo información neutra, sin decir dónde ni cómo pagar
     $titulos = [
-        'prueba_vencida' => ['Tu demo terminó', 'Tu periodo de prueba terminó. Tus datos están guardados.', ''],
+        'prueba_vencida' => ['Tu acceso terminó', 'Tus datos están guardados.', ''],
         'vencido'        => ['Tu plan venció', 'Tu plan estuvo activo hasta el ' . (!empty($u['activo_hasta']) ? (new DateTimeImmutable($u['activo_hasta']))->format('d/m/Y') : '—') . '. Tus datos están guardados.', ''],
         'suspendido'     => ['Tu cuenta está pausada', 'Tus datos están guardados.', ''],
         'cancelado'      => ['Tu cuenta está cerrada', 'Tus datos están guardados.', ''],

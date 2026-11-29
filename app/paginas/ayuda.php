@@ -18,6 +18,8 @@ if (es_post()) {
         $error = 'Espere un minuto antes de preguntar otra vez, por favor.';
     } else {
         $respuesta = Ia::ayuda(db(), $sid, $pregunta);
+        // App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): la Ayuda no contesta con precios, planes ni cómo pagar o contratar Tukán
+        if (en_app_ios() && preg_match(AYUDA_VENTA_IOS, (string) $respuesta['respuesta'])) $respuesta['respuesta'] = AYUDA_NEUTRA_IOS;
     }
 }
 vista('ayuda', compact('pregunta', 'respuesta', 'error'), 'Ayuda · TuSalón');

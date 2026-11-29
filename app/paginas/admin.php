@@ -1,4 +1,6 @@
 <?php
+// App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): el resumen trae ingresos, demos y recargas de Tukán; en la app se va a la lista
+if (en_app_ios()) redirigir('admin_salones');
 $panel = new TuSalon\PanelTukan(db());
 $r = $panel->resumen();
 $registro = $panel->registro(null, 12);

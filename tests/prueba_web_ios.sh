@@ -140,12 +140,13 @@ sin_venta "Mi plan (vencido)" "$TMP/pag.html"
 entrar "$EP" web; get "r=prueba_terminada" > /dev/null
 contiene "En la web sigue el WhatsApp para contratar" "$TMP/pag.html" 'wa\.me/'
 
-echo "8. Demo terminada: «Tu periodo de prueba terminó.» y nada más"
+echo "8. Demo terminada: «Tu acceso terminó» y nada más (sin «demo» ni «periodo de prueba»)"
 sql "UPDATE $TABLA SET prueba_hasta = CURRENT_DATE - 2 WHERE id = $SD" > /dev/null
 entrar "$ED" ios
 check "Prueba terminada abre" "200" "$(get "r=prueba_terminada")"
 sin_venta "Prueba terminada" "$TMP/pag.html"
-contiene "Dice que la prueba terminó" "$TMP/pag.html" "Tu periodo de prueba terminó."
+contiene "Dice que el acceso terminó" "$TMP/pag.html" "Tu acceso terminó"
+no_contiene "… sin «periodo de prueba»" "$TMP/pag.html" "periodo de prueba"
 
 echo "9. Módulo no incluido en el plan"
 EM="iphone.modulo$RANDOM@prueba.ec"
@@ -165,18 +166,20 @@ check "Desde el iPhone no se puede pedir (comprar) un módulo que no está en el
 entrar "$EM" web; get "r=$RUTA_MODULO" > /dev/null
 contiene "En la web sigue «$PEDIR»" "$TMP/pag.html" "$PEDIR"
 
-echo "10. Solicitar demo (registro) desde el iPhone, y la página de gracias"
+echo "10. Solicitar demo (registro) desde el iPhone: la app no registra negocios ni pide demos (las cuentas las crea Tukán)"
 BASE=$BASE0; JAR="$TMP/c_registro"; UA=$UA_IOS
-check "El formulario abre con ?app=ios" "200" "$(get "r=registro&app=ios")"
-sin_venta "Registro" "$TMP/pag.html"
+check "?r=registro&app=ios lleva a Entrar" "302 $BASE/?r=login" "$(curl -s -A "$UA" -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/?r=registro&app=ios")"
 check "Deja la cookie canal=ios" "1" "$(grep -c 'canal	ios' "$JAR")"
-N=$RANDOM
+get "r=login" > /dev/null
+sin_venta "Entrar" "$TMP/pag.html"
+no_contiene "Entrar no ofrece «Solicitar demo»" "$TMP/pag.html" 'Solicitar demo'
+no_contiene "… ni enlaza al registro" "$TMP/pag.html" 'r=registro'
+contiene "… y dice que la cuenta la da el salón" "$TMP/pag.html" 'Pídesela al dueño o al administrador'
+N=$RANDOM; C0=$(sql "SELECT count(*) FROM pedidos_demo")
 r=$(post "r=registro" --data-urlencode "nombre=Ana iPhone" --data-urlencode "nombre_comercial=$NEGOCIO iPhone $N" -d celular=0991234567 \
     --data-urlencode "direccion=Av. Amazonas N34-12" -d ciudad=Quito -d "email=iphone.registro$N@prueba.ec")
-check "Pedido completo: página de gracias" "302 $BASE/?r=registro" "$r"
-get "r=registro" > /dev/null
-contiene "Es la página de gracias" "$TMP/pag.html" "data-gracias"
-sin_venta "Registro (gracias)" "$TMP/pag.html"
+check "Enviar el formulario desde el iPhone tampoco: va a Entrar" "302 $BASE/?r=login" "$r"
+check "… y no se guardó ningún pedido de demo" "$C0" "$(sql "SELECT count(*) FROM pedidos_demo")"
 JAR="$TMP/c_registro_web"; UA=$UA_WEB; N=$RANDOM
 post "r=registro" --data-urlencode "nombre=Ana Web" --data-urlencode "nombre_comercial=$NEGOCIO Web $N" -d celular=0991234567 \
     --data-urlencode "direccion=Av. Amazonas N34-12" -d ciudad=Quito -d "email=web.registro$N@prueba.ec" > /dev/null

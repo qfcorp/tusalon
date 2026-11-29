@@ -45,6 +45,14 @@ $deAdmin = ['admin', 'admin_salones', 'admin_salon', 'admin_nuevo', 'admin_plane
 $publicas[] = 'admin_entrar';
 
 $ruta = (string) ($_GET['r'] ?? 'inicio');
+// App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): las pantallas del negocio de Tukán en el panel del súper usuario (planes y precios,
+// nueva demo, recargas de IA, correo de la demo) no se abren dentro de la app; el resto del panel sí, sin precios (ver PAGINAS_NEGOCIO_IOS).
+if (en_app_ios() && in_array($ruta, PAGINAS_NEGOCIO_IOS, true)) {
+    http_response_code(403);
+    if (superadmin()) vista_admin('error', ['mensaje' => 'Esta pantalla no está disponible en la app.'], 'Panel Tukán');
+    else vista('error', ['mensaje' => 'Esta pantalla no está disponible en la app.'], 'TuSalón');
+    exit;
+}
 if (in_array($ruta, $deAdmin, true) && !superadmin()) {
     redirigir('admin_entrar');
 }

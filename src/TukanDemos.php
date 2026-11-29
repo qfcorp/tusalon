@@ -86,7 +86,7 @@ final class TukanDemos
     /** Manda un PDF de docs/ (público, sin sesión) con un nombre claro. Si no existe: 404. Termina el pedido. */
     public static function servirPdf(string $archivo): never
     {
-        if (!is_file($archivo) || !is_readable($archivo)) {
+        if (self::ios() || !is_file($archivo) || !is_readable($archivo)) {   // iPhone: el manual trae precios de Tukán
             http_response_code(404);
             header('Content-Type: text/plain; charset=utf-8');
             exit('No disponible.');
@@ -103,6 +103,7 @@ final class TukanDemos
     /** Los dos botones: «Descargar el manual» y «Descargar los primeros pasos» (el segundo solo si el programa tiene esa guía). */
     public static function botones(bool $hayPrimerosPasos = true): string
     {
+        if (self::ios()) return '';
         return '<div class="acciones"><a class="boton boton-chico" href="/manual.pdf" download>Descargar el manual</a>'
             . ($hayPrimerosPasos ? '<a class="boton boton-claro boton-chico" href="/primeros_pasos.pdf" download>Descargar los primeros pasos</a>' : '') . '</div>';
     }
@@ -110,6 +111,7 @@ final class TukanDemos
     /** Tarjeta del inicio mientras la cuenta es demo: «Tu demo dura hasta el dd/mm. Descarga el manual y la guía de primeros pasos». */
     public static function tarjetaDemo(?string $hasta, bool $hayPrimerosPasos = true): string
     {
+        if (self::ios()) return '';
         $t = $hasta ? strtotime(substr($hasta, 0, 10)) : false;
         return '<section class="bloque" id="tarjeta-demo" role="status"><p style="margin:0 0 10px"><strong>' . ($t ? 'Tu demo dura hasta el ' . date('d/m', $t) . '.' : 'Estás en una demo.')
             . '</strong> Descarga el manual y la guía de primeros pasos.</p>' . self::botones($hayPrimerosPasos) . '</section>';
@@ -118,7 +120,14 @@ final class TukanDemos
     /** Bloque de Ayuda (para todos): manual y primeros pasos. $usted = trato de «usted». */
     public static function ayuda(bool $usted = false, bool $hayPrimerosPasos = true): string
     {
+        if (self::ios()) return '';
         return '<section class="bloque" id="descargas-ayuda"><h2>Manual y primeros pasos</h2><p>' . ($usted ? 'Descargue' : 'Descarga') . ' el manual completo y la guía de primeros pasos en PDF.</p>'
             . self::botones($hayPrimerosPasos) . '</section>';
+    }
+
+    /** (29 nov 2026) ¿Dentro de la app de iPhone? (en_app_ios(): «TukanIOS» o la cookie canal=ios). Ahí los PDF (traen precios de Tukán) no se dan. */
+    private static function ios(): bool
+    {
+        return function_exists('en_app_ios') && en_app_ios();
     }
 }

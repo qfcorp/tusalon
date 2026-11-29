@@ -5,6 +5,10 @@
  */
 function tk_menu_admin(): array
 {
+    if (en_app_ios()) {   // App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): sin Inicio (ingresos y demos), Nueva demo ni Planes y precios
+        return [['Clientes', [['admin_salones', 'Salones', '🏢', 'Todos los clientes y entrar a su panel']]],
+                ['Ajustes', [['admin_faq', 'Preguntas frecuentes (IA)', '🤖', 'Preguntas frecuentes del asistente de ayuda']]]];
+    }
     return [
         ['Principal', [['admin', 'Inicio', '🏠', 'Cifras y pedidos de demo']]],
         ['Clientes', [['admin_salones', 'Salones', '🏢', 'Todos los clientes: plan, módulos y entrar a su panel'], ['admin_nuevo', 'Nueva demo', '➕', 'Crear una demo para un cliente']]],

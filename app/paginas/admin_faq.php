@@ -47,4 +47,7 @@ if (isset($_GET['editar'])) $editar = $faq->obtener((int) $_GET['editar']);
 $lista = $faq->listar($filtro);
 $resumen = $faq->resumen();
 $estadoIa = tukan_ia_estado();
+// App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): sin las preguntas que hablan de precios, planes o cómo pagar o contratar Tukán
+if (en_app_ios() && $editar && preg_match(AYUDA_VENTA_IOS, (string) ($editar['pregunta'] ?? '') . ' ' . (string) ($editar['respuesta'] ?? ''))) $editar = null;
+if (en_app_ios()) $lista = array_values(array_filter($lista, fn($f) => !preg_match(AYUDA_VENTA_IOS, (string) ($f['pregunta'] ?? '') . ' ' . (string) ($f['respuesta'] ?? ''))));
 vista_admin('admin_faq', compact('lista', 'resumen', 'filtro', 'editar', 'estadoIa'), 'Preguntas frecuentes (IA) · Panel Tukán');

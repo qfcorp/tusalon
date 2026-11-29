@@ -9,6 +9,11 @@ use TuSalon\FacturaTukan;
 $sid = (int) $u['salon_id'];
 $activo = FacturaTukan::activo($sid);
 $admin = es_dueno_o_admin($u);
+if (!$activo && en_app_ios()) {   // iPhone (regla 3.1.1 de Apple): TuFactura es otro producto de Tukán; sin anunciarlo ni decir cómo tenerlo
+    vista('tufactura', ['html' => '<section class="tk-tarjeta bloque" data-tufactura-ios><h2>🧾 Factura electrónica</h2><p>La factura electrónica no está activa en esta cuenta.</p></section>'],
+          'Factura electrónica · ' . FacturaTukan::PROGRAMA);
+    return;
+}
 if (!$activo) {
     vista('tufactura', ['html' => (new \TukanFactura(db(), 'solo-para-mostrar-la-pagina', FacturaTukan::PROGRAMA))->pantalla($sid, ['modulo' => false, 'programa' => FacturaTukan::PROGRAMA, 'sin_compras' => en_app_tienda(),
         'pedir' => $admin ? url('completa', ['modulo' => \TukanFactura::MODULO]) : null])], 'Factura electrónica · ' . FacturaTukan::PROGRAMA);

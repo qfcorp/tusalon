@@ -7,6 +7,8 @@ declare(strict_types=1);
  * con la dueña revisor.google@tukanec.com (src/DemoGoogle.php). No toca ningún salón real.
  *
  *   Crear (o volver a crear con fechas de hoy y contraseña nueva):  sudo -u www-data php /var/www/tusalon/deploy/demo_google.php crear
+ *   Con una contraseña fija (8 letras o más, la misma en todas las apps; no se imprime):
+ *       sudo -u www-data env REVISOR_CLAVE=... php /var/www/tusalon/deploy/demo_google.php crear
  *   Borrar (cuando Google ya aprobó la app):                        sudo -u www-data php /var/www/tusalon/deploy/demo_google.php borrar
  * La contraseña sale UNA sola vez: cópiala en Play Console -> Contenido de la app -> Acceso a la app.
  * Los mensajes van sin tildes a propósito (se leen bien por SSH desde el celular).
@@ -31,10 +33,14 @@ try {
         $r = $demo->crear();
         echo "\nListo: SALON DE EJEMPLO TUKAN (N. {$r['salon_id']}) con {$r['clientes']} clientes y {$r['citas']} citas de ejemplo.\n";
         echo "Datos inventados, sin pagos de suscripcion. No toca ningun salon real.\n";
-        echo "\nCopia esto en Google Play Console -> Contenido de la app -> Acceso a la app:\n";
+        echo "\nCopia esto en Google Play Console (Contenido de la app -> Acceso a la app) y en App Store Connect (Informacion para la revision):\n";
         echo "  Usuario:    " . DemoGoogle::CORREO . "\n";
-        echo "  Contrasena: " . $r['clave'] . "\n";
-        echo "\n(La contrasena no se guarda en ningun lado: si la pierdes, corre otra vez 'crear'.)\n";
+        if (strlen((string) getenv('REVISOR_CLAVE')) >= 8) {   // (29 nov 2026) la clave fija de REVISOR_CLAVE no se imprime
+            echo "  Contrasena: la que pusiste en REVISOR_CLAVE (no se muestra)\n";
+        } else {
+            echo "  Contrasena: " . $r['clave'] . "\n";
+            echo "\n(La contrasena no se guarda en ningun lado: si la pierdes, corre otra vez 'crear'.)\n";
+        }
         echo "Pruebala entrando en " . (getenv('TUSALON_URL') ?: 'https://tusalon.tukanec.com') . "\n\n";
         exit(0);
     }
