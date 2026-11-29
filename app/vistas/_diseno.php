@@ -91,7 +91,7 @@ $iniciales = 'Ts';
 <meta name="apple-mobile-web-app-title" content="TuSalón">
 <title><?= e($titulo) ?></title>
 <link rel="stylesheet" href="/assets/tukan-ui.css?v=1">
-<link rel="stylesheet" href="/assets/app.css?v=15">
+<link rel="stylesheet" href="/assets/app.css?v=16">
 <style>:root{ --tk-color:#DB2967; --tk-color-claro:#E7719A; --tk-color-texto:#ffffff; }</style>
 </head>
 <body class="tk <?= $u ? 'con-sesion' : 'sin-sesion' ?><?= en_app_ios() ? ' tukan-ios' : '' ?>">

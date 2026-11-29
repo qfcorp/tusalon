@@ -2,11 +2,11 @@
 use TuSalon\{PanelTukan, WhatsApp};
 $wa = fn(array $s, string $msg) => WhatsApp::enlace($s['telefono'], $msg);
 ?>
-<div class="cabecera">
-    <div><h1>Hola, <?= e(explode(' ', $admin['nombre'])[0]) ?></h1>
-        <p>Así va TuSalón hoy, <?= date('d/m/Y') ?>.</p></div>
-    <a class="boton" href="<?= e(url('admin_nuevo')) ?>">+ Nueva demo</a>
-</div>
+<?php require_once __DIR__ . '/../menu_admin.php'; ?>
+<div class="tk-saludo"><h1>👋 Hola, <?= e(explode(' ', $admin['nombre'])[0]) ?></h1>
+    <p>Así va TuSalón hoy, <?= date('d/m/Y') ?>. Toque un botón para entrar a cada sección.</p></div>
+
+<?= tk_botones_ir(tk_menu_admin(), ['admin_nuevo' => isset($demos) ? count($demos) : 0], 'admin') ?>
 
 <?php if ($demos): ?>
 <section class="bloque" id="pedidos-demo">

@@ -37,3 +37,7 @@ las reglas propias de TuSalón van al final de `public/assets/app.css`, sección
 4. **Cifras**: Entró a la caja hoy · Citas por atender (y atendidas) · Solicitudes por aceptar · Ganancia del local hoy (no para recepción).
 5. **Tarjetas**: 📅 Próximas citas (con WhatsApp) · 🔔 Pendientes de hoy (comprobantes de anticipo, productos que se acaban, citas de mañana por recordar, cumpleaños) · 💼 Tu día como dueño (no para recepción).
 6. **Accesos rápidos**: Nueva cita, Cobrar, Agenda, Clientes, Caja del día y Asistente IA (con su módulo).
+
+## Panel Tukán (superadministrador) con el kit (29 nov 2026, pedido de Dimitry)
+- `app/vistas/_admin.php` usa el kit común: barra de color (logo «Tk», «Panel Tukán · TuSalón · Superadministrador», usuario, chip «Súper», Salir y «← Panel Tukán» si vino del central), menú lateral con emojis y secciones (☰ en celular). Ya NO hay menú de texto en una fila.
+- El menú se define una sola vez en `tk_menu_admin()` (`app/menu_admin.php`) y alimenta el menú lateral y los botones grandes «Ir a» del Inicio del súper (`tk_botones_ir()`: 3 columnas en celular, 6 en escritorio; estilos al final de `app.css`). El kit no se tocó.
