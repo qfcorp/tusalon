@@ -160,3 +160,6 @@ TUSALON_DB_NAME=tusalon_prueba TUSALON_DB_USER=tusalon TUSALON_DB_PASS=prueba ph
 PGPASSWORD=prueba bash tests/run_web.sh central
 ```
 Las pruebas de siempre se pueden seguir corriendo a mano como antes (`php tests/run_tests.php` y `bash tests/prueba_web.sh` con el sitio corriendo).
+
+## App de iPhone: revisión estricta (29 nov 2026)
+En la app de iPhone (`?app=ios`, «TukanIOS») no se ve nada para pagar o contratar Tukán, no hay registro de negocios ni PDF del manual, el menú tiene «Borrar mi cuenta» y el súper usuario ve un panel reducido. Prueba: `bash tests/run_web.sh iphone` (`tests/prueba_app_iphone.sh`). Detalle en `docs/GOOGLE_PLAY.md`.

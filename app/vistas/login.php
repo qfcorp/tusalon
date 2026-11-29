@@ -24,5 +24,9 @@
     <?php endif; ?>
     <button class="tk-boton boton boton-ancho" type="submit">Entrar</button>
 </form>
+<?php if (en_app_ios()): /* iPhone (Apple 3.1.1): la app no registra negocios ni pide demos; las cuentas las crea Tukán */ ?>
+<p class="suave">¿No tienes cuenta? Pídesela al dueño o al administrador de tu salón.</p>
+<?php else: ?>
 <p>¿Todavía no tienes cuenta? <a href="<?= e(url('registro')) ?>">Solicitar demo</a></p>
+<?php endif; ?>
 <p><small><a href="https://tukansoftware.com/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> · <a href="<?= e(url('privacidad')) ?>">Política de privacidad</a></small></p>

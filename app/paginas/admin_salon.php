@@ -43,6 +43,8 @@ if (es_post()) {
     verificar_csrf();
     $accion = (string) ($_POST['accion'] ?? '');
     try {
+        // App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): solo la nueva contraseña del dueño (nada de pagos, plan, demo, módulos ni IA)
+        if (en_app_ios() && $accion !== 'clave') throw new RuntimeException(TEXTO_NO_EN_APP);
         switch ($accion) {
             case 'pago':
                 $r = $panel->registrarPago($id, $_POST);   // la misma lógica que usa el Panel Tukán Central
@@ -149,5 +151,9 @@ $modHistorial = modulos()->historial($id, 10);
 $modPedidos = modulos()->pedidos($id);
 $iaInfo = ['tope' => TuSalon\Ia::tope(db(), $id), 'propio' => TuSalon\Ia::topePropio(db(), $id), 'modulo' => TuSalon\Ia::conModulo(db(), $id),
            'gasto' => TuSalon\Ia::gastoMes(db(), $id)];
+if (en_app_ios()) {   // iPhone: ficha neutra (app/vistas/admin_salon_ios.php)
+    vista_admin('admin_salon_ios', compact('salon', 'claveNueva'), $salon['nombre'] . ' · Panel Tukán');
+    return;
+}
 vista_admin('admin_salon', compact('correoDemo', 'iaInfo', 'salon', 'pagos', 'registro', 'listaPlanes', 'cotizaciones', 'inicioSugerido', 'claveNueva', 'modDetalle', 'modHistorial', 'modPedidos'),
             $salon['nombre'] . ' · Panel Tukán');

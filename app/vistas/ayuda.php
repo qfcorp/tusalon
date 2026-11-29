@@ -18,7 +18,11 @@
     <section class="tk-tarjeta bloque" data-respuesta-ayuda aria-live="polite">
         <h2>Respuesta</h2>
         <div class="respuesta-ayuda"><?= \TuSalon\Ia::html((string) $respuesta['respuesta']) ?></div>
+        <?php if (en_app_ios()): /* iPhone (Apple 3.1.1): sin el WhatsApp de Tukán (es el de ventas) */ ?>
+        <p class="suave" style="margin-top:12px">¿Le sirvió? Si no, escríbanos a <a href="mailto:info@tukansoftware.com">info@tukansoftware.com</a>.</p>
+        <?php else: ?>
         <p class="suave" style="margin-top:12px">¿Le sirvió? Si no, escríbanos por WhatsApp <a href="https://wa.me/593983662181" target="_blank" rel="noopener">098 366 2181</a>.</p>
+        <?php endif; ?>
     </section>
 <?php endif; ?>
 <?= TukanDemos::ayuda(true) /* manual y primeros pasos en PDF, para todos */ ?>

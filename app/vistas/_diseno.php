@@ -63,7 +63,7 @@ if ($u) {
         $grupos['Dinero'] = array_values(array_filter([
             modulo('reportes') ? ['reporte', '📈', 'Reporte del mes'] : null,
             modulo('gastos_sri') ? ['gastos', '🧾', 'Gastos y facturas'] : null,
-            ['tufactura', '🧾', 'Factura electrónica'],
+            modulo('facturacion') || !en_app_ios() ? ['tufactura', '🧾', 'Factura electrónica'] : null,   // iPhone: solo si ya la tiene
         ]));
         $grupos['Configuración'] = array_values(array_filter([
             ['servicios', '✂️', 'Servicios y precios'],
@@ -100,7 +100,7 @@ $iniciales = 'Ts';
     <div style="display:flex;align-items:center;gap:10px;min-width:0">
         <button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false">☰</button>
         <a class="tk-marca" href="<?= e(url(es_peluquero($u) ? 'mi_portal' : 'inicio')) ?>"><span class="tk-logo" aria-hidden="true"><?= $iniciales ?></span>
-            <span><b><?= e($u['salon']) ?></b><small>TuSalón · <?= $u['estado'] === 'prueba' ? 'Demo' : 'Plan ' . e(modulos()->planes()[$u['plan_codigo']]['nombre'] ?? $u['plan_codigo']) ?></small></span></a>
+            <span><b><?= e($u['salon']) ?></b><small>TuSalón<?php if (!en_app_ios()): /* iPhone (Apple 3.1.1): sin el plan ni «Demo» */ ?> · <?= $u['estado'] === 'prueba' ? 'Demo' : 'Plan ' . e(modulos()->planes()[$u['plan_codigo']]['nombre'] ?? $u['plan_codigo']) ?><?php endif; ?></small></span></a>
     </div>
     <div class="tk-usuario"><span class="tk-nombre">👤 <?= e($u['nombre']) ?></span><span class="tk-rol"><?= e($roles[$u['rol']] ?? $u['rol']) ?></span><a class="tk-salir" href="<?= e(url('salir')) ?>">Salir</a></div>
 </header>
@@ -114,7 +114,7 @@ $iniciales = 'Ts';
             <?php endforeach; ?>
         <?php endforeach; ?>
         <a href="<?= e(url('salir')) ?>"><span class="tk-ico" aria-hidden="true">🚪</span> Cerrar sesión</a>
-        <p class="pie-legal tk-menu-legal"><?= TukanLegal::enlaces(url('privacidad')) ?></p>
+        <p class="pie-legal tk-menu-legal"><?= TukanLegal::enlaces(url('privacidad')) ?><?php if (en_app_ios()): /* Apple (5.1.1): pedir borrar la cuenta desde la app */ ?> · <a href="<?= e(url('privacidad')) ?>#borrar-cuenta" data-borrar-cuenta>Borrar mi cuenta</a><?php endif; ?></p>
     </nav>
     <div class="tk-fondo-menu"></div>
     <main class="tk-contenido" id="contenido">

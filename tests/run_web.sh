@@ -7,7 +7,7 @@
 #   tests/prueba_web_modulos.sh (Anexo B: módulos y "todo se pide demo") y tests/prueba_web_ia.sh (IA de Tukán y correo de la demo, con la
 #   API de Anthropic y el SMTP de mentira de tests/falsos/), tests/prueba_web_google_play.sh (cuenta del revisor de Google, modo app
 #   sin pagos por fuera y assetlinks). Con CAPTURAS=<carpeta> también saca las capturas.
-# Uso: PGPASSWORD=prueba bash tests/run_web.sh            (o: bash tests/run_web.sh central  para solo el conector; super = solo el ingreso del super usuario por el login; pago = solo pagar el plan con tarjeta; ios = solo la app de iPhone)
+# Uso: PGPASSWORD=prueba bash tests/run_web.sh            (o: bash tests/run_web.sh central  para solo el conector; super = solo el ingreso del super usuario por el login; pago = solo pagar el plan con tarjeta; ios = solo la app de iPhone; iphone = revisión estricta de todas las pantallas para la App Store)
 # Requiere PostgreSQL local con el usuario tusalon (clave prueba) que pueda crear bases.
 # Variables opcionales: DB (base de prueba, se borra), PUERTO (sitio principal, 8099), PUERTO_SIM, PUERTO_APAGADA, PUERTO_IA, PUERTO_SMTP y
 # (prueba_web_central.sh) PUERTO_SIN, PUERTO_SOLO y PUERTO_CON (si no, puertos libres al azar; fíjalos si otros procesos comparten la máquina).
@@ -95,6 +95,12 @@ if [ "${1:-}" = "ios" ]; then   # solo la app de iPhone (sin precios ni pagos de
   [ "$FALLO" -eq 0 ] && echo "TODO BIEN" || echo "HAY FALLAS"
   exit "$FALLO"
 fi
+if [ "${1:-}" = "iphone" ]; then   # solo la revisión estricta de la app de iPhone (App Store): todas las pantallas con TukanIOS y sin él
+  echo "==================== prueba_app_iphone ===================="
+  PUERTO=${PUERTO_IPHONE:-$(puerto_libre)} bash tests/prueba_app_iphone.sh || FALLO=1
+  [ "$FALLO" -eq 0 ] && echo "TODO BIEN" || echo "HAY FALLAS"
+  exit "$FALLO"
+fi
 if [ "${1:-}" = "pago" ]; then   # solo pagar el plan con tarjeta desde Mi plan
   echo "==================== prueba_web_pago_plan ===================="
   bash tests/prueba_web_pago_plan.sh || FALLO=1
@@ -147,6 +153,8 @@ if [ "${1:-}" != "central" ]; then
   bash tests/prueba_web_pago_plan.sh || FALLO=1
   echo; echo "==================== prueba_web_ios (app de iPhone: sin precios ni pagos de Tukán, regla 3.1.1 de Apple; sin TukanIOS todo igual) ===================="
   bash tests/prueba_web_ios.sh || FALLO=1
+  echo; echo "==================== prueba_app_iphone (App Store: TODAS las pantallas con TukanIOS y sin él, cuenta del revisor con REVISOR_CLAVE) ===================="
+  PUERTO=${PUERTO_IPHONE:-$(puerto_libre)} bash tests/prueba_app_iphone.sh || FALLO=1
 fi
 echo; echo "==================== prueba_web_tufactura (factura electrónica con TuFactura) ===================="
 bash tests/prueba_web_tufactura.sh || FALLO=1
