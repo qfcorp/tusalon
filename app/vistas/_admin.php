@@ -17,12 +17,12 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuSalon\TukanCentral::c
 <meta name="robots" content="noindex">
 <title><?= e($titulo) ?></title>
 <link rel="stylesheet" href="/assets/tukan-ui.css?v=1">
-<link rel="stylesheet" href="/assets/app.css?v=16">
+<link rel="stylesheet" href="/assets/app.css?v=17">
 <style>:root{ --tk-color:#DB2967; --tk-color-claro:#E7719A; --tk-color-texto:#ffffff; }</style>
 </head>
 <body class="tk admin-tk <?= $admin ? 'con-sesion' : 'sin-sesion tk-sin-menu' ?>">
 <header class="tk-arriba no-imprimir">
-    <div class="tk-arriba-izq">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
         <?php if ($admin): ?><button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="tk-menu">☰</button><?php endif; ?>
         <a class="tk-marca" href="<?= e(url($admin ? 'admin' : 'login')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
             <span><b>Panel Tukán</b><small>TuSalón · Superadministrador</small></span></a>
