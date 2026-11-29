@@ -211,6 +211,28 @@ check "Misma operación con otros datos: 409 conflicto" "409 conflicto" "$(c96_c
 check "Ninguna cuenta nueva" "1" "$(sql "SELECT count(*) FROM salones WHERE id >= $ND")"
 check "La respuesta guardada no tiene la clave" "0" "$(sql "SELECT count(*) FROM tukan_central_operaciones WHERE respuesta LIKE '%$CLAVE%'")"
 
+echo "4b. consultar_agenda_dia (bot de soporte): solo lee y devuelve textos de WhatsApp"
+sql "INSERT INTO profesionales (salon_id, nombre, tipo) VALUES ($NG, 'Profe Web', 'empleado')" > /dev/null
+PW=$(sql "SELECT id FROM profesionales WHERE salon_id=$NG AND nombre='Profe Web'")
+sql "INSERT INTO servicios (salon_id, nombre, precio) VALUES ($NG, 'Corte Web', 12)" > /dev/null
+SW=$(sql "SELECT id FROM servicios WHERE salon_id=$NG AND nombre='Corte Web'")
+CW=$(sql "INSERT INTO citas (salon_id, profesional_id, inicio, fin, estado) VALUES ($NG, $PW, CURRENT_DATE + time '10:00', CURRENT_DATE + time '10:30', 'reservada') RETURNING id" | head -1)
+sql "INSERT INTO cita_servicios (cita_id, servicio_id, precio) VALUES ($CW, $SW, 12)" > /dev/null
+FOTO_ANTES=$(sql "SELECT (SELECT count(*) FROM citas)||'|'||(SELECT count(*) FROM registro_admin)||'|'||(SELECT count(*) FROM suscripciones)||'|'||(SELECT count(*) FROM salones)")
+r=$(c96_ej consultar_agenda_dia '{}' "$NG")
+check "consultar_agenda_dia: 200 sin cambios" "200 true" "$r $(c96_json sin_cambios)"
+c96_txt "… la cita sale en el texto de WhatsApp" "$(c96_json resultado.mensajes)" "Corte Web"
+check "… 1 cita y mensajes ≤ 3500 letras" "1 1" "$(c96_json resultado.total) $(php -r 'echo count(array_filter(json_decode(file_get_contents($argv[1]), true)["resultado"]["mensajes"], fn($m) => mb_strlen($m) <= 3500));' "$TMP/c96.out")"
+r=$(c96_ej consultar_agenda_dia '{"fecha":"2030-01-01"}' "$NG")
+c96_txt "Día sin citas: «No hay citas»" "$(c96_json resultado.mensajes)" "No hay citas"
+r=$(c96_ej consultar_agenda_dia '{"fecha":"hoy"}' "$NG")
+check "Fecha mala: 422 datos.fecha" "422 datos.fecha" "$r $(c96_json campo)"
+r=$(c96_ej consultar_agenda_dia '{}' "$N7")
+check "Otro salón no ve las citas del primero" "0" "$(c96_json resultado.total)"
+r=$(c96_ej consultar_cosas_raras '{}' "$NG")
+check "Operación desconocida: 403 no_permitido" "403 no_permitido" "$(c96_cod "$r")"
+check "No cambió nada en la base (ni registro_admin)" "$FOTO_ANTES" "$(sql "SELECT (SELECT count(*) FROM citas)||'|'||(SELECT count(*) FROM registro_admin)||'|'||(SELECT count(*) FROM suscripciones)||'|'||(SELECT count(*) FROM salones)")"
+
 echo "5. registrar_pago sin duplicar y extender_prueba de quien paga"
 OPP=$(php -r 'echo bin2hex(random_bytes(16));')
 PAGO='{"plan":"completa","periodo":"mensual","monto":35.0,"metodo":"transferencia","fecha":"'"$(date -d '-1 day' +%F)"'","nota":"Pichincha 777"}'

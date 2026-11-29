@@ -27,6 +27,8 @@ use Throwable;
  */
 final class TukanCentralV2
 {
+    use TukanCentralLectura;   // (29 nov 2026) consultar_agenda_dia: solo lectura, textos de WhatsApp
+
     public const PROTOCOLO = 2;
     public const REVISION = 3;   // 2: Anexo A (pausar, papelera) · 3: Anexo B (módulos) y pedidos de demo
     public const MAX_CUERPO = 65536;
@@ -38,7 +40,8 @@ final class TukanCentralV2
     public const ACCIONES = ['capacidades', 'clientes', 'cliente', 'cotizar', 'planes', 'solicitudes', 'solicitud', 'finanzas', 'ejecutar', 'modulos', 'ia_uso'];
     public const OPERACIONES = ['crear_demo', 'extender_prueba', 'registrar_pago', 'anular_pago', 'suspender', 'reactivar', 'cancelar',
                                 'cambiar_plan', 'nueva_clave_dueno', 'nota_interna', 'atender_solicitud', 'guardar_plan',
-                                'pausar', 'borrar_cliente', 'restaurar_cliente', 'cambiar_modulos', 'guardar_modulos', 'ia_tope'];
+                                'pausar', 'borrar_cliente', 'restaurar_cliente', 'cambiar_modulos', 'guardar_modulos', 'ia_tope',
+                                'consultar_agenda_dia'];   // (29 nov 2026, bot de soporte) solo lectura: ver TukanCentralLectura
     /** Operaciones que se pueden pedir sobre un salón que está en la papelera. */
     public const OPERACIONES_PAPELERA = ['restaurar_cliente', 'borrar_cliente'];
     public const TIPOS_SOLICITUD = ['demo_pedida', 'cambio_modulos', 'pago_automatico', 'seguimiento_prueba', 'renovacion', 'dominio_gratis'];
@@ -1165,9 +1168,11 @@ final class TukanCentralV2
             }
             $r = $this->operar($accion, $id, $datos, $p);
             $id = $r['cliente_id'] ?? $id;
-            $this->db->prepare('INSERT INTO registro_admin (admin_id, salon_id, accion) VALUES (?, ?, ?)')
-                     ->execute([$adminId, $id, mb_substr('Panel Tukán Central · ' . $r['auditoria'] . (!empty($r['sin_cambios']) ? ' (sin cambios)' : '')
-                                                         . ' (op ' . substr($op, 0, 8) . ')', 0, 300)]);
+            if (empty($r['solo_lectura'])) {   // las consultas del bot de soporte no escriben nada, ni en la auditoría
+                $this->db->prepare('INSERT INTO registro_admin (admin_id, salon_id, accion) VALUES (?, ?, ?)')
+                         ->execute([$adminId, $id, mb_substr('Panel Tukán Central · ' . $r['auditoria'] . (!empty($r['sin_cambios']) ? ' (sin cambios)' : '')
+                                                             . ' (op ' . substr($op, 0, 8) . ')', 0, 300)]);
+            }
             $this->olvidar();
             $fila = $id ? $this->fila($id) : null;
             $json = $this->sobre('ejecutar') + [
@@ -1258,6 +1263,7 @@ final class TukanCentralV2
                 'cambiar_modulos' => $this->opCambiarModulos($id, $d, $p),
                 'guardar_modulos' => $this->opGuardarModulos($d),
                 'ia_tope' => $this->opIaTope($id, $d),
+                'consultar_agenda_dia' => $this->opConsultarAgendaDia($id, $d),   // SOLO LEE
             };
         } catch (TukanCentralError | PDOException $e) {
             throw $e;

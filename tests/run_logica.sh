@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Corre las pruebas de lógica de TuSalón (tests/run_tests.php, tests/prueba_central.php, tests/prueba_central_v2.php y
+# Corre las pruebas de lógica de TuSalón (tests/run_tests.php, tests/prueba_central.php, tests/prueba_central_v2.php, tests/prueba_central_lectura.php y
 # tests/prueba_gastos_recepcion.php, tests/prueba_papelera.php, tests/prueba_modulos.php, tests/prueba_administradores.php, tests/prueba_ia.php y tests/prueba_google_play.php) con Telegram y el SRI simulados
 # (prueba_ia levanta sola la API de Anthropic y el SMTP de mentira de tests/falsos/ en puertos libres y los apaga al terminar).
 # Uso: bash tests/run_logica.sh
@@ -27,6 +27,9 @@ php tests/prueba_central.php || FALLO=1
 echo
 echo "==================== prueba_central_v2 ===================="
 php tests/prueba_central_v2.php || FALLO=1
+echo
+echo "==================== prueba_central_lectura (operaciones de solo lectura del bot de soporte: consultar_agenda_dia) ===================="
+php tests/prueba_central_lectura.php || FALLO=1
 echo
 echo "==================== prueba_super_login (el super usuario entra por el login normal: verificarSuper contra un Panel simulado) ===================="
 php tests/prueba_super_login.php || FALLO=1

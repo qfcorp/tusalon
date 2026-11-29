@@ -1,6 +1,14 @@
 # Bloc de notas — TuSalón (software de peluquerías y barberías, marca Tukán)
 
-Última actualización: 25 de noviembre de 2026
+Última actualización: 29 de noviembre de 2026
+
+## 29 nov 2026 — Conector con el Panel Tukán Central: consulta de SOLO LECTURA para el bot de soporte (agenda del día)
+- Nueva operación de «ejecutar» (firmada v2 como las demás, con `cliente_id`): **`consultar_agenda_dia`** (datos: `fecha` opcional AAAA-MM-DD, por defecto hoy). Usa `Agenda::delDia`: citas del día con cliente, servicios, profesional, estado y precio; las canceladas/rechazadas no salen en la lista pero se cuentan («1 cancelada»).
+- Devuelve `resultado.mensajes` = lista de textos listos para WhatsApp (cada uno de 3500 letras o menos, máximo 6, español, emojis simples; si no caben dice «…y N más»), `total`, `citas` (lista estructurada) y `total_servicios`. Sin citas: «No hay citas agendadas para hoy / ese día». Fecha mala: 422 `datos.fecha`.
+- **No escribe nada**: ni en las tablas del salón ni en `registro_admin` (`TukanCentralV2::ejecutar` salta la auditoría cuando la operación devuelve `solo_lectura`); solo queda la fila de idempotencia en `tukan_central_operaciones`. Solo ve el salón del `cliente_id`.
+- Archivos: `src/TukanCentralLectura.php` (trait nuevo, usado por `TukanCentralV2`), `src/TukanCentralV2.php` (lista `OPERACIONES`, caso en `operar` y salto de la auditoría).
+- Pruebas: `tests/prueba_central_lectura.php` (24, en `run_logica.sh`: mensajes ≤ 3500, 400 citas caben en ≤ 6 mensajes, fecha, salón vacío, acotado, operación desconocida 403, cliente 404, firma 401, repetida, ninguna tabla cambia ni `registro_admin`, `nota_interna` sigue escribiendo) y sección 4b en `tests/prueba_web_central_v2.sh` (8, por HTTP, en `run_web.sh central`: TODO BIEN). `prueba_central_v2.php` 315/315. En `run_tests.php` siguen las 3 fallas que ya tenía antes (fechas fijas de citas/bloqueos y el enlace de Telegram sin simulador) y la de «gratis» en `prueba_modulos.php` (`bootstrap.php:385`, `GOOGLE_PLAY.md:209`); no son de esto.
+- Manuales y presentaciones: sin cambios (es una consulta interna del bot, el cliente no la ve).
 
 ## 25 nov 2026 — Súper usuario: entra por el login normal con su clave y código de 2 pasos del Panel Tukán (también en la app de iPhone)
 - Antes: el súper usuario solo entraba con el botón «Entrar» del Panel Tukán Central; en el login normal (el que abre la app de iPhone) decía «El correo o la contraseña no coinciden».
