@@ -16,6 +16,8 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuSalon\TukanCentral::c
 <meta name="theme-color" content="#DB2967">
 <meta name="robots" content="noindex">
 <title><?= e($titulo) ?></title>
+<link rel="icon" type="image/png" href="/assets/icono-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/tukan-ui.css?v=1">
 <link rel="stylesheet" href="/assets/app.css?v=17">
 <style>:root{ --tk-color:#DB2967; --tk-color-claro:#E7719A; --tk-color-texto:#ffffff; }</style>
@@ -24,7 +26,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuSalon\TukanCentral::c
 <header class="tk-arriba no-imprimir">
     <div style="display:flex;align-items:center;gap:10px;min-width:0">
         <?php if ($admin): ?><button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="tk-menu">☰</button><?php endif; ?>
-        <a class="tk-marca" href="<?= e(url($admin ? (en_app_ios() ? 'admin_salones' : 'admin') : 'login')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
+        <a class="tk-marca" href="<?= e(url($admin ? (en_app_ios() ? 'admin_salones' : 'admin') : 'login')) ?>"><img src="/assets/icono-192.png" alt="" width="38" height="38">
             <span><b>Panel Tukán</b><small>TuSalón · Superadministrador</small></span></a>
     </div>
     <?php if ($admin): ?>

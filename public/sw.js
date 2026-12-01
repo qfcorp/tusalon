@@ -1,7 +1,7 @@
 // TuSalón como app en el celular: guarda los archivos de diseño para abrir rápido
 // y muestra un aviso amable si no hay internet. Las páginas siempre se piden al servidor
 // (nunca se guardan datos de clientes en el celular).
-const VERSION = 'tusalon-v1';
+const VERSION = 'tusalon-v2';
 const ARCHIVOS = ['/assets/app.css?v=12', '/assets/app.js?v=11', '/assets/icono-192.png', '/offline.html'];
 
 self.addEventListener('install', e => {
