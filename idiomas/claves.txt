@@ -12,6 +12,7 @@ ${n} al mes
 (días; vacío = no vence)
 (ej. número de factura)
 (el cliente sube la foto del comprobante)
+(el servidor no abre .zip: sube los XML sueltos)
 (falta dinero).
 (hasta el
 (le quedan {s})
@@ -1329,6 +1330,7 @@ Reintentar
 Reintentar la factura
 Reintentar las pendientes
 Renovar
+Reporte de {s} — {s}
 Reporte del SRI (.txt)
 Reporte del mes
 Reporte del mes · TuSalón
