@@ -28,6 +28,37 @@ final class Telegram
 
     public function __construct(private PDO $db) {}
 
+    /** Idioma de los mensajes que salen (los textos se escriben en español y se traducen al enviar). null = español. */
+    private ?string $idioma = null;
+
+    /** Los mensajes siguientes salen en el idioma del salón (Ajustes → Idioma). */
+    public function paraSalon(int $salonId): self
+    {
+        $this->idioma = Idioma::deNegocio($this->db, $salonId);
+        return $this;
+    }
+
+    /** En el webhook: el idioma del salón al que pertenece quien escribe (cliente o usuario con ese chat). */
+    private function idiomaDeChat(int $chat): void
+    {
+        foreach (['clientes', 'usuarios'] as $tabla) {
+            $st = $this->db->prepare("SELECT salon_id FROM $tabla WHERE telegram_chat_id = ? LIMIT 1");
+            $st->execute([$chat]);
+            $id = $st->fetchColumn();
+            if ($id) { $this->paraSalon((int) $id); return; }
+        }
+    }
+
+    private function traducir(array $datos): array
+    {
+        if ($this->idioma === null || $this->idioma === 'es') return $datos;
+        if (isset($datos['text'])) $datos['text'] = Idioma::tr((string) $datos['text'], $this->idioma);
+        foreach ($datos['reply_markup']['inline_keyboard'] ?? [] as $i => $fila) {
+            foreach ($fila as $j => $b) $datos['reply_markup']['inline_keyboard'][$i][$j]['text'] = Idioma::tr((string) ($b['text'] ?? ''), $this->idioma);
+        }
+        return $datos;
+    }
+
     /** ¿Se usa el bot genérico «Tukán Software»? (TELEGRAM_PREFIJO=ts). */
     public static function botGenerico(): bool
     {
@@ -56,6 +87,7 @@ final class Telegram
     {
         $token = (string) getenv('TELEGRAM_BOT_TOKEN');
         if ($token === '') return null;
+        $datos = $this->traducir($datos);
         $base = rtrim((string) (getenv('TELEGRAM_API_BASE') ?: 'https://api.telegram.org'), '/');
         $ch = curl_init("$base/bot$token/$metodo");
         curl_setopt_array($ch, [
@@ -98,7 +130,8 @@ final class Telegram
         $st = $this->db->prepare('SELECT salon_id FROM citas WHERE id = ?');
         $st->execute([$citaId]);
         $salonId = (int) $st->fetchColumn();
-        if (!(new Modulos($this->db))->activo($salonId, 'telegram')) return 0;   // Anexo B: módulo "Avisos por Telegram"
+        if (!(new Modulos($this->db))->activo($salonId, 'telegram')) return 0;
+        $this->paraSalon($salonId);   // Anexo B: módulo "Avisos por Telegram"
         $c = $agenda->cita($salonId, $citaId);
         if (!$c) return 0;
         $st = $this->db->prepare('SELECT acepta_reservas, nombre FROM salones WHERE id = ?');
@@ -144,6 +177,7 @@ final class Telegram
         $mods = new Modulos($this->db);
         foreach ($st->fetchAll(PDO::FETCH_KEY_PAIR) as $chat => $salonId) {
             if (!$mods->activo((int) $salonId, 'telegram')) continue;   // Anexo B: sin el módulo, solo la campana
+            $this->paraSalon((int) $salonId);
             if ($this->api('sendMessage', ['chat_id' => (int) $chat, 'text' => $texto]) !== null) $n++;
         }
         return $n;
@@ -181,6 +215,7 @@ final class Telegram
     public function confirmacionAlCliente(int $salonId, int $citaId): bool
     {
         if (!(new Modulos($this->db))->activo($salonId, 'telegram')) return false;
+        $this->paraSalon($salonId);
         $agenda = new Agenda($this->db);
         $c = $agenda->cita($salonId, $citaId);
         if (!$c || !$c['cliente_telegram']) return false;
@@ -198,6 +233,7 @@ final class Telegram
                                            WHERE telegram_codigo = ? RETURNING nombre');
                 $st->execute([$chat, 'c' . $m[1]]);
                 $nombre = $st->fetchColumn();
+                $this->idiomaDeChat($chat);
                 $this->api('sendMessage', ['chat_id' => $chat, 'text' => $nombre
                     ? 'Listo, ' . explode(' ', trim((string) $nombre))[0] . '. Aquí te llegará la confirmación de tus citas y un recordatorio el día anterior.'
                     : 'Ese enlace ya se usó o caducó. Genera uno nuevo desde tu cuenta.']);
@@ -206,6 +242,7 @@ final class Telegram
                                            WHERE telegram_codigo = ? AND activo RETURNING nombre');
                 $st->execute([$chat, $m[1]]);
                 $nombre = $st->fetchColumn();
+                $this->idiomaDeChat($chat);
                 $this->api('sendMessage', ['chat_id' => $chat, 'text' => $nombre
                     ? "Listo, $nombre. Aquí te llegarán las solicitudes de cita de TuSalón."
                     : 'Ese enlace ya se usó o caducó. Genera uno nuevo desde TuSalón.']);
@@ -220,6 +257,7 @@ final class Telegram
         if (isset($update['callback_query'])) {
             $q = $update['callback_query'];
             $chat = (int) ($q['message']['chat']['id'] ?? 0);
+            $this->idiomaDeChat($chat);
             $respuesta = 'No se pudo procesar.';
             $dato = preg_replace('/^' . self::PREFIJO . ':/', '', (string) ($q['data'] ?? ''));   // con el bot genérico el botón trae el prefijo
             if (preg_match('/^(cc|cx):(\d+)$/', $dato, $m)) {

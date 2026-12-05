@@ -73,7 +73,7 @@ final class Automaticas
     public function enviarRecordatorios(int $salonId, DateTimeImmutable $ahora): int
     {
         if ((int) $ahora->format('G') < self::HORA_RECORDATORIOS) return 0;
-        $tg = new Telegram($this->db);
+        $tg = (new Telegram($this->db))->paraSalon($salonId);
         $n = 0;
         foreach ($this->recordatoriosManana($salonId, $ahora) as $c) {
             if ($c['recordatorio_en'] || !$c['cliente_telegram']) continue;
@@ -126,7 +126,7 @@ final class Automaticas
     {
         if ((int) $hoy->format('G') < self::HORA_CUMPLEANOS) return 0;
         $anio = (int) $hoy->format('Y');
-        $tg = new Telegram($this->db);
+        $tg = (new Telegram($this->db))->paraSalon($salonId);
         $nuevos = [];
         foreach ($this->cumpleanosHoy($salonId, $hoy) as $c) {
             if ($c['saludado']) continue;
@@ -191,7 +191,7 @@ final class Automaticas
                 AND NOT EXISTS (SELECT 1 FROM calificaciones ca WHERE ca.cita_id = c.id)"
         );
         $st->execute([$salonId, $ahora->format('Y-m-d H:i:s'), $ahora->modify('-2 days')->format('Y-m-d H:i:s')]);
-        $tg = new Telegram($this->db);
+        $tg = (new Telegram($this->db))->paraSalon($salonId);
         $base = Agenda::urlBase();
         $n = 0;
         foreach ($st->fetchAll() as $c) {

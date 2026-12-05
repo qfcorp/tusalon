@@ -28,10 +28,16 @@ final class WhatsApp
         return strlen($d) >= 10 ? $d : null;       // número de otro país
     }
 
-    public static function enlace(?string $telefono, string $mensaje): ?string
+    /**
+     * Enlace wa.me con el mensaje listo. El mensaje se escribe en español y sale en el idioma del negocio (Ajustes → Idioma),
+     * que es el que entiende el cliente final; $idioma lo cambia (por ejemplo en las tareas automáticas, sin página).
+     */
+    public static function enlace(?string $telefono, string $mensaje, ?string $idioma = null): ?string
     {
         $n = self::normalizarTelefono($telefono);
-        return $n === null ? null : 'https://wa.me/' . $n . '?text=' . rawurlencode($mensaje);
+        if ($n === null) return null;
+        $idioma ??= function_exists('idioma_negocio') ? idioma_negocio() : null;
+        return 'https://wa.me/' . $n . '?text=' . rawurlencode(Idioma::tr($mensaje, $idioma));
     }
 
     public static function recordatorio(string $cliente, string $salon, \DateTimeInterface $inicio, string $profesional): string

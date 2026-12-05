@@ -70,7 +70,7 @@ $waSalon = $salon['telefono'] ? WhatsApp::enlace($salon['telefono'], 'Hola, te e
         <div id="pp-button" style="margin:12px 0"></div>
         <script>
             window.addEventListener('load', function () {
-                if (typeof PPaymentButtonBox === 'undefined') { document.getElementById('pp-button').textContent = 'No se pudo cargar Payphone. Recarga la página.'; return; }
+                if (typeof PPaymentButtonBox === 'undefined') { document.getElementById('pp-button').textContent = TR('No se pudo cargar Payphone. Recarga la página.'); return; }
                 new PPaymentButtonBox(<?= json_encode($payphone, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>).render('pp-button');
             });
         </script>
