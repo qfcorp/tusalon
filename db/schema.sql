@@ -998,3 +998,6 @@ INSERT INTO ajustes (clave, valor) VALUES ('demos_3_dias', '2026-11-10') ON CONF
 ALTER TABLE clientes ADD COLUMN IF NOT EXISTS pais      VARCHAR(60) NOT NULL DEFAULT 'Ecuador';
 ALTER TABLE clientes ADD COLUMN IF NOT EXISTS ciudad    VARCHAR(80);
 ALTER TABLE clientes ADD COLUMN IF NOT EXISTS direccion VARCHAR(255);
+
+-- 17 · Idiomas: idioma del salón (mensajes al cliente final)
+ALTER TABLE salones ADD COLUMN IF NOT EXISTS idioma VARCHAR(2) NOT NULL DEFAULT 'es';

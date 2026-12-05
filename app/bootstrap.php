@@ -400,3 +400,54 @@ function ip_visitante(): string
 {
     return substr((string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
 }
+
+// ---------------------------------------------------------------------
+// Idiomas (Tukán Idiomas v2): español, inglés, francés, portugués e italiano. La página se arma en español y se traduce al final
+// con idiomas/xx.php. Idioma: ?lang= (y se recuerda en una cookie) › el del salón (Ajustes) › español. Ver docs/IDIOMAS.md.
+// ---------------------------------------------------------------------
+require_once RAIZ . '/src/tukan_idiomas.php';
+tukan_idioma_config([
+    'dir'       => RAIZ . '/idiomas',
+    'defecto'   => fn () => getenv('IDIOMA_PRUEBA') ?: idioma_negocio(),
+    'faltantes' => getenv('IDIOMA_FALTANTES') ?: null,   // SOLO en pruebas
+]);
+
+/** Idioma guardado de un salón ('es' si no tiene o si la base todavía no tiene la columna). */
+function idioma_de_negocio(int $id): string
+{
+    return \TuSalon\Idioma::deNegocio(db(), $id);
+}
+
+/** Idioma del salón de esta página (quien tiene la sesión o el de la página pública): es el de lo que ve el cliente final (WhatsApp, Telegram, correos). */
+function idioma_negocio(): string
+{
+    static $l = null;
+    if ($l !== null) return $l;
+    try {
+        $u = function_exists('usuario') && !defined('TUKAN_SIN_SESION') ? usuario() : null;
+        if ($u) return $l = idioma_de_negocio((int) $u['salon_id']);
+        $ruta = (string) ($_GET['r'] ?? '');
+        if ($ruta !== '') {
+            $id = (new \TuSalon\Papelera(db()))->salonDeRuta($ruta, $_GET);
+            if ($id) return $l = idioma_de_negocio((int) $id);
+        }
+    } catch (\Throwable) { /* sin base o sin sesión: español */ }
+    return $l = 'es';
+}
+
+/** Nombre del mes (0 = enero) y del día (0 = domingo) en el idioma de la pantalla; $idioma = otro idioma (por ejemplo el del salón para un mensaje). */
+function mes_nombre(int $i, ?string $idioma = null): string
+{
+    return tukan_tr(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][$i % 12], $idioma);
+}
+function dia_nombre(int $i, ?string $idioma = null): string
+{
+    return tukan_tr(['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][$i % 7], $idioma);
+}
+/** Textos que escribe el JavaScript (TR('…')), para tukan_idioma_js(). */
+function frases_js(): array
+{
+    static $f = null;
+    return $f ??= array_values(array_filter(array_map('trim', @file(RAIZ . '/idiomas/frases_js.txt') ?: [])));
+}
+tukan_idioma_iniciar();   // si el idioma no es español, la página se traduce al final (JSON, PDF y descargas no)
