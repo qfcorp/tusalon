@@ -116,6 +116,8 @@ with sync_playwright() as p:
     print('-- Otros días (una ventana por día)')
     visto = []
     for dia in range(1, 5):
+        pg.wait_for_load_state('networkidle')
+        time.sleep(0.8)   # que termine de guardar lo que acaba de pasar (si no, el archivo del día se pisaría)
         otro_dia(ESC['duena'])
         pg.reload()
         try:
@@ -202,6 +204,8 @@ with sync_playwright() as p:
     print('== Celular (390 px)')
     ctx9, pm = nueva(nav, 390, is_mobile=True, has_touch=True)
     entrar(pm, ESC['otro'])
+    pm.wait_for_load_state('networkidle')
+    time.sleep(0.8)
     otro_dia(ESC['otro'])
     pm.reload()
     pm.wait_for_selector('.tkav-modal', timeout=8000)
