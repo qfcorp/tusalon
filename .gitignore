@@ -12,3 +12,6 @@ uploads/
 
 # Copias de los salones borrados (papelera del Panel Tukán Central)
 respaldos/
+
+# Avisos de Tukán: copia local y lo leído por cada administrador (tukan_avisos.php)
+datos/

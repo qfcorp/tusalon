@@ -62,6 +62,12 @@ final class Modulos
      */
     public const FUERA_DEL_CUPO = ['facturacion', 'asistente_ia'];
 
+    /**
+     * Módulos que TODO plan trae (aunque su lista de módulos esté vacía o nombre solo unos pocos), sin precio y sin ser «extra»:
+     * se pueden apagar por salón desde el Panel Tukán (entonces cuentan como «quitados», con descuento 0). Avisos de Tukán (4 dic 2026).
+     */
+    public const INCLUIDOS_EN_TODOS = ['avisos_tukan'];
+
     /** Personas que atienden sin el módulo "equipo_ilimitado" (si el plan no pone otro número). */
     public const PERSONAS_SIN_MODULO = 3;
 
@@ -101,6 +107,8 @@ final class Modulos
         'facturacion' => ['🧾', 'Factura electrónica con TuFactura', 'dinero',
             'Próximamente. Cada cobro sale como factura electrónica autorizada por el SRI, con un toque o sola al cobrar, y le llega al cliente por correo con el PDF y el XML. Se conecta con tu cuenta de TuFactura (TuFactura: Próximamente).', 0.0, 0.0, []],
         // Incluido en Completa ('*'). En Básica es un extra de $5 al mes que no cuenta entre los módulos a elegir (migración 011).
+        'avisos_tukan' => ['🔔', 'Avisos de Tukán', 'extras',
+            'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.', 0.0, 0.0, []],
         'asistente_ia' => ['✨', 'Asistente IA', 'extras',
             'Arma la cita a partir del mensaje de WhatsApp del cliente con una hora libre de tu agenda, escribe el mensaje para los clientes que no vuelven y responde las dudas al instante.', 3.0, 0.0, []],
     ];
@@ -210,7 +218,7 @@ final class Modulos
     public function modulosDePlan(string $valor): array
     {
         $valor = trim($valor);
-        return $valor === '*' ? array_values(array_diff(self::ids(), self::FUERA_DE_PLANES)) : self::limpiar($valor);
+        return $valor === '*' ? array_values(array_diff(self::ids(), self::FUERA_DE_PLANES)) : self::limpiar($valor . ',' . implode(',', self::INCLUIDOS_EN_TODOS));
     }
 
     public function olvidar(): void
@@ -476,7 +484,8 @@ final class Modulos
                 if (!is_array($lista)) throw new RuntimeException("La lista de módulos del plan $codigo no es válida.");
                 foreach ($lista as $id) if (!is_string($id) || !self::existe($id)) throw new RuntimeException('Ese módulo no existe en TuSalón: ' . mb_substr((string) (is_scalar($id) ? $id : '?'), 0, 40) . '.');
                 $ids = array_values(array_diff(self::conDependencias($lista), self::FUERA_DE_PLANES));
-                $valor = $ids === array_values(array_diff(self::ids(), self::FUERA_DE_PLANES)) ? '*' : implode(',', $ids);
+                // «Avisos de Tukán» va en todos los planes (INCLUIDOS_EN_TODOS): no se guarda en la lista, pero cuenta para saber si el plan trae todos
+                $valor = self::limpiar(array_merge($ids, self::INCLUIDOS_EN_TODOS)) === array_values(array_diff(self::ids(), self::FUERA_DE_PLANES)) ? '*' : implode(',', array_diff($ids, self::INCLUIDOS_EN_TODOS));
             }
             $st = $this->db->prepare('SELECT modulos FROM planes WHERE codigo = ?');
             $st->execute([$codigo]);

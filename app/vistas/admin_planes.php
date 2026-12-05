@@ -51,7 +51,7 @@
                 <td class="der"><input type="number" name="m[<?= e($m['id']) ?>][precio_mensual]" value="<?= e($m['precio_mensual']) ?>" step="0.01" min="0" style="width:84px" aria-label="Precio de <?= e($m['nombre']) ?>"></td>
                 <td class="der"><input type="number" name="m[<?= e($m['id']) ?>][descuento]" value="<?= e($m['descuento']) ?>" step="0.01" min="0" style="width:84px" aria-label="Descuento de <?= e($m['nombre']) ?>"></td>
                 <td class="der"><input type="number" name="m[<?= e($m['id']) ?>][orden]" value="<?= (int) $m['orden'] ?>" min="0" style="width:70px" aria-label="Orden de <?= e($m['nombre']) ?>"></td>
-                <?php foreach ($pls as $codigo => $p): ?><td style="text-align:center"><input type="checkbox" name="plan_mod[<?= e($codigo) ?>][<?= e($m['id']) ?>]" value="1" <?= in_array($m['id'], $p['modulos'], true) ? 'checked' : '' ?> aria-label="<?= e($m['nombre']) ?> en <?= e($p['nombre']) ?>"></td><?php endforeach; ?></tr>
+                <?php foreach ($pls as $codigo => $p): ?><?php if (in_array($m['id'], TuSalon\Modulos::INCLUIDOS_EN_TODOS, true)): ?><td style="text-align:center"><small class="suave">En todos</small></td><?php continue; endif; ?><td style="text-align:center"><input type="checkbox" name="plan_mod[<?= e($codigo) ?>][<?= e($m['id']) ?>]" value="1" <?= in_array($m['id'], $p['modulos'], true) ? 'checked' : '' ?> aria-label="<?= e($m['nombre']) ?> en <?= e($p['nombre']) ?>"></td><?php endforeach; ?></tr>
         <?php endforeach; ?></tbody>
     </table>
     </div>

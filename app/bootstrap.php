@@ -402,6 +402,42 @@ function ip_visitante(): string
 }
 
 // ---------------------------------------------------------------------
+// Avisos de Tukán (copia sin cambios de tukan-central/compartido/tukan_avisos.php; guía: compartido/LEEME_AVISOS.md; docs/AVISOS_TUKAN.md).
+// Solo el DUEÑO y los ADMINISTRADORES de un salón real ven los avisos que Dimitry escribe en el Panel Tukán Central: una ventana al entrar
+// (máximo una por día) y la campanita 🔔. Los peluqueros, recepción, el salón de ejemplo de Google, el súper usuario mirando un salón y la
+// app de iPhone (Apple 3.1.1: nada de promociones) no ven nada. El módulo «avisos_tukan» se apaga por salón desde el Panel.
+// Si el Panel Tukán Central no contesta todo sigue igual: la consulta se hace desde el JavaScript, con tiempos cortos.
+// ---------------------------------------------------------------------
+require_once RAIZ . '/src/tukan_avisos.php';
+tukan_avisos_config([
+    'dir'     => getenv('TUSALON_AVISOS') ?: RAIZ . '/datos/avisos',   // fuera de public/, con permiso de escribir (deploy/instalar.sh la crea)
+    'admin'   => function (): ?array {
+        if (empty($_SESSION['usuario_id']) || !empty($_SESSION['admin_viendo']) || en_app_ios()) return null;
+        $u = usuario();
+        if (!$u || !es_dueno_o_admin($u) || avisos_tukan_salon_de_ejemplo((int) $u['salon_id'])) return null;
+        return ['id' => (string) $u['id'], 'nombre' => (string) $u['nombre']];
+    },
+    'cliente' => function (): ?array {
+        $u = usuario();
+        return $u ? ['ref' => (string) $u['salon_id'], 'plan' => (string) $u['plan_codigo']] : null;
+    },
+    'activo'  => fn(): bool => modulo('avisos_tukan'),   // el módulo por salón (sin precio, en todos los planes)
+]);
+
+/** ¿Es el salón de ejemplo de la cuenta del revisor de Google (src/DemoGoogle.php)? No es un cliente de Tukán: no recibe avisos. */
+function avisos_tukan_salon_de_ejemplo(int $salonId): bool
+{
+    static $cache = [];
+    if (!isset($cache[$salonId])) {
+        $st = db()->prepare('SELECT 1 FROM usuarios WHERE salon_id = ? AND email = ?');
+        $st->execute([$salonId, \TuSalon\DemoGoogle::CORREO]);
+        $cache[$salonId] = (bool) $st->fetchColumn();
+    }
+    return $cache[$salonId];
+}
+tukan_avisos_iniciar();   // atiende ?tukan_avisos=lista|evento (JSON) y termina; va ANTES del idioma para que no se traduzca
+
+// ---------------------------------------------------------------------
 // Idiomas (Tukán Idiomas v2): español, inglés, francés, portugués e italiano. La página se arma en español y se traduce al final con
 // idiomas/xx.php. Idioma: ?lang= (y se recuerda en una cookie) › el de la persona (usuarios.idioma) › el del salón (salones.idioma) › español.
 // ---------------------------------------------------------------------

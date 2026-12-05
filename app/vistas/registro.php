@@ -66,7 +66,7 @@
         <legend class="etiqueta" style="margin-bottom:6px">¿Qué módulos te interesan? <small>(opcional)</small></legend>
         <p class="suave" style="margin:0 0 8px;font-size:.9rem">Todos traen agenda, clientes, servicios, cobros, caja y las cuentas de tu equipo.</p>
         <div class="opciones">
-            <?php foreach (modulos()->catalogo() as $m): ?>
+            <?php foreach (modulos()->catalogo() as $m): if (in_array($m['id'], TuSalon\Modulos::INCLUIDOS_EN_TODOS, true)) continue; /* Avisos de Tukán va en todos los planes: no se pide */ ?>
             <label class="opcion">
                 <input type="checkbox" name="modulos[]" value="<?= e($m['id']) ?>" <?= in_array($m['id'], $d['modulos'], true) ? 'checked' : '' ?>>
                 <span><strong><?= e($m['icono'] . ' ' . $m['nombre']) ?></strong><small><?= e($m['descripcion']) ?></small></span>

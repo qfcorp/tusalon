@@ -26,6 +26,8 @@ fi
 sudo chown -R "$YO":www-data "$APP"
 sudo mkdir -p "$APP/uploads/fotos" "$APP/config"
 sudo chown -R www-data:www-data "$APP/uploads" && sudo chmod 750 "$APP/uploads"
+# Avisos de Tukán (la copia de los avisos y lo que ya leyó cada administrador): fuera de public/, solo www-data
+sudo mkdir -p "$APP/datos/avisos" && sudo chown -R www-data:www-data "$APP/datos" && sudo chmod -R 750 "$APP/datos"
 # Copias de los salones borrados desde el Panel Tukan Central (papelera): solo las lee el programa (www-data), nunca la web
 BORRADOS="$APP/respaldos/borrados"
 if [ -f "$APP/config/.env" ] && grep -qE '^TUSALON_BORRADOS=.' "$APP/config/.env"; then

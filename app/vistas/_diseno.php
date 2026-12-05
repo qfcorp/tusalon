@@ -103,7 +103,7 @@ $iniciales = 'Ts';
         <a class="tk-marca" href="<?= e(url(es_peluquero($u) ? 'mi_portal' : 'inicio')) ?>"><span class="tk-logo" aria-hidden="true"><?= $iniciales ?></span>
             <span><b><?= e($u['salon']) ?></b><small>TuSalón<?php if (!en_app_ios()): /* iPhone (Apple 3.1.1): sin el plan ni «Demo» */ ?> · <?= $u['estado'] === 'prueba' ? 'Demo' : 'Plan ' . e(modulos()->planes()[$u['plan_codigo']]['nombre'] ?? $u['plan_codigo']) ?><?php endif; ?></small></span></a>
     </div>
-    <div class="tk-usuario"><?= tukan_idioma_selector() ?><span class="tk-nombre">👤 <?= e($u['nombre']) ?></span><span class="tk-rol"><?= e($roles[$u['rol']] ?? $u['rol']) ?></span><a class="tk-salir" href="<?= e(url('salir')) ?>">Salir</a></div>
+    <div class="tk-usuario"><?= tukan_avisos_html() /* Avisos de Tukán: campanita 🔔 solo para dueño y administradores */ ?><?= tukan_idioma_selector() ?><span class="tk-nombre">👤 <?= e($u['nombre']) ?></span><span class="tk-rol"><?= e($roles[$u['rol']] ?? $u['rol']) ?></span><a class="tk-salir" href="<?= e(url('salir')) ?>">Salir</a></div>
 </header>
 <div class="tk-cuerpo">
     <nav class="tk-menu" aria-label="Menú principal">

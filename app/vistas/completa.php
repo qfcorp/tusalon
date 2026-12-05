@@ -145,7 +145,7 @@ if (!$esDemo && $disponibles): ?>
         <?php foreach (['basica', 'completa'] as $pc): if (!isset($planes[$pc])) continue; ?>
         <div class="tk-tarjeta bloque" style="<?= $pc === 'completa' ? 'border-color:var(--verde);box-shadow:0 0 0 2px var(--verde-claro)' : '' ?>">
             <h3><?= e($planes[$pc]['nombre']) ?></h3>
-            <p class="suave"><?= $planes[$pc]['modulos'] ? count($planes[$pc]['modulos']) . ' módulos incluidos' : ((int) ($planes[$pc]['modulos_elegir'] ?? 0) > 0 ? 'La base + ' . (int) $planes[$pc]['modulos_elegir'] . ' módulos a tu elección' : 'Solo la base') ?></p>
+            <p class="suave"><?= array_diff($planes[$pc]['modulos'], TuSalon\Modulos::INCLUIDOS_EN_TODOS) ? count(array_diff($planes[$pc]['modulos'], TuSalon\Modulos::INCLUIDOS_EN_TODOS)) . ' módulos incluidos' : ((int) ($planes[$pc]['modulos_elegir'] ?? 0) > 0 ? 'La base + ' . (int) $planes[$pc]['modulos_elegir'] . ' módulos a tu elección' : 'Solo la base') ?></p>
             <div class="opciones">
                 <?php foreach (['mensual' => 'Cada mes', 'semestral' => 'Cada 6 meses', 'anual' => 'Cada año'] as $per => $txt):
                     $prod = TuSalon\GooglePlay::producto($pc, $per); ?>

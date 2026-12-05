@@ -2110,3 +2110,18 @@ ya está lista. Estos son sus datos de entrada:
 🧾 Factura electrónica
 🧾 Factura electrónica del SRI con TuFactura
 🧾 ¿Factura electrónica del SRI?
+Entendido
+No mostrar más
+Cerrar
+Urgente
+Novedad
+Promoción
+Recordatorio
+No tienes avisos.
+Marcar todo como leído
+Aviso nuevo
+Aviso urgente sin leer
+Ver aviso
+Avisos
+Avisos de Tukán
+Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.
