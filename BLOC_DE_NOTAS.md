@@ -1,6 +1,15 @@
 # Bloc de notas — TuSalón (software de peluquerías y barberías, marca Tukán)
 
-Última actualización: 29 de noviembre de 2026
+Última actualización: 4 de diciembre de 2026
+
+## 4 dic 2026 — Avisos de Tukán conectados (después de los pilotos TuFlota y TuVocalía)
+- `src/tukan_avisos.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_avisos_config()` e `tukan_avisos_iniciar()` en `app/bootstrap.php` (antes del idioma) y la campanita en `app/vistas/_diseno.php`.
+- Solo dueño y administradores de un salón REAL ven la ventana (una por día) y la campanita; peluqueros, recepción, el salón de ejemplo de Google (`DemoGoogle::CORREO`), el súper usuario mirando un salón (`admin_viendo`) y la app de iPhone: nada.
+- Módulo `avisos_tukan` (sin precio, `Modulos::INCLUIDOS_EN_TODOS`, se apaga por salón). Cuidados: no cuenta entre los «a elegir» de Básica (textos de Mi plan y del pago), no sale en «Solicitar demo», en el catálogo del súper usuario dice «En todos»
+  y `guardarCatalogo` no lo guarda en la lista del plan (así Completa sigue siendo `*`). `datos/avisos` la crea `deploy/instalar.sh` (y está en `.gitignore`).
+- 15 frases (13 de la pantalla + nombre y descripción del módulo) en los 4 idiomas (`bin/idiomas.php` OK). Manual: sección «Avisos de Tukán» en el capítulo 14 y PDF rehecho.
+- Pruebas: `tests/prueba_web_avisos.sh` (nuevo, 44 OK con navegador real y un Panel de prueba); `run_logica.sh` igual que antes (las 3 fallas que ya había por fechas y por «gratis» siguen; 12 comprobaciones de módulos y plan actualizadas por el módulo nuevo).
+- Pendiente: desplegar (Dimitry: `git pull && sudo bash deploy/instalar.sh` y `sudo -u www-data php src/tukan_avisos.php probar config/.env <id del salón>`), crear un aviso de prueba en el Panel y verlo en un salón.
 
 ## 4 dic 2026 — Idiomas: español, inglés, francés, portugués e italiano (Tukán Idiomas v2)
 - TuSalón se puede usar en los cinco idiomas: cada persona elige el suyo con el botón 🌐 y cada salón elige el idioma de lo que ve su cliente (columna salones.idioma, migración 017). Botón 🌐 en la barra, en la pantalla de entrar y en las páginas públicas. Pieza compartida sin cambios (versión 2).

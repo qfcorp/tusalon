@@ -44,6 +44,20 @@ Planes (28 oct 2026): **Básica** = la base + **3 módulos que el salón elige**
 - Plan y avance del proyecto: [BLOC_DE_NOTAS.md](BLOC_DE_NOTAS.md)
 - Cómo se reparte el dinero: [docs/COMO_FUNCIONA_EL_DINERO.md](docs/COMO_FUNCIONA_EL_DINERO.md)
 
+## Avisos de Tukán (4 dic 2026)
+Los mensajes que Dimitry escribe en **Panel Tukán Central → Más → Avisos** (novedad, promoción, recordatorio, urgente) les salen al **dueño y a los administradores** del salón:
+una **ventana al entrar** (máximo **una por día** por persona; la urgente no se cierra hasta «Entendido») y la **campanita 🔔** de la barra de arriba con todos los avisos.
+Peluqueros, recepción, el salón de ejemplo del revisor de Google, el súper usuario mirando un salón y la **app de iPhone** (Apple 3.1.1: nada de promociones) no ven nada.
+- Código: `src/tukan_avisos.php` (copia sin cambios de `compartido/` del Panel; guía `compartido/LEEME_AVISOS.md`), configurado en `app/bootstrap.php` (antes del idioma, con `tukan_avisos_iniciar()`)
+  y `tukan_avisos_html()` en la barra de `app/vistas/_diseno.php`.
+- Módulo **`avisos_tukan`** (🔔 «Avisos de Tukán», precio 0, `Modulos::INCLUIDOS_EN_TODOS`: va en todos los planes aunque el plan tenga la lista vacía; no cuenta entre los módulos a elegir
+  de Básica ni se pide en «Solicitar demo»). Dimitry lo apaga por salón desde el Panel (queda como módulo «quitado» con descuento 0).
+- Carpeta de datos `datos/avisos` (o `TUSALON_AVISOS`), fuera de `public/`, dueña `www-data`: `deploy/instalar.sh` la crea. Con el Panel caído o sin conexión todo sigue igual.
+- Conexión: usa `TUKAN_CENTRAL_ID/SECRET/URL` de `config/.env` (los deja `deploy/conectar_central.sh`). Probar en el servidor: `sudo -u www-data php src/tukan_avisos.php probar config/.env <id del salón>`.
+- Idiomas: las 13 frases de la pantalla (y el nombre y la descripción del módulo) están en `idiomas/claves.txt` y `xx.json`; los avisos de Central están en español.
+- Prueba: `PGPASSWORD=prueba bash tests/prueba_web_avisos.sh` (necesita `../tukan-central`; navegador real; 44 pruebas). Manual: capítulo 14, «Avisos de Tukán».
+- No tiene CSP propia (nginx no pone `Content-Security-Policy`); si algún día se agrega, debe dejar `img-src` el origen del Panel y `connect-src 'self'`.
+
 ## Direcciones
 | Quién | Dirección |
 |---|---|
