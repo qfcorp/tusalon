@@ -157,3 +157,12 @@
     <button class="tk-boton boton boton-ancho" type="submit">Guardar anticipo</button>
     <?php endif; ?>
 </form>
+
+<form method="post" class="tk-tarjeta bloque" id="idioma" style="max-width:820px">
+    <?= campo_csrf() ?><input type="hidden" name="accion" value="idioma">
+    <h2>Idioma del salón</h2>
+    <p class="suave">Es el idioma de tu página de reservas y de los mensajes que reciben tus clientes (WhatsApp y Telegram). También es el de tu pantalla, salvo que elijas otro con 🌐 arriba.</p>
+    <div class="tk-campo campo"><label for="idioma_negocio">Idioma</label>
+        <select id="idioma_negocio" name="idioma"><?= tukan_idioma_opciones(idioma_de_negocio((int) $u['salon_id'])) ?></select></div>
+    <button class="tk-boton boton boton-ancho" type="submit">Guardar idioma</button>
+</form>
