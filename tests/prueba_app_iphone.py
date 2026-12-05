@@ -126,7 +126,7 @@ def entrar(c, ua):
     return s
 
 
-SALTAR = re.compile(r'r=(salir|logout|cerrar|admin_salir|admin_volver|cliente_salir|exportar)\b|csv=1|pdf=1|descargar=1|imprimir=1|accion=')
+SALTAR = re.compile(r'[?&]lang=|r=(salir|logout|cerrar|admin_salir|admin_volver|cliente_salir|exportar)\b|csv=1|pdf=1|descargar=1|imprimir=1|accion=')
 
 
 def rastrear(c, ua):

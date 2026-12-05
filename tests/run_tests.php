@@ -17,6 +17,7 @@ require __DIR__ . '/../src/Liquidacion.php';
 require __DIR__ . '/../src/FacturasRecibidas.php';
 require __DIR__ . '/../src/Agenda.php';
 require __DIR__ . '/../src/Notificaciones.php';
+require __DIR__ . '/../src/Idioma.php';
 require __DIR__ . '/../src/WhatsApp.php';
 require __DIR__ . '/../src/Telegram.php';
 require __DIR__ . '/../src/CuentaCliente.php';
