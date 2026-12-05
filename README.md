@@ -167,3 +167,16 @@ Las pruebas de siempre se pueden seguir corriendo a mano como antes (`php tests/
 
 ## App de iPhone: revisión estricta (29 nov 2026)
 En la app de iPhone (`?app=ios`, «TukanIOS») no se ve nada para pagar o contratar Tukán, no hay registro de negocios ni PDF del manual, el menú tiene «Borrar mi cuenta» y el súper usuario ve un panel reducido. Prueba: `bash tests/run_web.sh iphone` (`tests/prueba_app_iphone.sh`). Detalle en `docs/GOOGLE_PLAY.md`.
+
+## Avisos de Tukán (5 dic 2026)
+
+Dimitry escribe un aviso en el Panel Tukán Central (Más → Avisos de Tukán) y les aparece al dueño y sus administradores de cada negocio: ventana al centro al entrar
+(una por día), urgentes que no se cierran hasta «Ya lo leí», franjas de recordatorio y la campanita 🔔 en la barra de arriba. Recepción, peluqueros y clientes no ven nada.
+Una sola pieza: `src/tukan_avisos.php` (copia SIN CAMBIOS de `tukan-central/compartido/tukan_avisos.php`; guía `compartido/LEEME_AVISOS.md`). No usa tablas.
+- Conectada en `app/bootstrap.php` (justo después de `tukan_idioma_iniciar()`, solo en la web): `tukan_avisos_iniciar([...])` con `es_admin` = el dueño y sus administradores (`es_dueno_o_admin()`; no el equipo de Tukán que entra a dar soporte o por el Panel), `cliente` = el salón (el mismo `cliente_id` del conector) y `plan` = su plan. En `app/vistas/_diseno.php`: la campanita en la barra de arriba (`tukan_avisos_campanita()`) y `tukan_avisos_html()` antes de `</body>`. Los clics van a `?tukan_avisos=evento` de la misma página (la pieza trae su propia clave contra CSRF y solo acepta administradores).
+- Apagar: en todo el servidor con `TUKAN_AVISOS=0` en `config/.env` (apagado no pide nada al Panel ni dibuja nada). **No es un módulo del catálogo de «Mi plan»**
+  a propósito: el catálogo y sus precios son parte del contrato con el Panel. Si el Panel no contesta, la página abre normal (espera máximo 3 s y usa la copia guardada).
+- Probar en el servidor: `cd /var/www/<carpeta> && set -a && . config/.env && set +a && php src/tukan_avisos.php probar` → «AVISOS: FUNCIONAN (respuesta firmada por el Panel)».
+  Probar en local: `PGPASSWORD=prueba bash tests/prueba_avisos.sh` (Panel real de `tukan-central` rama `avisos-tukan` en `TUKAN_CENTRAL_DIR`, PostgreSQL y puertos al azar).
+- Content-Security-Policy: este programa hoy no la usa; si algún día se pone, pasar `'nonce'` a `tukan_avisos_iniciar()` (o permitir `'unsafe-inline'`) y dejar `img-src` con `https://panel.tukanec.com`.
+

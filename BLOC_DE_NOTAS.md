@@ -2,6 +2,13 @@
 
 Última actualización: 29 de noviembre de 2026
 
+## 5 dic 2026 — Avisos de Tukán (ventana y campanita para el dueño y sus administradores)
+- Pieza compartida `src/tukan_avisos.php` (copia sin cambios de tukan-central, rama `avisos-tukan`). No necesita tablas.
+- Conectada en `app/bootstrap.php` (justo después de `tukan_idioma_iniciar()`, solo en la web): `tukan_avisos_iniciar([...])` con `es_admin` = el dueño y sus administradores (`es_dueno_o_admin()`; no el equipo de Tukán que entra a dar soporte o por el Panel), `cliente` = el salón (el mismo `cliente_id` del conector) y `plan` = su plan. En `app/vistas/_diseno.php`: la campanita en la barra de arriba (`tukan_avisos_campanita()`) y `tukan_avisos_html()` antes de `</body>`. Los clics van a `?tukan_avisos=evento` de la misma página (la pieza trae su propia clave contra CSRF y solo acepta administradores).
+- Se apaga en todo el servidor con `TUKAN_AVISOS=0`. No se agregó al catálogo de módulos (es contrato con el Panel y precios).
+- Prueba: `tests/prueba_avisos.sh` (30 comprobaciones; también corre dentro de `tests/run_web.sh`, parte `avisos`).
+- Pendiente en el servidor: `cd /var/www/<carpeta> && set -a && . config/.env && set +a && php src/tukan_avisos.php probar`.
+
 ## 5 dic 2026 — Idiomas: español, inglés, francés, portugués e italiano (Tukán Idiomas v2)
 - TuSalón se puede ver en 5 idiomas. Botón 🌐 en la barra, en la pantalla de entrar y en las páginas públicas. Pieza compartida `src/tukan_idiomas.php` sin cambios (versión 2). Guía: `docs/IDIOMAS.md`.
 - Diccionarios en `idiomas/`: inglés 3425 de 3425 frases (completo); francés 1862, portugués 1852, italiano 1856 (lo ya traducido en otros programas Tukán, las pantallas públicas y los mensajes a clientes; lo demás sale en español).

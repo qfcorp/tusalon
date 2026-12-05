@@ -106,5 +106,8 @@ Con este módulo, cada venta cobrada sale como **factura electrónica autorizada
 ## App de iPhone
 - App de iPhone: sin precios ni pagos (regla de Apple), se reconoce por TukanIOS. Tampoco se puede pedir una demo ni crear una cuenta desde la app (las cuentas las crea Tukán), no se descargan los PDF del manual y en el menú está «Borrar mi cuenta», que explica cómo pedir que se borre la cuenta escribiendo a info@tukansoftware.com.
 
+## Avisos de Tukán
+Cuando Tukán Software tiene una novedad, un recordatorio o un aviso urgente, **el dueño y sus administradores** lo ven al entrar: una ventana al centro (máximo una por día; «Entendido» o «No mostrar más») y, siempre, la campanita 🔔 de la barra de arriba con los avisos vigentes. Los urgentes piden tocar «Ya lo leí». Recepción, peluqueros y clientes no ven estos avisos.
+
 ## Súper usuario
 El súper usuario de Tukán entra por el login normal del programa (también en la app de iPhone) escribiendo su correo, su clave y su código de 2 pasos del Panel Tukán. La clave y el código se revisan en el Panel Tukán; el programa no los guarda.

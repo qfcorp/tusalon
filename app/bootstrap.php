@@ -406,6 +406,7 @@ function ip_visitante(): string
 // con idiomas/xx.php. Idioma: ?lang= (y se recuerda en una cookie) › el del salón (Ajustes) › español. Ver docs/IDIOMAS.md.
 // ---------------------------------------------------------------------
 require_once RAIZ . '/src/tukan_idiomas.php';
+require_once RAIZ . '/src/tukan_avisos.php';   // Avisos de Tukán (copia sin cambios de tukan-central/compartido)
 tukan_idioma_config([
     'dir'       => RAIZ . '/idiomas',
     'defecto'   => fn () => getenv('IDIOMA_PRUEBA') ?: idioma_negocio(),
@@ -451,3 +452,14 @@ function frases_js(): array
     return $f ??= array_values(array_filter(array_map('trim', @file(RAIZ . '/idiomas/frases_js.txt') ?: [])));
 }
 tukan_idioma_iniciar();   // si el idioma no es español, la página se traduce al final (JSON, PDF y descargas no)
+if (PHP_SAPI !== 'cli') {
+// Avisos de Tukán (src/tukan_avisos.php, copia sin cambios de tukan-central): ventana y campanita para el dueño y sus administradores. Después de saber
+// quién entró y antes de imprimir nada. Apagar en todo el servidor: TUKAN_AVISOS=0. Ver README («Avisos de Tukán»).
+tukan_avisos_iniciar([
+    // solo el dueño y sus administradores; no el equipo de Tukán que entra a dar soporte (admin_ver) ni por el Panel (SSO)
+    'es_admin' => fn () => ($u = usuario()) !== null && es_dueno_o_admin($u) && empty($_SESSION['admin_viendo_usuario']) && empty($_SESSION['desde_central']),
+    'admin'    => fn () => ['id' => (string) (usuario()['id'] ?? ''), 'nombre' => (string) (usuario()['nombre'] ?? '')],
+    'cliente'  => fn () => (string) (usuario()['salon_id'] ?? ''),   // el mismo cliente_id que ve el Panel
+    'plan'     => fn () => (string) (usuario()['plan_codigo'] ?? ''),
+]);
+}

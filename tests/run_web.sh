@@ -158,6 +158,14 @@ if [ "${1:-}" != "central" ]; then
 fi
 echo; echo "==================== prueba_web_tufactura (factura electrónica con TuFactura) ===================="
 bash tests/prueba_web_tufactura.sh || FALLO=1
+{
+  echo; echo "==================== prueba_avisos (Avisos de Tukán: ventana y campanita para los administradores, con el Panel real de tukan-central) ===================="
+  if [ -f "${TUKAN_CENTRAL_DIR:-$(pwd)/../tukan-central}/public/avisos_api.php" ]; then
+    DB="${DB}_avisos" bash tests/prueba_avisos.sh || FALLO=1
+  else
+    echo "AVISO: no se corrió (falta tukan-central con la rama avisos-tukan; use TUKAN_CENTRAL_DIR)"
+  fi
+}
 echo
 if grep -qiE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log; then
   echo "AVISOS DE PHP en los sitios de prueba:"; grep -hiE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log | sort | uniq -c | head -30
