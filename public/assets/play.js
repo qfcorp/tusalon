@@ -1,5 +1,6 @@
 // Cobro de planes dentro de la app de Android (Google Play Billing, por la Digital Goods API).
 (() => {
+    const TR = window.TR || (t => t);   // Tukán Idiomas
     const caja = document.getElementById('pago-play');
     if (!caja) return;
     const estado = document.getElementById('play-estado');
@@ -15,14 +16,14 @@
 
     (async () => {
         if (!('getDigitalGoodsService' in window)) {
-            avisar('Para pagar con Google Play, abre TuSalón desde la app instalada desde Play Store.');
+            avisar(TR('Para pagar con Google Play, abre TuSalón desde la app instalada desde Play Store.'));
             return;
         }
         let servicio;
         try {
             servicio = await window.getDigitalGoodsService(METODO);
         } catch (e) {
-            avisar('Google Play no está disponible en este celular. Actualiza Play Store e intenta de nuevo.', 'error');
+            avisar(TR(TR(TR('Google Play no está disponible en este celular. Actualiza Play Store e intenta de nuevo.'))), 'error');
             return;
         }
         // Compras que el sistema todavía no tenga registradas (por ejemplo, si se cortó el internet al pagar)
@@ -41,9 +42,9 @@
                 const b = botones.find(x => x.dataset.producto === d.itemId);
                 if (b) b.disabled = false;
             }
-            avisar(detalles.length ? 'Elige tu plan. El pago lo hace Google Play.' : 'Los planes todavía no están disponibles en Google Play.', detalles.length ? 'ok' : 'error');
+            avisar(detalles.length ? TR(TR(TR('Elige tu plan. El pago lo hace Google Play.'))) : TR(TR(TR('Los planes todavía no están disponibles en Google Play.'))), detalles.length ? 'ok' : 'error');
         } catch (e) {
-            avisar('No se pudieron cargar los precios. Revisa tu internet e intenta de nuevo.', 'error');
+            avisar(TR(TR(TR('No se pudieron cargar los precios. Revisa tu internet e intenta de nuevo.'))), 'error');
         }
 
         botones.forEach(b => b.addEventListener('click', async () => {
@@ -54,22 +55,22 @@
                     { total: { label: 'Total', amount: { currency: 'USD', value: '0' } } });
                 respuesta = await pedido.show();
             } catch (e) {
-                avisar('No se completó el pago.', 'error');
+                avisar(TR(TR(TR('No se completó el pago.'))), 'error');
                 return;
             }
-            avisar('Confirmando tu pago con Google…');
+            avisar(TR(TR(TR('Confirmando tu pago con Google…'))));
             try {
                 const r = await registrar(producto, respuesta.details.purchaseToken);
                 await respuesta.complete(r.ok ? 'success' : 'fail');
                 if (r.ok) {
-                    avisar(`¡Listo! Tu plan quedó activo hasta el ${r.hasta}.`, 'ok');
+                    avisar(TR('¡Listo! Tu plan quedó activo hasta el {0}.').replace('{0}', r.hasta), 'ok');
                     setTimeout(() => { location.href = caja.dataset.volver; }, 2500);
                 } else {
-                    avisar(r.error || 'No se pudo confirmar el pago. Escríbenos.', 'error');
+                    avisar(r.error || TR(TR(TR('No se pudo confirmar el pago. Escríbenos.'))), 'error');
                 }
             } catch (e) {
                 await respuesta.complete('fail');
-                avisar('Se cortó la conexión. Abre esta página otra vez: tu pago se registra solo.', 'error');
+                avisar(TR(TR(TR('Se cortó la conexión. Abre esta página otra vez: tu pago se registra solo.'))), 'error');
             }
         }));
     })();

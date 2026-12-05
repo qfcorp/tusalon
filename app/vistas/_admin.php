@@ -21,6 +21,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuSalon\TukanCentral::c
 <link rel="stylesheet" href="/assets/tukan-ui.css?v=1">
 <link rel="stylesheet" href="/assets/app.css?v=17">
 <style>:root{ --tk-color:#DB2967; --tk-color-claro:#E7719A; --tk-color-texto:#ffffff; }</style>
+<?= tukan_idioma_js(frases_js()) ?>
 </head>
 <body class="tk admin-tk <?= $admin ? 'con-sesion' : 'sin-sesion tk-sin-menu' ?><?= en_app_ios() ? ' tukan-ios' : '' ?>">
 <header class="tk-arriba no-imprimir">
@@ -32,7 +33,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuSalon\TukanCentral::c
     <?php if ($admin): ?>
     <div class="tk-usuario">
         <?php if ($volverCentral): ?><a class="tk-boton chico secundario" href="<?= e($volverCentral) ?>">← Panel Tukán</a><?php endif; ?>
-        <span class="tk-nombre">👤 <?= e($admin['nombre'] ?? 'Superadministrador') ?></span><span class="tk-rol">Súper</span>
+        <?= tukan_idioma_selector() ?><span class="tk-nombre">👤 <?= e($admin['nombre'] ?? 'Superadministrador') ?></span><span class="tk-rol">Súper</span>
         <a class="tk-salir" href="<?= e(url('admin_salir')) ?>" title="Cerrar sesión">Salir</a>
     </div>
     <?php endif; ?>

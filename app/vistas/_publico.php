@@ -13,9 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css?v=14">
+<?= tukan_idioma_js(frases_js()) ?>
 </head>
 <body class="publico<?= en_app_ios() ? ' tukan-ios' : '' ?>">
 <main class="principal publico-principal" id="contenido">
+    <div style="text-align:right;margin:0 0 6px"><?= tukan_idioma_selector() ?></div>
     <?= $contenido ?>
     <p class="publico-pie">Reservas con <strong>TuSalón</strong></p>
 </main>
