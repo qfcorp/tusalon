@@ -2,6 +2,15 @@
 
 Última actualización: 29 de noviembre de 2026
 
+## 5 dic 2026 — Idiomas: español, inglés, francés, portugués e italiano (Tukán Idiomas v2)
+- TuSalón se puede ver en 5 idiomas. Botón 🌐 en la barra, en la pantalla de entrar y en las páginas públicas. Pieza compartida `src/tukan_idiomas.php` sin cambios (versión 2). Guía: `docs/IDIOMAS.md`.
+- Diccionarios en `idiomas/`: inglés 3425 de 3425 frases (completo); francés 1862, portugués 1852, italiano 1856 (lo ya traducido en otros programas Tukán, las pantallas públicas y los mensajes a clientes; lo demás sale en español).
+- El salón tiene su idioma por defecto (Horario y reservas → Idioma del salón, columna `salones.idioma`, migración `db/migraciones/017_idioma.sql`).
+  Los mensajes de WhatsApp y Telegram a los clientes salen en ese idioma (`Idioma::tr()`, línea por línea). Meses y días: `mes_nombre()` / `dia_nombre()`. Textos del JavaScript con `TR('…')`.
+- Siguen en español: privacidad y términos (textos legales), todo lo del SRI, las instrucciones de la IA y el panel del súper usuario. Lo que escriben las personas no se traduce.
+- Pruebas: `php tests/prueba_idiomas.php`; recorrido en inglés: `IDIOMA=en bash tests/recorrido_idiomas.sh`.
+- Pendiente: completar fr/pt/it; revisar con una persona que hable cada idioma; regenerar el manual y la presentación en PDF con la sección de idiomas (el generador necesita navegador). En el servidor: `bash deploy/instalar.sh` para aplicar la migración.
+
 ## 29 nov 2026 — Conector con el Panel Tukán Central: consulta de SOLO LECTURA para el bot de soporte (agenda del día)
 - Nueva operación de «ejecutar» (firmada v2 como las demás, con `cliente_id`): **`consultar_agenda_dia`** (datos: `fecha` opcional AAAA-MM-DD, por defecto hoy). Usa `Agenda::delDia`: citas del día con cliente, servicios, profesional, estado y precio; las canceladas/rechazadas no salen en la lista pero se cuentan («1 cancelada»).
 - Devuelve `resultado.mensajes` = lista de textos listos para WhatsApp (cada uno de 3500 letras o menos, máximo 6, español, emojis simples; si no caben dice «…y N más»), `total`, `citas` (lista estructurada) y `total_servicios`. Sin citas: «No hay citas agendadas para hoy / ese día». Fecha mala: 422 `datos.fecha`.

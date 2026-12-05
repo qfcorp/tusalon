@@ -3,6 +3,8 @@
 Software para peluquerías y barberías de Ecuador, de la marca Tukán Software.
 Dirección: **tusalon.tukanec.com** (servidor qfcorp). Web de la marca: tukansoftware.com.
 
+- **Idiomas (5 dic 2026):** español, inglés, francés, portugués e italiano con el botón 🌐 (Tukán Idiomas v2). El salón elige su idioma en Horario y reservas → Idioma del salón: es el de la página pública y el de los mensajes de WhatsApp y Telegram a sus clientes. Cómo funciona y cómo agregar frases: [docs/IDIOMAS.md](docs/IDIOMAS.md). Pruebas: `php tests/prueba_idiomas.php` y `bash tests/recorrido_idiomas.sh`.
+
 - Presentación de ventas: [docs/TuSalon_Presentacion.pdf](docs/TuSalon_Presentacion.pdf) (fuente: `docs/presentacion/presentacion.html`; se regenera con `generar.sh`)
 
 Un mismo local puede tener 4 tipos de peluquero a la vez: dueño que atiende, empleado (sueldo y/o comisión), porcentaje (50/50, 60/40) y alquiler de puesto.
@@ -140,6 +142,8 @@ El instalador ya las deja programadas. Son estas dos líneas de cron:
 - Cada día a las 3:15: copia de la base y de las fotos en `/var/backups/tusalon` (solo legible por el servidor). Para restaurar: `pg_restore -d tusalon --clean archivo.dump`.
 
 ## Correr las pruebas
+
+Idiomas (rápido, sin base de datos): `php tests/prueba_idiomas.php`. Recorrido de pantallas en inglés: `IDIOMA=en bash tests/recorrido_idiomas.sh`.
 Solo en una base de prueba (el script la borra y la vuelve a crear):
 
 ```bash
