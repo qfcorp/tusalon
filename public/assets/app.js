@@ -1,3 +1,5 @@
+/* Idiomas: TR('texto') devuelve la traducción (la pone tukan_idioma_js() en la página); sin ella, el mismo texto. */
+window.TR = window.TR || function (t) { return t; };
 // TuSalón — comportamientos pequeños, sin librerías.
 document.addEventListener('DOMContentLoaded', () => {
     // Mostrar los campos de pago según el tipo de peluquero elegido

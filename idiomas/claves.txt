@@ -1,0 +1,2110 @@
+! 🎉 Todo el equipo de {s} te desea un día espectacular
+! 🎉 Todo el equipo de {s} te desea un día espectacular.
+${n} al mes
+% de productos
+% de servicios
+% del servicio
+(0 si es solo comisión)
+(Ecuador por defecto)
+(citas a las que no llegó sin avisar). No puede reservar en línea.
+(código)
+(día y mes)
+(días; vacío = no vence)
+(ej. número de factura)
+(el cliente sube la foto del comprobante)
+(falta dinero).
+(hasta el
+(le quedan {s})
+(lo que ya pagaste)
+(lo que ya pagó)
+(lo quitaste del plan)
+(mínimo 8 caracteres)
+(mínimo 8 caracteres; dásela tú)
+(negativo para quitar)
+(no vale ante el SRI) y pasar a facturas reales cuando estés listo.
+(no vienen hace {s} semanas o más)
+(opcional)
+(opcional, se confirma solo)
+(opcional, sin el año)
+(para avisarte si una factura viene a nombre de otra persona)
+(para el WhatsApp)
+(para enviársela)
+(para la factura, opcional)
+(para que el cliente no falte)
+(para usar paquetes, puntos y sumarle puntos)
+(puedes cambiar el precio para este cliente)
+(puedes cambiar el precio)
+(se encendió también
+(solo lo ves tú)
+(tiene {s}, desde {s})
+(tintes, productos)
+(todavía no está guardada)
+(todo)
+(tu plan)
+(vacío = lo que alcance)
+(y precio si es distinto)
+) y pégala aquí.
+). Diferencia:
++ IVA
++ IVA =
+, con un toque o sola al cobrar. Le llega al cliente por correo con el PDF y el XML.
+, elige el mes y toca
+. Con {n} puntos tiene
+. Elige la nueva hora; la anterior se libera cuando reserves la nueva.
+. Listo.
+. Puedes elegir varios o un .zip.
+. Quien trabaja por porcentaje se lleva su % y quien alquila se queda con todo.
+. Se descuenta del valor total. La hora queda apartada para ti mientras tanto.
+. Se descuenta solo.
+. Trae todas las facturas del mes de una vez.
+0 % (no grava IVA)
+1 día
+1 día antes
+1 falta
+100 puntos valen ($)
+2 días antes
+20 vol
+5 cortes
+: la hora de cierre debe ser después de la de apertura.
+: las horas o el almuerzo no cuadran.
+A cobrar hoy
+A la tarjeta de regalo le quedan
+A la tarjeta solo le quedan
+A nombre de otra persona
+A pedido del cliente
+A quien te califique con 4 o 5 estrellas se le invita a dejar su reseña en Google.
+A todos los clientes
+AB12-CD34
+Abre el {s}
+Abril {n}
+Abrir
+Abrir Telegram
+Abrir el menú
+Acción
+Acción no válida.
+Aceptar
+Aceptar cita
+Activa JavaScript en tu navegador para ver las horas libres.
+Activo
+Administrador
+Administradores
+Agenda
+Agenda de {s}
+Agenda por sillas y citas (con WhatsApp de un toque para recordar)
+Agenda tu primera cita
+Agenda · TuSalón
+Agendar a partir de un mensaje
+Agendar cita
+Agendar con {s} a las {s}
+Agendar en tu silla
+Agosto {n}
+Agrega a tu equipo
+Agrega a tu equipo (quienes atienden en el salón)
+Agrega todos los peluqueros que necesites. Sin este módulo, hasta 3 personas (contando al dueño).
+Agrega tu primer servicio.
+Agrega tus servicios y sus precios
+Agregar a inicio
+Agregar a la pantalla principal
+Agregar al equipo
+Agregar peluquero
+Agregar producto
+Agregar servicio
+Ahorro
+Al cerrar, el local le paga su parte.
+Al cerrar, él le paga al local su parte.
+Al cliente le llega este valor en la confirmación.
+Al cliente le llegó la confirmación con el valor por Telegram.
+Al dueño y al peluquero
+Al peluquero
+Al reservar, el cliente paga una parte. Mientras no pague, la reserva queda como solicitud. Cuando confirmas el pago, entra a tu caja y al cobrar la cita se descuenta solo.
+Al servidor le falta el programa para leer XML (php-xml). Avísale a Tukán.
+Alergias
+Algo falló al procesar esta página. Intenta de nuevo; si sigue pasando, escríbenos por WhatsApp.
+Almuerzo
+Almuerzo desde el {s}
+Almuerzo hasta el {s}
+Alquila
+Alquila el puesto
+Ambiente de pruebas (no valen ante el SRI)
+Antes
+Antes de seguir, lee y acepta
+Anticipo cita
+Anticipo confirmado. Entró a la caja de hoy y se descontará al cobrar.
+Anticipo de
+Anticipo en línea
+Anticipo pagado
+Anticipo para asegurar tu cita: {s}
+Anticipo por pagar
+Anticipo: {s}
+Anual
+Anulada
+Anulado
+Anular
+Aparece al cobrar
+Approved
+Aquí te avisamos de comprobantes por revisar, productos que se acaban, citas por recordar y cumpleaños.
+Aquí verás cada servicio que te hagas, con el peluquero que te atendió{s}
+Aquí verás cada servicio que te hagas, con el peluquero que te atendió{s}.
+Archivo .txt
+Archivos
+Archivos XML
+Argentina
+Arma la cita a partir del mensaje de WhatsApp del cliente con una hora libre de tu agenda, escribe el mensaje para los clientes que no vuelven y responde las dudas al instante.
+Arma la cita con el mensaje que te mandó el cliente y escribe el mensaje para los clientes que no vuelven. Tú revisas antes de guardar o enviar.
+Arriendo
+Arriendo de
+Asistente IA
+Asistente IA · TuSalón
+Atendida
+Atendida y cobrada
+Atiende en su silla. No cobra comisión.
+Autorizada
+Avisar a
+Avisarme cuando queden
+Avisarme de clientes que no vuelven en
+Avisos a clientes
+Avisos a clientes · TuSalón
+Avisos automáticos
+Avisos automáticos por Telegram
+Avisos por Telegram
+Avisos recientes
+Avisos:
+Avísale al cliente con un toque:
+Ayuda
+Ayuda · TuSalón
+Aún no has vendido paquetes.
+Aún no has vendido tarjetas de regalo.
+Aún no tienes avisos.
+Aún no tienes clientes. Se agregan solos al agendar citas, o puedes crearlos aquí.
+Barba
+Bloquear esas fechas
+Bloquear reservas en línea tras
+Bolivia
+Borrador de la cita
+Borrador en TuFactura
+Borrar
+Borrar cliente
+Borrar mi cuenta
+Brasil
+Buenas noches
+Buenas noches, {s} 👋
+Buenas tardes
+Buenas tardes, {s} 👋
+Buenos días
+Buenos días, {s} 👋
+Buscando horas libres…
+Buscar
+Buscar en el SRI
+Buscar por nombre o celular
+Buscar tarjeta por código
+Cada año
+Cada cobro de
+Cada cobro de TuSalón puede salir como
+Cada cuánto
+Cada peluquero acepta las suyas desde su portal (tú también puedes).
+Cada peluquero entra con su propio acceso desde su celular (se instala como app): ve sus citas, lo que hizo, lo que ganó y su saldo, sin ver la caja ni nada tuyo.
+Cada proveedor recuerda su categoría: cuando cambias una, las demás facturas de ese proveedor y las próximas se clasifican igual. Las notas de crédito restan.
+Cada sesión
+Caja
+Caja cerrada con una diferencia de
+Caja cerrada. El efectivo cuadra.
+Caja · TuSalón
+Califica tu servicio en 10 segundos: {s}/?r=confirmar&t={s}
+Calificación del cliente:
+Calificación promedio: {s} ★ ({s}
+Calificación · {s}
+Cambiar contraseña
+Cambiar día u hora
+Cambiar ni desactivar la cuenta del dueño
+Cambios
+Cambios de plan pagados con tarjeta aplicados: {s}
+Cambios de plan pagados:
+Canadá
+Cancelada
+Cancelando su plan… espere unos segundos, no cierre esta página.
+Cancelando tu plan… espera unos segundos, no cierres esta página.
+Cancelar
+Cancelar cita
+Cancelar mi cita
+Cancelar mi plan
+Cancelaron (el cliente)
+Cancelaste el pago. Puedes intentarlo de nuevo o pagar por transferencia.
+Canceled
+Canjear puntos
+Canjeó como descuento
+Cantidad
+Cantidad de {s}
+Cargando los precios de Google Play…
+Cargar arriendo {s}
+Categoría de la factura de {s}
+Categoría guardada. Las próximas facturas de ese proveedor se clasifican solas.
+Celular
+Celular / WhatsApp
+Celular de DeUna
+Celular de quien la recibe
+Cerrado
+Cerrar caja
+Cerrar sesión
+Chile
+Cierra el {s}
+Cierre de caja
+Cita aceptada ✅
+Cita aceptada. Ya está en la agenda.
+Cita actualizada.
+Cita agendada en tu silla.
+Cita agendada.
+Cita cancelada
+Cita cancelada.
+Cita confirmada
+Cita confirmada.
+Cita de {s} a las {s}
+Cita no encontrada · TuSalón
+Cita reabierta.
+Cita · TuSalón
+Citas pedidas en línea
+Citas por atender
+Ciudad
+Clave de TuFactura
+Clave de acceso
+Claves
+Claves de acceso
+Cliente
+Cliente borrado.
+Cliente creado.
+Cliente de
+Cliente guardado.
+Cliente nuevo o sin nombre
+Cliente paga
+Cliente propio
+Cliente · TuSalón
+Cliente: {s}
+Clientes
+Clientes con más puntos
+Clientes con su historial, cumpleaños y faltas
+Clientes nuevos · {s} reservas en línea
+Clientes nuevos: {s} · Reservas en línea: {s}
+Clientes por recuperar
+Clientes privados de quien alquila
+Clientes y reservas
+Clientes y ventas
+Clientes · TuSalón
+Cobra tu primer servicio
+Cobrado
+Cobrar
+Cobrar {s}
+Cobrar · TuSalón
+Cobrar, caja del día y cierre de caja
+Cobrar, confirmar anticipos y cerrar la caja del día
+Cobraron los peluqueros directo
+Cobros del día
+Cobros del local de hoy
+Cobros recientes
+Colombia
+Comisión de productos (%)
+Comisión de servicios (%)
+Comisión producto
+Comisión servicio
+Como invitado
+Comparte este enlace en tu Instagram, Facebook y estado de WhatsApp:
+Compartir
+Compartir por WhatsApp
+Completa
+Completa estos pasos y tu salón queda listo ({s} de {s})
+Completar con el SRI
+Completo
+Comprado el {s} · {s} · usó {s} de {s}
+Comprobante del anticipo
+Comprobante no encontrado.
+Comprobante no válido
+Comprobante por revisar
+Comprobante rechazado. El cliente puede subir otro desde su enlace.
+Con
+Con anticipo, paquete, tarjeta de regalo o puntos, el cobro va por la caja del local.
+Con cédula o RUC ecuatoriano válido siempre se factura con IVA. Con otro país y sin cédula/RUC válido, la factura sale sin IVA.
+Con quién
+Con su propio QR, transferencia o efectivo
+Con sus módulos paga
+Con tus módulos pagas
+Con: {s}
+Concepto
+Conecta tu cuenta de TuFactura
+Conectado con TuFactura:
+Conectar mi Telegram
+Conectar y probar
+Configura tu horario para ver esto.
+Configuración
+Configuración → Conexiones con otros sistemas
+Configure el correo de Tukán
+Confirma o cancela aquí: {s}
+Confirma o cancela aquí: {s}/?r=confirmar&t={s}
+Confirmada
+Confirmando tu pago con Google…
+Confirmar, cambiar o cancelar
+Confirmo que voy ✅
+Conoce TuFactura
+Contactada
+Conteo físico
+Contraseña
+Contraseña de {s} cambiada
+Contraseña de {s} cambiada.
+Contraseña: {s}
+Contratar
+Contratar mi plan
+Contáctanos para contratar tu plan. Tus citas, clientes y cobros están guardados: sigues donde lo dejaste.
+Copia el
+Copia la clave (empieza con
+Copia y pega el mensaje de WhatsApp tal cual.
+Corrección de conteo
+Corregir
+Corregir conteo
+Correo
+Correo con el que entra
+Correo de prueba: ENVIADO a {s}
+Correo de prueba: ERROR - {s}
+Correo del cliente
+Correo enviado a
+Corte de caballero
+Corte de dama
+Corte degradado
+Corte y barba
+Costo de cada uno
+Crea todos los servicios que ofreces, con lo que cobras y lo que pagas al peluquero.
+Crea una aplicación tipo
+Crea una contraseña
+Crear administrador
+Crear clave
+Crear cuenta de recepción
+Crear ficha técnica
+Crear mi cuenta
+Crear paquete
+Crear tarjeta
+Crear, editar y desactivar a otros administradores, a recepción y a los peluqueros
+Cualquier momento
+Cuando agendes una cita, aparece aquí.
+Cuando esté disponible necesitarás tu firma electrónica (.p12) y una cuenta de TuFactura de Tukán Software.
+Cuando quieras, te esperamos para consentirte.
+Cuando un cliente reserva en línea
+Cuba
+Cuenta de recepción
+Cuenta lo que hay en el estante y escribe el número real.
+Cuentas
+Cuentas cerradas
+Cuentas del equipo
+Cuentas del equipo: comisiones, reparto del porcentaje, propinas y arriendo
+Cuentas para quien atiende el mostrador: agenda, cobra y cierra la caja sin ver tus ganancias.
+Cuentas · TuSalón
+Cumpleaños
+Cumpleaños guardado.
+Cuánto le debes a cada peluquero, o cuánto te debe.
+Cuéntanos más
+Cédula, RUC o pasaporte
+Código
+Código de 2 pasos
+Código, ej. AB12-CD34
+Cómo activarlo
+Cómo funcionan
+Cómo pagó
+Cómo pagó el anticipo
+Cómo pagó lo que falta
+Cómo quieres reservar
+Dar puntos a mis clientes
+Darle acceso a su portal
+Dato no encontrado en este salón.
+Datos del producto
+Datos para transferencia
+De parte de
+DeUna
+DeUna:
+Debe haber en efectivo
+Debe pagar un anticipo de $
+Debería haber {s}
+Debería haber {s}.
+Debía haber
+Deja el almuerzo vacío si no tiene hora fija.
+Deja el mouse sobre un servicio para ver qué incluye y cuánto dura. En el celular toca
+Dejar de recibir avisos
+Demasiados intentos. Espera unos minutos y vuelve a probar.
+Demo
+Demo: te quedan {n} día.
+Demo: te quedan {n} días.
+Demo: termina hoy.
+Desactivarse ni cambiarse el tipo de cuenta a sí mismo
+Descarga el manual y la guía de primeros pasos.
+Descargar el manual
+Descargar los primeros pasos
+Descargar reporte
+Descargue el manual completo y la guía de primeros pasos en PDF.
+Descartada
+Descontar
+Desde
+Desde el próximo cobro
+Desde la hora
+Desmarca a quien no lo hace. Deja el precio vacío para usar el precio normal.
+Desmárcalo si ya no lo manejas (se guarda su historial).
+Después
+Después de lo del equipo
+Detalle
+Devolver acceso
+Diciembre {n}
+Diferencia
+Dinero
+Dinero y reportes
+Dirección
+Dom
+Domingo
+Domingo {n}/{n}
+Dueño
+Duración (minutos)
+Día
+Día anterior
+Día de tu cumpleaños
+Día del cumpleaños
+Día más flojo: {s}
+Día más flojo: {s} ({s} citas)
+Día siguiente
+Días libres distintos, otra hora de entrada o salida, almuerzo.
+Días y horas
+Días y horas de atención
+Ecuador
+Editar
+Efectivo
+Ejemplo: un cliente que paga {s} gana
+El IVA debe ser 15 %, 5 % o 0 %.
+El RUC tiene 13 números y la cédula 10.
+El SRI la devolvió
+El SRI no la autorizó:
+El Salvador
+El WhatsApp de ventas debe tener el código del país, ej. 593991234567.
+El XML que te manda el proveedor por correo, o los que bajas de
+El administrador del negocio debe conectar la cuenta de TuFactura.
+El anticipo en línea no está en tu plan.
+El anticipo fijo debe estar entre $1 y $500.
+El archivo debe ser una foto (JPG, PNG o WebP).
+El celular de DeUna no es válido (ej. 0991234567).
+El celular no es válido (ej. 0991234567).
+El cliente autorizó las fotos
+El cliente la pidió en línea{s}
+El cliente la pidió en línea{s}.
+El cliente la ve al reservar, junto con la duración.
+El cliente no dio permiso para guardar fotos.
+El cliente no tiene cuenta. Las fotos se guardan solo para clientes con cuenta.
+El cliente no tiene tantos puntos.
+El cliente paga varias sesiones por adelantado. Cada vez que viene, se descuenta una al cobrar.
+El cliente puede cancelar o cambiar hasta
+El cliente puede crear su cuenta y dar permiso cuando reserve en línea.
+El cobro no tiene nada que facturar (sin servicios ni productos con valor).
+El conteo coincide. No hubo cambios.
+El conteo no puede ser negativo.
+El correo de Tukán no está configurado (falta
+El correo del destinatario no es válido.
+El correo no es válido.
+El correo o la contraseña no coinciden.
+El correo para responder (Reply-To) no es válido.
+El cumpleaños (día y mes) lo pone el cliente al crear su cuenta, o tú en su ficha.
+El dinero entra hoy a la caja. Cuando el cliente venga, al cobrar marca "Usar sesión del paquete".
+El dueño configuró que otra persona acepta las reservas.
+El dueño o el peluquero
+El dueño también lo ve en su Mi plan.
+El enlace está incompleto o ya no existe. Escribe al salón para ayudarte.
+El local cobró un servicio suyo
+El local te debe
+El mensaje lleva el valor y un enlace para que el cliente confirme o cancele con un toque. {s}
+El monto no puede ser negativo.
+El máximo de personas debe ser 1 o más (vacío = sin límite).
+El mínimo para canjear debe estar entre 1 y 100.000 puntos.
+El número de 49 dígitos que viene en la factura (debajo del código de barras). Pega una o varias; las buscamos
+El número de 49 dígitos que viene en la factura (debajo del código de barras). Pega una o varias; las buscamos en el SRI (hasta 15 por vez).
+El pago con Google Play no está activo.
+El pago con tarjeta no está disponible por ahora. Escríbele a Tukán y te ayudamos.
+El pago con tarjeta no está disponible por ahora. Usa «Enviar por WhatsApp».
+El pago fijo se aplica a los
+El pago lo hace Google Play con tu cuenta de Google. Se renueva solo; lo cancelas cuando quieras en Play Store → Pagos y suscripciones.
+El pago no se aprobó. Puedes intentarlo de nuevo o pagar por transferencia.
+El pago no se completó y no se te cobró nada. Puedes intentarlo otra vez, con la misma tarjeta o con otra.
+El paquete "{s}" no incluye ese servicio
+El paquete "{s}" no incluye ese servicio.
+El paquete "{s}" venció el
+El paquete "{s}" ya no tiene sesiones
+El paquete "{s}" ya no tiene sesiones.
+El paquete debe tener de 2 a 100 sesiones.
+El peluquero de la cita
+El peluquero directamente
+El porcentaje de anticipo debe estar entre 5 % y 100 %.
+El porcentaje del profesional debe estar entre 1 y 99.
+El portal del peluquero no está en el plan de este salón. Pídele al dueño que lo agregue en Mi plan para volver a entrar.
+El portal del peluquero no está en tu plan.
+El precio acordado debe estar entre 0 y 100.000.
+El precio de cada módulo extra no es válido.
+El precio y el costo no pueden ser negativos.
+El profesional {s} no tiene regla de pago vigente al {s}
+El rol de pagos es solo para empleados.
+El salón la está confirmando
+El salón la está confirmando y te avisará por WhatsApp. Mientras tanto, esta hora queda apartada para ti.
+El salón no pudo validar tu comprobante. Revisa los datos y sube otro, o escríbeles.
+El salón puede guardar fotos de mis cortes
+El servidor de correo ({s}) no aceptó el ingreso:
+El servidor de correo ({s}) no aceptó {s}:
+El servidor de correo rechazó el usuario o la clave ({s}). Revisa la clave del buzón en Hestia y vuelve a correr configurar_correo.sh
+El servidor de correo rechazó el usuario o la clave ({s}). Revisa la clave del buzón en Hestia y vuelve a correr configurar_correo.sh.
+El sistema crea un código único. Al cobrar, escribe el código y se descuenta del saldo.
+El sistema de pagos no devolvió el enlace. Intenta otra vez.
+El stock inicial no puede ser negativo.
+El stock mínimo no puede ser negativo.
+El tiempo de exposición debe estar entre 1 y 600 minutos.
+El valor a usar de la tarjeta debe ser mayor a cero.
+El valor de cada punto debe estar entre $0,0001 y $10.
+El valor de la tarjeta debe ser de $1 a $1.000.
+El valor no puede ser negativo.
+Elegido · incluido en tu plan
+Elegir
+Elegir otro plan
+Elegir…
+Elige a quién avisar.
+Elige a quién pedir anticipo.
+Elige al menos un servicio.
+Elige cada cuánto pagar el plan
+Elige con quién es la cita.
+Elige con quién quieres tu cita.
+Elige cómo trabaja.
+Elige de 1 a 5 estrellas
+Elige de 1 a 5 estrellas.
+Elige el archivo .txt que bajaste del SRI.
+Elige el cliente arriba para usar sus paquetes o puntos.
+Elige el día y la hora.
+Elige el módulo que quieres.
+Elige el plan y cada cuánto pagar. Se activa solo apenas se aprueba el pago.
+Elige el plan y cada cuánto quieres pagar.
+Elige el servicio que incluye el paquete.
+Elige el tipo de pausa.
+Elige las fechas.
+Elige peluquero, servicio y día para ver las horas libres.
+Elige quién acepta las reservas.
+Elige quién atendió.
+Elige quién hizo el trabajo.
+Elige si el anticipo es porcentaje o valor fijo.
+Elige tu plan y paga aquí mismo: tu cuenta queda activa sin esperar a nadie y todo lo que cargaste en la demo se queda.
+Elige tu plan. El pago lo hace Google Play.
+Elige un cliente de la lista.
+Elige un paquete.
+Elige un plan.
+Elige un servicio.
+Elige un servicio…
+Elige una contraseña (mínimo 10 caracteres, no se ve al escribir):
+Elige una hora para tu cita.
+Elige uno o varios archivos XML (o un .zip con los XML).
+Empleado
+En Chrome: menú
+En SRI en línea:
+En el iPhone (Safari): toca
+En el servidor, una sola vez:
+En la app cancelas en Google Play → Pagos y suscripciones.
+En la app el plan se paga con Google Play.
+En revisión
+Encendido
+Enero {n}
+Enlace
+Enlace de cada cita para que el cliente confirme, cancele o califique
+Enlace de reservas
+Enlace para reseñas en Google
+Entra
+Entra a
+Entra a tu cuenta
+Entra aquí
+Entra en: {s}/?r=admin_entrar
+Entra por la misma página que tú, con su correo y contraseña. Los avisos de reservas que te llegan a ti también le llegan a recepción.
+Entrar
+Entrar a su demo
+Entrar · TuSalón
+Entró a la caja del local
+Entró a la caja hoy
+Entró escribiendo su clave y código de 2 pasos (login del programa) · IP
+Enviado el {s}
+Enviado el {s}.
+Enviar WhatsApp al cliente
+Enviar calificación
+Enviar comprobante
+Enviar este reporte a mi Telegram
+Enviar por WhatsApp
+Enviar por correo
+Enviar recordatorio por WhatsApp
+Equipo
+Equipo con los 4 tipos de peluquero: dueño, empleado, porcentaje y alquiler de puesto
+Equipo · TuSalón
+Equipo:
+Es el idioma de lo que ve tu cliente si no eligió otro: la página de reservas, los mensajes de WhatsApp y de Telegram. Cada persona puede elegir el suyo con el botón 🌐.
+Es la cuenta principal ante Tukán. Nadie más la puede cambiar ni desactivar.
+Esa cita ya no se puede cobrar.
+Esa cuenta se maneja en Equipo.
+Esa fecha de cumpleaños no existe.
+Esa hora se acaba de ocupar. Elige otra, por favor.
+Esa hora ya no está disponible. Elige otra, por favor.
+Esa hora ya pasó.
+Esa información no está disponible en la app. Pregúntenos cómo hacer algo en TuSalón: citas, clientes, cobros, caja y más.
+Esa tarjeta de regalo fue anulada.
+Esa tarjeta de regalo venció el
+Escriba su pregunta
+Escriba su pregunta.
+Escribe al menos el trabajo, el tono o la fórmula.
+Escribe cuántos puntos sumar o restar.
+Escribe el motivo.
+Escribe el nombre de la persona de recepción.
+Escribe el nombre del cliente.
+Escribe el nombre del dueño.
+Escribe el nombre del peluquero.
+Escribe el nombre del plan.
+Escribe el nombre del producto.
+Escribe el nombre del salón o barbería.
+Escribe el nombre del servicio.
+Escribe el nombre.
+Escribe el pasaporte o documento del cliente (5 a 13 letras o números), o su cédula o RUC de Ecuador.
+Escribe el precio que cobras al cliente.
+Escribe otra vez tu contraseña y el código de 6 dígitos de tu app (o uno de respaldo).
+Escribe tu nombre.
+Escribe un celular válido, por ejemplo 0991234567.
+Escribe una cédula o RUC de Ecuador válido (revisa los números).
+Escribe «
+Escribir a Tukán por WhatsApp
+Escribir a Tukán por WhatsApp (+{n})
+Escribir ahora por WhatsApp
+Escribir al salón
+Escribir mensaje
+Escribir por WhatsApp
+Escribirle por WhatsApp
+Escríbela otra vez:
+Ese cambio de plan sí tiene un valor: revisa el cálculo.
+Ese cliente no existe.
+Ese correo ya se usa en otra cuenta.
+Ese día no atiende (vacaciones o permiso). Prueba otro día u otro peluquero.
+Ese día no atiende. Prueba otro día u otro peluquero.
+Ese día no se atiende.
+Ese enlace ya se usó o caducó. Genera uno nuevo desde TuSalón.
+Ese enlace ya se usó o caducó. Genera uno nuevo desde tu cuenta.
+Ese horario choca con
+Ese módulo no existe en TuSalón:
+Ese módulo no existe.
+Ese módulo ya está en tu plan.
+Ese pago no existe o ya estaba anulado.
+Ese pago ya no está pendiente.
+Ese paquete no es de este cliente.
+Ese peluquero no hace el servicio que tenías elegido. Elige otro servicio.
+Ese peluquero no hace ese servicio. Elige otro peluquero o servicio.
+Ese peluquero no hace este servicio. Elige otro servicio u otro peluquero.
+Ese plan no existe en TuSalón.
+Ese producto no está a la venta.
+Ese salón no existe.
+Ese salón ya está en la papelera.
+Ese servicio no lo hace el peluquero que elegiste. Elige otro servicio u otro peluquero.
+Ese servicio no se puede reservar en línea.
+España
+Esperando al SRI
+Espere un minuto antes de pedir otra vez, por favor.
+Espere un minuto antes de preguntar otra vez, por favor.
+Esta acción no está disponible en la app.
+Esta cita no es de tu salón.
+Esta cita no está a tu nombre.
+Esta cita no tiene anticipo por confirmar.
+Esta cita no tiene anticipo por pagar.
+Esta cita ya no está activa.
+Esta cita ya no se puede confirmar.
+Esta cita ya se cobró. Puedes verla en
+Esta cita ya tiene
+Esta función no está disponible en este salón.
+Esta pantalla no está disponible en la app.
+Esta página no está disponible.
+Esta solicitud ya fue respondida.
+Esta tarjeta fue anulada.
+Esta tarjeta ya venció.
+Estado
+Estado no válido.
+Estamos avisando al sistema de pagos: si pagaba con tarjeta, el cobro automático se cancela en unos minutos. No hace falta que vuelva a tocar nada.
+Estamos avisando al sistema de pagos: si pagabas con tarjeta, el cobro automático se cancela en unos minutos. No hace falta que vuelvas a tocar nada.
+Estamos confirmando esa hora para otro cliente. Elige otra hora o vuelve a intentar en unos minutos.
+Este cliente no tiene celular. Agrégalo en
+Este cliente no tiene celular: copia el mensaje.
+Este cliente ya tiene citas o cobros: no se puede borrar.
+Este es un correo de prueba. Si lo está leyendo, el correo de Tukán funciona.
+Este módulo no está incluido en tu plan.
+Este salón no tiene activado el pago con tarjeta.
+Este salón todavía no recibe reservas en línea.
+Estrellas
+Está afiliado al IESS
+Estás al día con el local
+Estás cambiando tu cita del
+Explicación para el cliente
+Extra
+Extras
+Factura
+Factura electrónica
+Factura electrónica con TuFactura
+Factura electrónica ·
+Factura quitada de tus gastos.
+Facturación electrónica → Comprobantes electrónicos recibidos
+Facturar
+Facturas
+Facturas hechas desde
+Facturas reales
+Facturas{s}
+Falta = no llegó y no avisó. Puedes perdonarlas en la ficha del cliente.
+Falta de pago
+Falta el valor del arriendo.
+Faltan los parámetros legales del año {s}
+Faltan menos de {s}
+Faltas permitidas: de 0 a 10.
+Faltas y cancelaciones
+Faltas: {s} · Cancelaciones del cliente: {s}
+Febrero {n}
+Fecha
+Ficha técnica
+Ficha técnica de color
+Ficha técnica · TuSalón
+Ficha técnica · {s}
+Foto
+Foto guardada. El cliente ya la ve en su historial.
+Foto no encontrada.
+Foto o captura del comprobante
+Foto {s}
+Foto {s} del servicio
+Fotos
+Fotos de tus servicios
+Fotos del servicio
+Fotos guardadas ({s})
+Fotos · TuSalón
+Francia
+Fórmula exacta
+Fórmula:
+Fórmulas de color y fotos de antes y después, para repetir el mismo resultado.
+Ganancia del local
+Ganancia del local hoy
+Ganancia después de gastos
+Ganancia real
+Ganó por su compra
+Gastos (facturas recibidas)
+Gastos (facturas recibidas): {s}
+Gastos con facturas
+Gastos con facturas del SRI
+Gastos de {s}
+Gastos y facturas
+Gastos y facturas · TuSalón
+Gastos y ganancia real con tus facturas
+Google Play no está disponible en este celular. Actualiza Play Store e intenta de nuevo.
+Google Play → Pagos y suscripciones → Suscripciones
+Gracias por visitarnos en
+Gracias por visitarnos en {s}, {s}. ¿Cómo te fue con {s}? Califícanos aquí: {s}/?r=confirmar&t={s}
+Gracias: aceptaste los términos y la política de privacidad.
+Guarda la fórmula de cada tinte (marca, tono, oxidante, tiempo) con fotos de antes y después, para repetirla igual la próxima vez.
+Guarda tu historial
+Guardar
+Guardar RUC
+Guardar anticipo
+Guardar cambios
+Guardar cliente
+Guardar ficha
+Guardar foto
+Guardar horario
+Guardar idioma
+Guatemala
+Hace {s} semanas que no te vemos. Reserva tu próxima cita aquí: {s}
+Hace {s} semanas · {s} visitas
+Hacerlo
+Hasta
+Hasta (incluido)
+Hasta 3 personas que atienden (el dueño cuenta)
+Hasta la hora
+Hay
+Hay en realidad
+Hay un servicio que no existe en este salón.
+Hay un servicio que no haces tú.
+Historial
+Historial de color ({s})
+Hola
+Hola {s}, te recordamos tu cita en {s} el {s} a las
+Hola {s}, te recordamos tu cita en {s} el {s} a las {s} con {s}. Responde SÍ para confirmar. ¡Te esperamos!
+Hola {s}, te recordamos tu cita en {s} mañana {s} a las {s} con {s}
+Hola {s}, te recordamos tu cita en {s} mañana {s} a las {s} con {s}.
+Hola {s}, tu cita en {s} quedó confirmada:
+Hola {s}, ¡te extrañamos en {s}! Hace {s} semanas que no te vemos. Reserva tu próxima cita aquí: {s}
+Hola, mi cuenta de TuSalón está pausada (
+Hola, quiero agendar una cita.
+Hola, quiero pasarme al plan
+Hola, quiero que me avisen cuando salga TuFactura (
+Hola, reservé una cita para el
+Hola, reservé una cita para el {s} a las {s} con {s}
+Hola, reservé una cita para el {s} a las {s} con {s}.
+Hola, te escribo por mi cita del
+Hola, {s}
+Honduras
+Hora
+Horario de
+Horario de {s}
+Horario de {s} guardado
+Horario de {s} guardado.
+Horario del salón y de cada peluquero, almuerzo y vacaciones
+Horario y reservas
+Horario y reservas en línea
+Horario y reservas · TuSalón
+Horas más vacías
+Horas más vacías:
+Horas más vacías: {s}
+Hoy
+Hoy no cumple años ningún cliente.
+IVA de lo que vendo
+IVA {s}
+Idea: una promoción en esas horas para llenarlas.
+Idioma
+Idioma del salón
+Idioma del salón guardado.
+Igora, Majirel, Koleston…
+Imprimir
+Inactivo
+Incluido en tu plan
+Iniciar
+Inicio
+Inicio · TuSalón
+Instala TuSalón en tu celular
+Instalar
+Intervalo no válido.
+Inventario
+Inventario y venta de productos
+Inventario · TuSalón
+Invitar a volver
+Italia
+Jue
+Jueves
+Jueves {n}/{n}
+Julio {n}
+Junio {n}
+La acepta el primero que la vea.
+La acepta {s}
+La agenda y la caja de tu peluquería
+La anticipación debe estar entre 0 y 48 horas.
+La base
+La base +
+La caja de este día ya está cerrada.
+La caja del local
+La cantidad que llegó debe ser mayor a cero.
+La cantidad usada debe ser mayor a cero.
+La cita queda reservada al instante.
+La clave de TuFactura empieza con tf_ y tiene 43 letras y números. Cópiala otra vez desde TuFactura → Configuración → Conexiones.
+La clave de TuFactura guardada no se puede leer (cambió la llave del programa). Pégala otra vez.
+La clave de TuFactura guardada no se puede leer. Pégala otra vez.
+La clave de TuFactura no es válida o la desactivaron. Pega una nueva.
+La comisión debe estar entre 0 y 100 %.
+La contraseña debe tener al menos 10 caracteres.
+La contraseña debe tener al menos 8 caracteres.
+La copia no se puede leer.
+La cuenta de recepción no está en el plan de este salón. Pídele al dueño que la agregue en Mi plan para volver a entrar.
+La cuenta del dueño no se puede cambiar.
+La diferencia es menor a $1: no se cobra.
+La diferencia es menor a $1: no se cobra. Ya tienes el plan
+La dirección de TuFactura no es válida (ejemplo:
+La duración debe estar entre 5 y 600 minutos.
+La factura electrónica no está activa en esta cuenta.
+La factura todavía no está autorizada.
+La fecha de vencimiento no es válida.
+La fecha final debe ser después de la inicial.
+La fecha no es válida.
+La foto pesa más de 10 MB.
+La frecuencia del arriendo debe ser semanal, quincenal o mensual.
+La ganancia del local, los gastos ni el reporte del mes
+La hora que pidió no estaba libre en la agenda: esta es la más cercana.
+La página caducó. Recárgala.
+La página caducó. Vuelve atrás y recarga antes de enviar.
+La solicitud venció y esa hora ya la tomó otra persona.
+La suscripción con tarjeta queda en
+La tarjeta de regalo se descuenta al registrar (según su saldo).
+La venta de productos no está en tu plan.
+La venta no tiene servicios ni productos.
+La vigencia debe ser de 7 a 730 días (o vacía si no vence).
+Las citas de hoy que faltan por atender
+Las contraseñas no coinciden. Vuelve a intentar.
+Las cuentas del equipo ni lo que gana cada peluquero
+Las facturas que te dan tus proveedores, leídas del SRI. TuSalón no hace facturas: solo lee las que recibes.
+Las horas de este día se están confirmando para otros clientes. Prueba otro día u otro peluquero.
+Las reservas en línea de este salón están temporalmente no disponibles. Intenta de nuevo más tarde.
+Las semanas se cambian en
+Las verás solo tú y el salón, en tu historial. Puedes cambiarlo cuando quieras.
+Le debes al local
+Le llega «Su demo de TuSalón está lista» con sus datos de entrada, desde info@tukansoftware.com.
+Le pagas sueldo, comisión o las dos cosas.
+Le recomendamos
+Le recomendamos cambiar la contraseña la primera vez que entre.
+Leí y acepto los términos y la política de privacidad
+Lista de los clientes que hace semanas no vienen, con el mensaje de WhatsApp listo para invitarlos a volver.
+Listo
+Listo, se descontó del stock.
+Listo, se sumó al stock.
+Listo, {s}. Aquí te llegarán las solicitudes de cita de TuSalón
+Listo, {s}. Aquí te llegarán las solicitudes de cita de TuSalón.
+Listo. En esas fechas no se ofrecerán horas de
+Listo. Pediste la cotización de «
+Listo. Sus faltas anteriores ya no cuentan y puede volver a reservar en línea.
+Listo. Te avisaremos si una factura viene a nombre de otra persona.
+Listo. {s} ya puede entrar con {s}
+Listo. {s} ya puede entrar con {s} y ver sus citas y lo que gana
+Listo. {s} ya puede entrar con {s} y ver sus citas y lo que gana.
+Listo. {s} ya puede entrar con {s}.
+Listo: contraseña cambiada para {s}
+Listo: contraseña cambiada para {s}.
+Listo: el salón puede guardar fotos de tus servicios.
+Listo: el salón ya no guardará nuevas fotos tuyas.
+Listo: super usuario creado para {s}
+Listo: super usuario creado para {s}.
+Listo: tu plan no se renovará.
+Listo: ya puedes elegir otro plan.
+Llega como solicitud y tú la aceptas o la rechazas.
+Llegó
+Llegó del proveedor
+Llegó mercadería
+Lo hizo
+Lo más vendido
+Lo más vendido, el mejor peluquero, las estrellas, las horas y días más vacíos y las faltas. Te llega solo el día 1 de cada mes.
+Lo más vendido, quién vendió más y las horas más vacías. Te llega solo por Telegram cada día 1.
+Lo más vendido:
+Lo que conviene revisar antes de que se te pase
+Lo que hiciste · {s}
+Lo que le pagas a un empleado por hacerlo. Vacío = usa su % de comisión.
+Lo que más se usa en el salón
+Lo que pagarías al contratar
+Lo que pagas al peluquero no puede ser mayor que el precio al cliente.
+Lo que produjiste en tu silla
+Lo que produjiste, lo que entró y lo que gana el local hoy
+Lo que siempre tienes
+Lo que te cuesta
+Lo que vendes y lo que usas en el salón, con aviso cuando algo se acaba.
+Lo quiero · Pedir cotización
+Lo uso en el salón
+Lo vendo al cliente
+Los avisos por Telegram se activan cuando el sistema tenga su bot configurado.
+Los clientes privados de quien alquila el puesto
+Los meses que paga no pueden ser más que los que recibe.
+Los módulos a elegir deben ser de 0 a 50.
+Los módulos ya contratados no se pueden quitar
+Los paquetes y las tarjetas de regalo no están en tu plan.
+Los planes todavía no están disponibles en Google Play.
+Los puntos están apagados. Actívalos en
+Los puntos no están activados en este salón.
+Los puntos no están en tu plan.
+Los puntos por cada dólar deben estar entre 0,1 y 100.
+Los puntos se ganan por lo que el cliente paga ese día (sin propina). Lo que paga con paquete, tarjeta de regalo o puntos no suma puntos.
+Los valores son
+Lun
+Lunes
+Lunes {n}/{n}
+Límite para cancelar no válido.
+Manual y primeros pasos
+Mar
+Marca
+Marca al menos un día de trabajo, o elige "Usa el horario del salón".
+Marca al menos un peluquero que haga este servicio.
+Marca al menos un servicio o un producto.
+Marca el servicio del paquete que vas a usar.
+Marcada como no asistió.
+Martes
+Martes {n}/{n}
+Marzo {n}
+Mayo {n}
+Mañana
+Mensaje
+Mensaje del cliente
+Mensaje para clientes que no vuelven
+Mensual
+Menú del panel
+Menú principal
+Mes
+Mes de tu cumpleaños
+Mes del cumpleaños
+Mi cuenta
+Mi día
+Mi plan
+Mi plan · TuSalón
+Mi portal · TuSalón
+Mientras está pausada no puedes trabajar en TuSalón y tu página de reservas dice "temporalmente no disponible". Tus datos están guardados.
+Mientras la solicitud espera, esa hora aparece "en confirmación" para los demás clientes.
+Mis clientes
+Mis clientes · TuSalón
+Mis precios ya incluyen el IVA
+Mié
+Miércoles
+Miércoles {n}/{n}
+Modo de prueba:
+Modulos
+Motivo
+Motivo:
+México
+Módulos que puedes agregar
+Nadie: se reserva sola
+Necesita: {s} (se agrega solo)
+Necesita: {s} (se agrega solo).
+Nicaragua
+No asististe
+No asistió
+No autorizada
+No disponible
+No disponible · TuSalón
+No encontramos esta cita
+No encontramos este salón
+No encontramos una hora libre para eso en las próximas dos semanas. Puede elegirla a mano en <a href="
+No encontré ninguna clave de acceso válida (son 49 números).
+No está en tu plan
+No está en tu plan · TuSalón
+No existe una tarjeta de regalo con ese código.
+No hay citas para mañana.
+No hay citas pendientes hoy.
+No hay clientes que hayan dejado de venir.
+No hay facturas en este mes.
+No hay facturas{s} en este mes
+No hay facturas{s} en este mes.
+No hay ninguna tarjeta con el código
+No hay solicitudes pendientes.
+No hay un comprobante por revisar en esta cita.
+No llegaron
+No llegó la foto. Intenta de nuevo.
+No llenar
+No pedir anticipo
+No puedes cambiarte el rol a ti mismo.
+No puedes desactivarte a ti mismo.
+No puedes escribir fichas de este cliente.
+No puedes ver la ficha de ese cliente.
+No quedan horas libres ese día. Prueba otro día u otro peluquero.
+No se aprobó
+No se completó el pago.
+No se encontró el cliente.
+No se encontró el paquete.
+No se encontró el producto.
+No se encontró esa cuenta.
+No se encontró ese cliente.
+No se encontró ese cobro.
+No se encontró la cita.
+No se encontró la factura o la conexión con TuFactura.
+No se encontró la ficha.
+No se encontró la foto.
+No se encontró la solicitud.
+No se pudieron cargar las horas. Revisa tu conexión.
+No se pudieron cargar los precios. Revisa tu internet e intenta de nuevo.
+No se pudo activar el cifrado TLS con {s}
+No se pudo armar la copia del salón.
+No se pudo atender
+No se pudo avisar al Panel Tukán Central: la suscripción con tarjeta se ajustará cuando el Panel responda (revísala en el Panel).
+No se pudo cargar Payphone. Recarga la página.
+No se pudo completar
+No se pudo conectar con el servidor de correo {s}
+No se pudo conectar con el servidor de correo {s}.
+No se pudo conectar con el servidor de correo {s}: conexión rechazada
+No se pudo conectar con el servidor de correo {s}: conexión rechazada.
+No se pudo conectar con el servidor de correo {s}: no contestó a tiempo
+No se pudo conectar con el servidor de correo {s}: no contestó a tiempo.
+No se pudo conectar con el sistema de pagos. Intenta en unos minutos o usa «Enviar por WhatsApp».
+No se pudo conectar con el sistema de pagos. Intenta en unos minutos.
+No se pudo confirmar el pago. Escríbenos.
+No se pudo consultar al Panel Tukán Central: si este cliente tiene suscripción con tarjeta, se ajustará cuando el Panel responda (revísala en el Panel).
+No se pudo crear el código. Intenta de nuevo.
+No se pudo crear el pago del cambio de plan.
+No se pudo crear el pago.
+No se pudo guardar la copia del salón en
+No se pudo guardar la copia del salón.
+No se pudo guardar la foto en el servidor.
+No se pudo procesar.
+No se pudo quitar ese pago pendiente.
+No se pudo reservar.
+No se pudo:
+No se puede apagar «
+No se puede bajar de plan
+No se renovará.
+No soy yo
+No tiene vacaciones ni permisos programados.
+No tienes citas agendadas.
+No tienes citas en los próximos 7 días.
+No tienes servicios asignados. Pídele al dueño que te los agregue.
+Nombre
+Nombre de tu salón o barbería
+Nombre del cliente nuevo
+Nombre del servicio
+Normal
+Nota
+Nota de crédito
+Notas
+Notas: {s}
+Noviembre {n}
+Nueva
+Nueva cita
+Nueva cita en línea: {s}, {s} con {s} el {s}
+Nueva cita en línea: {s}, {s} con {s} el {s}.
+Nueva cita · TuSalón
+Nueva contraseña
+Nueva cuenta de recepción
+Nueva ficha
+Nuevo administrador
+Nuevo cliente
+Nunca bloquear
+Número
+Número de comprobante
+Octubre {n}
+Ocultar
+Ofrecer horas cada
+Origen no válido.
+Otra dirección de TuFactura (casi nunca hace falta)
+Otro país
+Oxidante
+PDF
+Paga
+Paga el anticipo para que el salón confirme tu cita. Se descuenta del valor total el día de tu cita.
+Paga tu plan con Google Play
+Paga tu plan con tarjeta
+Paga {n}, recibe {n}
+Paga {n}, recibe {n} + dominio propio
+Pagado, cerrar cuenta
+Pagar
+Pagar ahora
+Pagar con tarjeta
+Pagar el anticipo
+Pagar solo esta vez
+Pagas en la página segura de Plux; aquí no se guarda tu tarjeta. La factura te llega al correo.
+Pagas este período y nada más. Cuando se acabe, vuelves a pagar aquí.
+Pagas por transferencia, DeUna o tarjeta. Tukán te activa el plan el mismo día.
+Pago al peluquero
+Pago no reconocido.
+Pago por servicio
+Pago · TuSalón
+Panamá
+Panel Tukán
+Paquete
+Paquete creado. Ya lo puedes vender.
+Paquete vendido. El dinero quedó en la caja de hoy.
+Paquetes
+Paquetes vendidos
+Paquetes y puntos
+Paquetes y tarjetas de regalo
+Paquetes · TuSalón
+Paquetes, tarjetas y anticipos
+Para
+Para Payphone necesitas las dos claves: el token y el Store ID.
+Para agregar
+Para agregar módulos, comunícate con Tukán.
+Para cancelar, marca «Sí, quiero cancelar mi plan».
+Para confirmar tu cita, paga un anticipo de
+Para el cumpleaños elige el día y el mes.
+Para entrar con esta contrasena pon TUKAN_SOLO_CENTRAL=0 en
+Para guardar fotos, marca que el cliente lo autorizó.
+Para pagar con Google Play, abre TuSalón desde la app instalada desde Play Store.
+Para pasar ahora al plan
+Para pasarte al
+Para pedir anticipo, escribe tus datos de transferencia, tu DeUna o tus claves de Payphone.
+Para qué
+Para recibir avisos, conecta tu Telegram desde TuSalón (Solicitudes → Avisos por Telegram).
+Para reservar, acepta la política de privacidad.
+Para saludarte en tu día. 🎂
+Para seguir, marca «Leí y acepto los términos y la política de privacidad».
+Para tu cumpleaños elige el mes y el día (o deja los dos vacíos).
+Para usar un paquete o puntos, elige el cliente.
+Para ver o cancelar tu cita: {s}/?r=confirmar&t={s}
+Para {s}
+Paraguay
+Parte del local
+Pasar al
+Pasarme ahora (no se cobra)
+Pasarme al
+Pasó al plan
+Pausado
+Payphone
+País
+Pedido
+Pedido el {s}
+Pedir calificación por WhatsApp
+Pedir cotización
+Pedir solo este módulo
+Pediste cancelar tu plan
+Peluquero
+Peluquero desactivado. Su historial se conserva.
+Peluquero no encontrado.
+Pendiente
+Perdonar faltas
+Periodo
+Periodo no válido: {s}
+Personas ilimitadas
+Perú
+Pide la cotización y Tukán te escribe con el valor para agregarlo a tu plan.
+Pide un anticipo al reservar (a todos, a clientes nuevos o a quienes faltaron): transferencia o DeUna con foto del comprobante, o tarjeta con Payphone. Así nadie te deja la silla vacía.
+Pidió cancelar su plan
+Plan
+Plan no encontrado.
+Plan no válido: {s}
+Plan {s}
+Plux
+Podrás calificar cuando te hayan atendido.
+Política de privacidad
+Pon el precio de venta al cliente.
+Pon el precio del paquete.
+Por
+Por aceptar
+Por forma de pago
+Por los días que faltan del período pagado se cobra aparte
+Por porcentaje
+Por reintentar
+Por responder ({n})
+Porcentaje
+Porcentaje para el peluquero (%)
+Portal y app del peluquero
+Portugal
+Precio
+Precio acordado con Tukán
+Precio al cliente
+Precio de {s}
+Precio de {s} para este cliente
+Precio del paquete
+Precio no válido.
+Precio normal {s}
+Precio por cotización
+Prefiero transferencia o DeUna
+Pregunta al salón por más detalles.
+Preguntar
+Pregunte cómo hacer algo en TuSalón y le respondemos con los pasos del manual.
+Primero agrega el cliente en
+Primero agrega tus
+Primero agrega tus servicios en
+Primero conecta tu cuenta de TuFactura (pega la clave).
+Primero crea un paquete (abajo).
+Principal
+Privacidad
+Producto
+Producto activo
+Producto del local cobrado por él
+Productos para vender y de uso del salón (tintes), aviso de stock bajo, mercadería que llegó, venta al cobrar con comisión de producto para el peluquero.
+Productos vendidos
+Pronto te avisaremos cuando esté disponible.
+Propina
+Propinas
+Proponer la cita
+Prueba del correo de Tukán Software
+Pruebala entrando en
+Próximamente
+Próximamente. Cada cobro sale como factura electrónica autorizada por el SRI, con un toque o sola al cobrar, y le llega al cliente por correo con el PDF y el XML. Se conecta con tu cuenta de TuFactura (TuFactura: Próximamente).
+Próximos bloqueos
+Puede cancelar cuando quiera, sin multas.
+Puede tener hasta 4 administradores además del dueño.
+Puedes cancelar o cambiar hasta {s}antes
+Puedes cancelar o cambiar hasta {s}antes.
+Puedes elegirlo en tu plan
+Puedes empezar en
+Puntos
+Puntos para clientes fieles
+Puntos por cada $1 pagado
+Puntos · TuSalón
+Puntos:
+Queda al local
+Queda anotado en su ficha.
+Quien alquila el puesto guarda sus propios clientes y les agenda en su silla. Tú ves la hora ocupada sin el nombre ni el celular.
+Quincenal
+Quitar
+Quitar acceso
+Quitar la conexión
+Quién atendió
+Quiénes entran como recepción
+Quiénes trabajan aquí
+Qué hacer
+Qué no puede hacer
+Qué no ve
+Qué puede hacer
+Qué puede hacer un administrador
+RUC del salón
+Recepción
+Recepción · TuSalón
+Rechazada
+Rechazar
+Recibe cada solicitud de cita en tu Telegram y acéptala desde ahí.
+Recibe la confirmación de tus citas y un recordatorio el día anterior.
+Recibí el anticipo
+Recordar las citas de mañana ({s})
+Recordar por WhatsApp a {s}
+Recordatorio automático al cliente el día anterior, pedido de calificación después del servicio, saludo de cumpleaños y avisos de cada reserva a tu equipo con botones Aceptar y Rechazar.
+Recordatorio enviado el {s}. Aún no confirma
+Recordatorio enviado el {s}. Aún no confirma.
+Recordatorios, cumpleaños y clientes que no vuelven. Toca el botón verde y se abre WhatsApp con el mensaje listo.
+Regalar o quitar puntos
+Regalo por su cumpleaños
+Registra tu primer cliente
+Registrar cobro
+Registrar un cobro
+Reglas para tus clientes
+Reintentar
+Reintentar la factura
+Reintentar las pendientes
+Renovar
+Reporte del SRI (.txt)
+Reporte del mes
+Reporte del mes · TuSalón
+Reporte enviado a tu Telegram.
+Reporte guardado en tus avisos. Conecta tu Telegram en Solicitudes para recibirlo allí.
+República Dominicana
+Reserva tu cita en línea
+Reserva tu cita y muéstralo al pagar.
+Reserva tu cita ·
+Reservada
+Reservada en línea
+Reservar cita
+Reservar con al menos
+Reservar otra cita
+Reservar una cita
+Reservas con
+Reservas con tu cuenta:
+Reservas en línea
+Reservas hechas por clientes en línea que esperan respuesta.
+Reservas · TuSalón
+Respuesta
+Resultado
+Revisa el
+Revisa el enlace que te compartieron.
+Revisa el horario del
+Revisa el valor de "{s}"
+Revisa el valor de "{s}" en el módulo {s}
+Revisa el valor de "{s}" en el módulo {s}.
+Revisa el valor de "{s}".
+Revisa los datos marcados: todos son obligatorios.
+Revisa tu plan y acepta los términos
+Revisar
+Revisar comprobante
+Revisar y confirmar
+Rol no válido.
+Rubio ceniza parejo, cubrió las canas
+SRI en línea → Comprobantes electrónicos recibidos
+Saldo
+Saldo:
+Saldrán solas con el próximo cobro.
+Sale
+Salir
+Saludar
+Salón no encontrado.
+Se canjean desde (puntos)
+Se canjean desde {s} puntos
+Se canjean desde {s} puntos.
+Se cobra sola a tu tarjeta cada período (cada mes, cada 6 meses o cada año, según elijas). La cancelas cuando quieras, sin multas.
+Se contó
+Se cortó la conexión. Abre esta página otra vez: tu pago se registra solo.
+Se están acabando: {s}
+Se están acabando: {s}.
+Se lleva el
+Se lleva el {n} %
+Se pagan hoy y se usan después, con un código. Sirven para una o varias visitas hasta acabar el saldo.
+Se puede reservar en línea
+Se quitó la conexión con TuFactura. Las facturas ya hechas siguen en TuFactura.
+Se reparten cada corte: 50/50, 60/40…
+Se rompió uno
+Se sigue vendiendo
+Se suman solos al cobrar, si eliges el cliente.
+Se usó en el salón
+Seguir con mi plan
+Semanal
+Semanas sin volver: de 2 a 52.
+Semestral
+Septiembre {n}
+Servicio
+Servicio que incluye
+Servicio: {s}
+Servicio: {s} · Valor: {s}
+Servicio: {s} · Valor: {s}.
+Servicio: {s}.
+Servicios
+Servicios con precio al cliente y pago al peluquero
+Servicios hechos{s}
+Servicios y precios
+Servicios · TuSalón
+Servicios, precios, horario, equipo, inventario ni tu plan
+Sesiones
+Shampoo keratina 500 ml
+Si lo usaste antes, tus datos están guardados: al encenderlo vuelve todo como estaba.
+Si nadie responde, liberar la hora en
+Si necesitas una cita urgente, comunícate directamente con el salón.
+Si necesitas una cita, comunícate directamente con el salón.
+Si no puedes venir, avisa al salón con tiempo.
+Si paga con Google Play, cancele en
+Si paga con tarjeta, no se le vuelve a cobrar. Sus datos no se borran: si cambia de idea, vuelve cuando quiera.
+Si pagaba con tarjeta, ya no se le volverá a cobrar.
+Si pagabas con tarjeta, ya no se te volverá a cobrar.
+Si pagas con Google Play, cancelas en
+Si pagas con tarjeta, no se te vuelve a cobrar. Tus datos no se borran: si cambias de idea, vuelves cuando quieras.
+Si pagas por transferencia, toca «Enviar por WhatsApp»: Tukán te cambia el plan cuando registra tu pago.
+Si quieres volver, escríbenos y la reactivamos con tus datos.
+Sigue usando todo hasta el
+Sigue usando todo hasta el fin de lo que ya pagó y después no se cobra más.
+Sigue usando todo hasta el fin del período que ya pagó.
+Sigues usando todo hasta el
+Sigues usando todo hasta el fin de lo que ya pagaste y después no se cobra más.
+Sigues usando todo hasta el fin del período que ya pagaste.
+Sin acceso
+Sin cambios en los módulos
+Sin celular
+Sin cliente
+Sin cobros en la caja del local.
+Sin detalle
+Sin escribir dos veces: los datos del cliente y lo que cobraste pasan solos.
+Sin movimientos todavía.
+Sin mínimo
+Sin ventas este mes.
+Software
+Solicitar demo
+Solicitar demo · TuSalón
+Solicitud de cita: {s} quiere {s} con {s} el {s}. Acéptala o recházala
+Solicitud de cita: {s} quiere {s} con {s} el {s}. Acéptala o recházala.
+Solicitud por aceptar
+Solicitud rechazada. La hora quedó libre.
+Solicitudes
+Solicitudes de cita
+Solicitudes por aceptar
+Solicitudes · TuSalón
+Solo a clientes nuevos
+Solo a quienes ya faltaron
+Solo al dueño
+Solo al peluquero
+Solo el dueño
+Solo el dueño o un administrador conecta TuFactura.
+Solo el dueño o un administrador puede manejar estas cuentas.
+Solo el dueño puede cambiar el plan.
+Solo el dueño puede cancelar el plan.
+Solo el dueño puede pagar el plan.
+Solo el día y el mes, para saludarte. 🎂
+Solo el peluquero que atendió (o el dueño) puede borrar la foto.
+Solo el peluquero que atendió (o el dueño) puede subir fotos.
+Solo hay {s} de {s}. Si el conteo real es otro, usa "Corregir conteo"
+Solo hay {s} de {s}. Si el conteo real es otro, usa "Corregir conteo".
+Solo las ve el personal del salón.
+Solo las ven tú y el salón.
+Solo los arrendatarios pagan arriendo.
+Solo nombre y celular
+Solo quedan {s} de {s}
+Solo quedan {s} de {s}.
+Solo quien hizo la ficha (o el dueño) puede borrarla.
+Solo se puede anular un paquete que todavía no se ha usado.
+Solo se puede anular una tarjeta que todavía no se ha usado.
+Solo unas horas (ej. cita médica)
+Store ID
+Su correo
+Su demo de {s}
+Su demo de {s} está lista
+Su demo termina el
+Su demo termina el {s}
+Su demo termina el {s}.
+Su plan quedó cancelado.
+Sube las facturas que te dan tus proveedores (XML, el reporte TXT del SRI o la clave de acceso) y mira tus gastos y tu ganancia real cada mes. TuSalón no hace facturas: solo lee las que recibes.
+Subir XML
+Subir facturas
+Subir foto
+Subir reporte
+Sueldo
+Sueldo ${n} + {n} % de servicios, {n} % de productos
+Sueldo al mes
+Sumar al stock
+Sus citas
+Sus datos se guardan por si vuelve.
+Sus días, su almuerzo y sus vacaciones. En esas horas no se le pueden reservar citas.
+Suscripción con tarjeta:
+Suscripción: se cobra sola
+Sáb
+Sábado
+Sábado {n}/{n}
+Sí, quiero cancelar mi plan
+Súbelas del SRI
+Súper
+TODOS los módulos y el Asistente IA
+Tarjeta
+Tarjeta con Payphone
+Tarjeta de regalo
+Tarjeta de regalo creada. El dinero quedó en la caja de hoy.
+Tarjeta de regalo {s}
+Tarjeta de regalo · {s}
+Tarjetas de regalo
+Tarjetas de regalo · TuSalón
+Tarjetas vendidas
+Te escribiremos por WhatsApp para recordarte la cita.
+Te llega un aviso cuando el cliente sube el comprobante. Lo revisas y lo confirmas en la cita.
+Te paga un arriendo fijo y cobra a sus clientes.
+Te preparamos tu salón con lo que necesitas y te lo mostramos
+Te toca
+Temporalmente no disponible
+Temporalmente no disponible · TuSalón
+Temporalmente no disponible. Intenta más tarde.
+Terminado
+Tiempo
+Tiempo (minutos)
+Tiempo para aceptar no válido.
+Tiene su propio horario
+Tienes un pago con tarjeta sin terminar: toca «Elegir otro plan» y elige el
+Tienes un precio acordado con Tukán: escríbenos para cambiar de plan.
+Tinte
+Tinte de Carla
+Tinte raíz, mechas, balayage…
+Tintes, oxidantes, ampollas
+Tipo de anticipo
+Tipo de profesional desconocido:
+Tipo de profesional no válido: {s}
+Toca "Completar con el SRI" para traer el detalle de cada factura.
+Toca el botón, se abrirá Telegram y presiona
+Toca «Facturar» en un cobro.
+Todavía nadie tiene puntos.
+Todavía no has creado paquetes.
+Todavía no hay cobros este día.
+Todavía no hay cuentas de recepción.
+Todavía no hay facturas en este mes.
+Todavía no hay facturas.
+Todavía no hay fichas. Guarda la primera al terminar el trabajo.
+Todavía no hay fotos.
+Todavía no hay servicios cobrados en este periodo.
+Todavía no se ha usado.
+Todavía no tiene citas.
+Todavía no tienes peluqueros.
+Todavía no tienes productos. Agrega el primero a la derecha.
+Todo al día. 👍
+Todo lo que hace el dueño: agenda, caja, clientes, servicios, horario, equipo, cuentas, reportes y Mi plan
+Todo lo que tiene tu demo
+Todos los datos son obligatorios.
+Todos los módulos
+Todos traen agenda, clientes, servicios, cobros, caja y las cuentas de tu equipo.
+Token
+Token de Payphone
+Tono
+Total
+Total al mes
+Trabaja los mismos días y horas que abre el local.
+Trabajo
+Transferencia
+Transferencia o DeUna
+Tu Telegram está conectado. Las solicitudes te llegan con botones para aceptar o rechazar.
+Tu Telegram está conectado: te llega la confirmación con el valor y un recordatorio el día anterior para confirmar con un toque.
+Tu acceso terminó
+Tu anticipo ya está pagado.
+Tu arriendo: {s}
+Tu arriendo: {s}.
+Tu calificación
+Tu celular
+Tu cita
+Tu cita quedó cancelada. Gracias por avisar.
+Tu cita ·
+Tu correo
+Tu correo (con este entras al panel):
+Tu cuenta está cerrada
+Tu cuenta está pausada
+Tu cuenta no tiene acceso a esta página.
+Tu cuenta trae lo de siempre (abajo).
+Tu cuenta · TuSalón
+Tu cumpleaños
+Tu código: {s}
+Tu demo dura hasta el {n}/{n}.
+Tu demo terminó
+Tu fecha de vencimiento no cambia. Desde tu próxima renovación pagas el plan
+Tu historial
+Tu nombre
+Tu nombre y apellido
+Tu nombre:
+Tu plan
+Tu plan estaba pagado hasta el
+Tu plan estuvo activo hasta el
+Tu plan permite hasta
+Tu plan permite hasta {s} personas, contándote a ti. Los administradores no cuentan
+Tu plan permite hasta {s} personas, contándote a ti. Los administradores no cuentan.
+Tu plan quedó cancelado.
+Tu plan trae
+Tu plan venció
+Tu propio enlace para que tus clientes reserven solos desde el celular: eligen peluquero, servicio y una hora libre. Tú aceptas o rechazas. El cliente puede crear su cuenta, ver sus citas, cambiar la hora y ver sus fotos.
+Tu página de reservas
+Tu sesión terminó. Vuelve a entrar con tu cuenta.
+TuFactura
+TuFactura (facturación electrónica del SRI): Próximamente.
+TuFactura no deja facturar con esta clave (cuenta vencida, suspendida o sin el módulo «Conexión con otros sistemas»).
+TuFactura respondió
+TuFactura tuvo un problema (error
+TuFactura ya no tiene esta factura (¿se borraron las pruebas?). Vuelve a facturar.
+TuSalón
+TuSalón · Superadministrador
+TuSalón · {s}
+Tukán
+Tukán Software
+Tukán Software Este es un correo de prueba. Si lo está leyendo, el correo de Tukán funciona. Enviado el {s}
+Tukán Software Este es un correo de prueba. Si lo está leyendo, el correo de Tukán funciona. Enviado el {s}.
+Tukán lo está revisando
+Tukán pausó tu cuenta temporalmente. Escríbenos por WhatsApp y te ayudamos a reactivarla.
+Tus clientes ganan puntos cada vez que pagan y los cambian por descuentos.
+Tus clientes ganan puntos cada vez que pagan y los cambian por descuentos. Tú decides cuánto vale cada punto.
+Tus clientes ven las horas libres de cada peluquero según este horario.
+Tus datos
+Tus datos están guardados.
+Tus datos están guardados. Escríbenos para reactivarla.
+Tus datos no se borran. Si cambias de idea, toca «Seguir con mi plan».
+Tus datos se guardan por si vuelves.
+Tus facturas electrónicas del SRI con TuFactura
+Tus facturas, notas de crédito y el paquete para el contador quedan en TuFactura.
+Tus módulos encendidos
+Tus pagos con Google Play
+Tus paquetes
+Tus pedidos de módulos
+Tus productos
+Tus próximas citas
+Tus servicios ({s})
+Tus servicios y lo que te toca
+Términos
+Términos y condiciones
+Términos y privacidad
+Tú
+Un cliente de
+Un momento…
+Un módulo no puede encenderse y apagarse a la vez.
+Un precio no puede ser negativo.
+Una cuenta para la persona de recepción: agenda, cobra, cierra la caja y responde las reservas, sin ver tus ganancias ni lo que gana cada peluquero.
+Uruguay
+Usa el horario del salón
+Usado en el salón
+Usar de la tarjeta
+Usar sesión del paquete
+Uso del salón
+Usos
+Usuario
+Usó {s} de {s}
+Vacaciones
+Vacaciones, permisos o días libres
+Valor
+Valor a cancelar
+Valor a cancelar: {s}
+Valor a cancelar: {s}.
+Valor a cobrar{s}
+Valor de {s}
+Valor del arriendo
+Veces
+Vence en
+Vencido
+Vende paquetes como "4 cortes por $50" (se descuenta una sesión en cada visita) y tarjetas de regalo con código y saldo.
+Vender paquete
+Vender un paquete
+Vender una tarjeta de regalo
+Venderle un paquete
+Vendido
+Vendidos
+Vendió
+Venezuela
+Venta del paquete anulada.
+Ventas y clientes fieles
+Ventas · {s} cobros
+Ventas: {s} en {s} cobros (propinas {s})
+Ver
+Ver Mi plan
+Ver ahora
+Ver avisos a clientes
+Ver detalle ({s})
+Ver el reporte del mes
+Ver la agenda
+Ver la agenda del día
+Ver la agenda, crear citas y responder las solicitudes en línea
+Ver la caja
+Ver mi cuenta
+Ver mi historial
+Ver mi página
+Ver saldo
+Ver todas
+Ver todos
+Ver y crear administradores
+Ver y crear clientes, y mandar recordatorios por WhatsApp
+Vie
+Viernes
+Viernes {n}/{n}
+Visitas
+Volver
+Volver a Equipo
+Volver a la agenda
+Volver al inicio
+Volver al panel
+Válida hasta
+Válida hasta el
+Válida hasta el {s}
+Web
+WhatsApp
+WhatsApp 098 366 2181
+WhatsApp a {s}
+WhatsApp de Tukán:
+Ya calificaste esta cita. ¡Gracias!
+Ya estaba pagado
+Ya existe una cuenta con ese correo. Entra con tu contraseña.
+Ya hay una tarea corriendo.
+Ya hiciste varias reservas. Si necesitas otra, escribe al salón por WhatsApp.
+Ya lo envié
+Ya lo pediste
+Ya no hay un cambio de plan por pagar.
+Ya no recibirás avisos en Telegram.
+Ya no recibirás avisos por Telegram.
+Ya pagado
+Ya recibimos tus pedidos. Te escribimos pronto por WhatsApp.
+Ya tienes el plan más completo.
+Ya tienes una cuenta con ese correo. Entra con tu contraseña.
+Ya tienes una suscripción con tarjeta. No hace falta pagar otra vez.
+Ya tienes una suscripción con tarjeta: no hace falta pagar otra vez. Si quieres dejarla, usa «Cancelar mi plan» más abajo.
+Ya tienes una suscripción con tarjeta: toca otra vez «Pasarme» y el cambio se ajusta en ella.
+a las
+a las que no llegaste. Para reservar, escribe al salón por WhatsApp.
+a nombre de otra persona (no de tu RUC). Revísalas y quítalas si no son del salón.
+abril
+abril {n}
+agosto
+agosto {n}
+al mes
+al mes.
+al mes. El plan
+al mes: por
+ambiente de pruebas
+appdeveloper.payphonetodoesposible.com
+autorizada
+cada año
+cada cobro (sin tocar nada)
+calificó a {s}
+cambiar la contraseña
+canceló su cita del
+cobra la caja del local
+como administrador de Tukán.
+con
+con IVA
+con IVA) desde el próximo cobro.
+con IVA). Lo ya pagado no se devuelve.
+con IVA.
+con tarjeta
+con todo. Conviene sugerírselo.
+con todo:
+con todos los módulos. Tu fecha de vencimiento no cambia.
+con tu cuenta de Payphone Business.
+con {s}
+con {s} ·
+con {s}.
+con {s}. La hora quedó libre
+con {s}. La hora quedó libre.
+con {s}. Responde SÍ para confirmar. ¡Te esperamos!
+confirmó que vendrá el
+cuesta
+de descuento. Eso es como devolverle el {s} % de lo que gasta
+de descuento. Eso es como devolverle el {s} % de lo que gasta.
+de las {s}
+de {s}
+desde Mi plan: la diferencia era menor a $1 y no se cobró
+desde Mi plan: prorrateo pagado con tarjeta (cobro
+desde info@tukansoftware.com. Que revise también la carpeta de spam.
+diciembre
+diciembre {n}
+domingo
+domingo {n}/{n}
+dólares fijos
+dólares) para su cita del
+el
+el Panel no aceptó el cambio de valor.
+el cumpleaños
+el destinatario {s}
+el mensaje
+el mensaje (DATA)
+el remitente
+el saludo (EHLO)
+el saludo después de TLS
+el salvador
+empleados
+en el estante (lo que te costó)
+enero
+enero {n}
+errores más.
+factura electrónica autorizada por el SRI
+febrero
+febrero {n}
+hasta
+https://g.page/r/...
+info@tukansoftware.com
+jueves
+jueves {n}/{n}
+julio
+julio {n}
+junio
+junio {n}
+la caja de ese día
+la caja del local
+la conexión
+la primera vez que entre.
+la suscripción con tarjeta queda en
+lunes
+lunes {n}/{n}
+martes
+martes {n}/{n}
+marzo
+marzo {n}
+mayo
+mayo {n}
+mi cuenta está pausada
+mientras dure el período pagado
+miércoles
+miércoles {n}/{n}
+más tendría el
+más tienes el
+módulos a tu elección
+módulos incluidos
+necesitas pagar con tarjeta. En este momento el pago con tarjeta no está disponible: escríbenos y te ayudamos.
+no atiende
+no está en tu plan.
+no se cobra de verdad.
+no tiene nada pendiente.
+noviembre
+noviembre {n}
+octubre
+octubre {n}
+otra cita
+pagando por transferencia. Me faltan
+para facturar este cobro.
+para mandarle recordatorios.
+para tu cita. Para cancelar o cambiar, escribe al salón.
+para ver tu ganancia real.
+para {s}
+personas. Para agregar más, pide el módulo «Personas ilimitadas» en Mi plan.
+por acabarse
+por quincena
+por semana
+por {s}
+productos activos
+puede salir como
+recordado, sin confirmar sin recordar {s}
+reservar tu próxima cita
+salón o barbería
+se cortó la conexión
+se paga primero la diferencia de los días que te faltan.
+según %
+septiembre
+septiembre {n}
+servicios
+sin IVA
+solo
+solo la base
+sábado
+sábado {n}/{n}
+tarjeta de regalo
+te faltan
+terminó mi demo
+texto
+tf_…
+todavía con problemas (mira el motivo en la lista).
+trae
+tu cumpleaños
+tukansoftware.com
+una solicitud en línea sin aceptar
+una tarjeta de regalo de
+vence en {n} día
+vence en {n} días
+venció mi plan
+viernes
+viernes {n}/{n}
+y después no se cobra más.
+y el
+y en "URL de respuesta" pega:
+y pégalos aquí.
+y toca «Pagar con tarjeta».
+ya está lista. Estos son sus datos de entrada:
+{n} al mes
+{n} de {n} activos, además del dueño. Tienen tu mismo nivel y no cuentan en el límite de personas.
+{n} de {n} administradores activos, además del dueño.
+{n} falta
+{n} faltas
+{n} hora
+{n} hora antes
+{n} horas
+{n} horas antes
+{n} min
+{n} minutos
+{n} pts
+{n} puntos
+{n} visita
+{n} visitas
+{n} · {n} visita · última {n}/{n}/{n}
+{n} · {n} visitas · última {n}/{n}/{n}
+{s} (alquila)
+{s} (dueño)
+{s} (empleado)
+{s} (normal {s})
+{s} (porcentaje)
+{s} ({s} pts)
+{s} Fórmulas, tiempos y fotos de antes y después
+{s} Fórmulas, tiempos y fotos de antes y después.
+{s} a las {n}
+{s} a las {s}
+{s} a las {s} con {s}
+{s} a las {s} con {s}.
+{s} atendidas hoy
+{s} citas
+{s} con {s}
+{s} de 5
+{s} de anticipación
+{s} de {s} activos, además del dueño. Tienen tu mismo nivel y no cuentan en el límite de personas
+{s} de {s} activos, además del dueño. Tienen tu mismo nivel y no cuentan en el límite de personas.
+{s} ganó {s} puntos
+{s} ganó {s} puntos.
+{s} min · precio normal {s}
+{s} min{s}
+{s} módulos a tu elección
+{s} puede volver a entrar
+{s} puede volver a entrar.
+{s} puntos = {s}
+{s} quedó guardado en tus clientes
+{s} quedó guardado en tus clientes.
+{s} semanas
+{s} sin leer
+{s} subió el comprobante del anticipo (
+{s} te regaló
+{s} ya está en tu equipo
+{s} ya está en tu equipo.
+{s} ya no puede entrar
+{s} ya no puede entrar a su portal
+{s} ya no puede entrar a su portal.
+{s} ya no puede entrar.
+{s} · con {s}
+{s} · quedan {s}
+{s} · {n} visitas · última {s}
+{s} · {s} min
+{s} · {s} min · {s}
+{s}, esta es tu cita
+{s}, {s} a {s} · con {s}
+{s}a las {s}
+{s}a las {s} · con {s} · {s}
+{s}del reporte TXT sin el detalle de lo que compraste
+{s}del reporte TXT sin el detalle de lo que compraste.
+{s}· Toca un espacio libre para agendar
+{s}· Toca un espacio libre para agendar.
+{s}· Tus citas, la caja y lo que tienes que hacer hoy
+¡Bien! Todos tus clientes frecuentes han vuelto.
+¡Feliz cumpleaños!
+¡Feliz cumpleaños,
+¡Feliz cumpleaños, {s}! 🎉 Todo el equipo de {s} te desea un día espectacular. Cuando quieras, te esperamos para consentirte
+¡Feliz cumpleaños, {s}! 🎉 Todo el equipo de {s} te desea un día espectacular. Cuando quieras, te esperamos para consentirte.
+¡Gracias por confirmar! Te esperamos.
+¡Gracias por contarnos cómo te fue!
+¡Gracias por tu calificación!
+¡Gracias! Recibimos tu pedido
+¡Listo! Ya tienes el plan
+¡Pago recibido! Tu anticipo quedó registrado.
+¡Pago recibido! Tu plan se activa en unos segundos (vuelve a abrir esta página). La factura te llega al correo.
+¡Pago recibido! Ya tienes el plan
+¡Qué bueno! Tu plan sigue como siempre.
+¡Recibimos tu comprobante! El salón lo revisará y te confirmará la cita.
+¡Solicitud enviada!
+¡Tu cita está reservada!
+¡Ya casi! Paga el anticipo
+· RUC
+· TuSalón
+· afiliado al IESS
+· aviso cuando queden {s}
+· cita del
+· cobra con su propio QR
+· pagada hasta el
+· salones {s} · recordatorios {s} · cumpleaños {s}
+· se cobra sola a tu tarjeta
+· {s} min
+» pagarías
+», elige el punto de emisión y toca
+». Tukán te escribe con el valor y para encenderlo.
+¿A quién pedir anticipo?
+¿A qué hora?
+¿Anular esta tarjeta? Se quita de la caja del día en que se vendió.
+¿Anular esta venta? Se quita de la caja.
+¿Borrar a {s}?
+¿Borrar esta ficha y sus fotos?
+¿Borrar esta foto?
+¿Cargar el arriendo de {s} a {s}?
+¿Cerrar la caja de este día? Después no se puede cambiar.
+¿Con quién?
+¿Cuánto efectivo hay en la caja?
+¿Cuánto?
+¿Cuántos tienes hoy?
+¿Cómo pagaste?
+¿Cómo te fue con {s}?
+¿Cómo te fue en
+¿Cómo te fue en {s}, {s}? ⭐
+¿Cómo trabaja?
+¿Dudas? Escríbanos:
+¿El comprobante no es válido? El cliente podrá subir otro.
+¿En qué le ayudamos?
+¿Es de antes o de después?
+¿Le sirvió? Si no, escríbanos a
+¿Le sirvió? Si no, escríbanos por WhatsApp
+¿No tienes cuenta? Créala al
+¿No tienes cuenta? Pídesela al dueño o al administrador de tu salón.
+¿Nos ayudas con una reseña en Google? Le sirve mucho a {s}
+¿Nos ayudas con una reseña en Google? Le sirve mucho a {s}.
+¿Para qué es?
+¿Por qué se va? (opcional)
+¿Por qué te vas? (opcional)
+¿Quieres que te avisemos cuando salga? Escribe a Tukán Software por
+¿Quitar esta factura de tus gastos? (por ejemplo, si era personal)
+¿Quitarle el acceso a {s}?
+¿Quién acepta la cita?
+¿Quién lo hace?
+¿Quién recibe el dinero del cliente?
+¿Quién recibió el dinero?
+¿Qué día?
+¿Qué módulos te interesan?
+¿Qué necesitas?
+¿Qué te vas a hacer?
+¿Rechazar esta solicitud?
+¿Rechazar la solicitud de {s}?
+¿Seguro que quieres cancelar tu cita?
+¿Te equivocaste de foto? Puedes subir otra abajo.
+¿Te llegaron facturas de tus proveedores?
+¿Todavía no tienes cuenta?
+¿Ya pagó algo antes?
+¿Ya se pagó? La cuenta de {s} vuelve a cero
+¿Ya se pagó? La cuenta de {s} vuelve a cero.
+¿Ya tienes cuenta?
+Ábrelo como una app, con su ícono en la pantalla.
+Él directamente
+Última vez hace {s} semanas · {s}
+Último problema:
+Últimos puntos
+él directamente
+— Lo elijo después —
+← Equipo
+← Panel Tukán
+⏰ {n} cita de mañana por recordar
+⏰ {n} citas de mañana por recordar
+⏳ Tu plan vence {s}
+⏳ Tu plan vence {s}.
+⚠️ Alergias: {s}
+⚠️ Tu plan venció el {s}.{s}
+⚡ Accesos rápidos
+✂️ TuSalón
+✅ Confirmaste tu cita. ¡Te esperamos!
+✅ Confirmo que voy
+✅ El cliente confirmó que viene ({s})
+✅ El cliente confirmó que viene ({s}).
+✅ Nueva cita en línea
+✅ Pagó un anticipo de
+✅ Recibimos tu comprobante. El salón lo está revisando.
+✅ confirmó
+✅ {s} (pagas {s} en el salón)
+✨ Asistente IA
+✨ Mensaje con IA
+❌ Cancelaste tu cita. Gracias por avisar.
+⭐ Calificar
+⭐ Dejar mi reseña en Google
+＋ Agendar una cita
+＋ Nueva cita
+🎂 Cumpleaños de hoy ({s})
+🎂 Hoy cumplen años:
+👤 Mis clientes: guarda a tus clientes propios (solo tú los ves) y agéndalos en tu silla · Ver
+👥 Clientes
+💬 WhatsApp
+💳 Pagar con tarjeta
+💳 {s}por revisar
+💳 {s}por revisar.
+💵 Caja del día
+💵 Cobrar
+💼 Tu día como dueño
+📅 Agenda
+📅 Próximas citas
+📊 Reporte de
+📊 Reporte de {s} — {s}
+📦 Se está acabando: {s}
+🔔 Pendientes de hoy
+🔔 Solicitud de cita
+🔔 Tienes {s}de cita por aceptar
+🔔 Tienes {s}de cita por aceptar.
+🗓 Horario, almuerzo y vacaciones
+🚀 Primeros pasos
+🚀 Solicita tu demo de TuSalón
+🛡️ Estás viendo
+🧾 Conectado con TuFactura
+🧾 Conectar con TuFactura
+🧾 Factura
+🧾 Factura electrónica
+🧾 Factura electrónica del SRI con TuFactura
+🧾 ¿Factura electrónica del SRI?

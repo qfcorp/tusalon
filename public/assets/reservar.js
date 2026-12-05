@@ -1,3 +1,5 @@
+/* Idiomas: TR('texto') devuelve la traducción (la pone tukan_idioma_js() en la página); sin ella, el mismo texto. */
+window.TR = window.TR || function (t) { return t; };
 // Portal de reservas:
 //  - desplegable de servicios con detalle (al dejar el mouse 3 segundos, o tocando ⓘ en el celular)
 //  - servicios y días según el peluquero elegido (con su precio)
@@ -123,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const prof = valor('profesional');
         boton.querySelector('.desplegable-texto').innerHTML = s
             ? `<strong>${textoSeguro(s.nombre)}</strong> · ${s.min} min · ${dinero(precioDe(s, prof))}`
-            : 'Elige un servicio…';
+            : TR('Elige un servicio…');
         boton.classList.toggle('vacio', !s);
         elegidoCaja.hidden = !s;
         if (s) {
@@ -183,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const s = servicios.find(x => x.id === select.value);
         if (s && prof && !loHace(s, prof)) {
             select.value = '';
-            estado.textContent = 'Ese peluquero no hace el servicio que tenías elegido. Elige otro servicio.';
+            estado.textContent = TR('Ese peluquero no hace el servicio que tenías elegido. Elige otro servicio.');
         }
         const trabaja = prof && datos.dias?.[prof] ? datos.dias[prof].map(Number) : null;
         diasEtiquetas.forEach(l => {
@@ -191,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const cerrado = trabaja ? !trabaja.includes(Number(l.dataset.dow)) : l.classList.contains('cerrado-salon');
             input.disabled = cerrado;
             l.classList.toggle('cerrado', cerrado);
-            l.querySelector('.dia-mes').textContent = cerrado ? (trabaja ? 'no atiende' : 'cerrado') : l.dataset.mesTexto;
+            l.querySelector('.dia-mes').textContent = cerrado ? (trabaja ? TR('no atiende') : 'cerrado') : l.dataset.mesTexto;
             if (cerrado && input.checked) input.checked = false;
         });
         pintarElegido();
@@ -213,11 +215,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const p = valor('profesional'), serv = valor('servicio'), f = valor('fecha');
         if (!p || !serv || !f) {
             caja.innerHTML = '';
-            estado.textContent = 'Elige peluquero, servicio y día para ver las horas libres.';
+            estado.textContent = TR('Elige peluquero, servicio y día para ver las horas libres.');
             return;
         }
         const yo = ++pedido;
-        estado.textContent = 'Buscando horas libres…';
+        estado.textContent = TR('Buscando horas libres…');
         try {
             const url = `/?r=horas&s=${encodeURIComponent(form.dataset.salon)}&p=${p}&serv=${serv}&f=${f}`;
             const r = await fetch(url, { cache: 'no-store' });
@@ -225,12 +227,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (yo !== pedido) return;   // llegó una respuesta vieja
             caja.innerHTML = '';
             if (d.cerrado) {
-                estado.textContent = d.mensaje || 'Ese día no se atiende.';
+                estado.textContent = d.mensaje || TR('Ese día no se atiende.');
                 return;
             }
             const enConf = d.en_confirmacion || [];
             if (!d.horas.length && !enConf.length) {
-                estado.textContent = d.mensaje || 'No quedan horas libres ese día. Prueba otro día u otro peluquero.';
+                estado.textContent = d.mensaje || TR('No quedan horas libres ese día. Prueba otro día u otro peluquero.');
                 return;
             }
             if (elegida && enConf.includes(elegida)) {
@@ -242,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 estado.textContent = d.horas.length
                     ? `${d.horas.length} horas libres. Se actualiza solo.`
-                    : 'Las horas de este día se están confirmando para otros clientes. Prueba otro día u otro peluquero.';
+                    : TR('Las horas de este día se están confirmando para otros clientes. Prueba otro día u otro peluquero.');
             }
             const todas = [...d.horas.map(h => [h, true]), ...enConf.map(h => [h, false])]
                 .sort((a, b) => a[0].localeCompare(b[0]));
@@ -259,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 caja.appendChild(l);
             }
         } catch (e) {
-            estado.textContent = 'No se pudieron cargar las horas. Revisa tu conexión.';
+            estado.textContent = TR('No se pudieron cargar las horas. Revisa tu conexión.');
         }
     }
 
@@ -283,9 +285,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     form.addEventListener('submit', ev => {
         let falta = null;
-        if (!valor('profesional')) falta = 'Elige con quién quieres tu cita.';
-        else if (!valor('servicio')) falta = 'Elige un servicio.';
-        else if (!valor('hora')) falta = 'Elige una hora para tu cita.';
+        if (!valor('profesional')) falta = TR('Elige con quién quieres tu cita.');
+        else if (!valor('servicio')) falta = TR('Elige un servicio.');
+        else if (!valor('hora')) falta = TR('Elige una hora para tu cita.');
         if (falta) {
             ev.preventDefault();
             estado.textContent = falta;

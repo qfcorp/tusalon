@@ -165,7 +165,7 @@ def rastrear(c, ua):
             href = html.unescape(href)
             if not href.startswith('/'):
                 href = '/' + href
-            if SALTAR.search(href):
+            if SALTAR.search(href) or re.search(r'[?&]lang=', href):   # el selector de idioma 🌐: la prueba es en español
                 continue
             cola.append(href)
     return salida

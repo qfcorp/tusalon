@@ -120,12 +120,13 @@ final class Telegram
                                    WHERE id IN ($in) AND activo AND telegram_chat_id IS NOT NULL");
         $st->execute(array_values($usuarioIds));
         $enviados = 0;
+        $trS = fn(string $t) => function_exists('tr_cliente') ? implode("\n", array_map(fn($l) => tr_cliente($l, null, $salonId), explode("\n", $t))) : $t;   // idioma del salón
         foreach ($st->fetchAll() as $usr) {
-            $datos = ['chat_id' => (int) $usr['telegram_chat_id'], 'text' => $texto];
+            $datos = ['chat_id' => (int) $usr['telegram_chat_id'], 'text' => $trS($texto)];
             if ($c['estado'] === 'pendiente' && Agenda::puedeResponder($salon['acepta_reservas'], $usr, (int) $c['profesional_id'])) {
                 $datos['reply_markup'] = ['inline_keyboard' => [[
-                    ['text' => 'Aceptar', 'callback_data' => self::boton("ac:$citaId")],
-                    ['text' => 'Rechazar', 'callback_data' => self::boton("re:$citaId")],
+                    ['text' => $trS('Aceptar'), 'callback_data' => self::boton("ac:$citaId")],
+                    ['text' => $trS('Rechazar'), 'callback_data' => self::boton("re:$citaId")],
                 ]]];
             }
             if ($this->api('sendMessage', $datos) !== null) $enviados++;
@@ -144,7 +145,8 @@ final class Telegram
         $mods = new Modulos($this->db);
         foreach ($st->fetchAll(PDO::FETCH_KEY_PAIR) as $chat => $salonId) {
             if (!$mods->activo((int) $salonId, 'telegram')) continue;   // Anexo B: sin el módulo, solo la campana
-            if ($this->api('sendMessage', ['chat_id' => (int) $chat, 'text' => $texto]) !== null) $n++;
+            $tx = function_exists('tr_cliente') ? implode("\n", array_map(fn($l) => tr_cliente($l, null, (int) $salonId), explode("\n", $texto))) : $texto;   // idioma del salón
+            if ($this->api('sendMessage', ['chat_id' => (int) $chat, 'text' => $tx]) !== null) $n++;
         }
         return $n;
     }
@@ -167,11 +169,18 @@ final class Telegram
     public function enviarACliente(?int $chatId, string $texto, ?int $citaIdBotones = null): bool
     {
         if (!self::configurado() || !$chatId) return false;
+        // En el idioma del cliente (clientes.idioma) o, si no eligió, el del salón
+        $st = $this->db->prepare('SELECT c.idioma, s.idioma AS salon_idioma FROM clientes c JOIN salones s ON s.id = c.salon_id WHERE c.telegram_chat_id = ? LIMIT 1');
+        $st->execute([$chatId]);
+        $ii = $st->fetch() ?: [];
+        $lang = $ii['idioma'] ?: ($ii['salon_idioma'] ?? 'es');
+        $tr = fn(string $t) => function_exists('tukan_tr') ? implode("\n", array_map(fn($l) => tukan_tr($l, $lang ?: 'es'), explode("\n", $t))) : $t;
+        $texto = $tr($texto);
         $datos = ['chat_id' => $chatId, 'text' => $texto];
         if ($citaIdBotones) {
             $datos['reply_markup'] = ['inline_keyboard' => [[
-                ['text' => 'Confirmo que voy ✅', 'callback_data' => self::boton("cc:$citaIdBotones")],
-                ['text' => 'Cancelar cita', 'callback_data' => self::boton("cx:$citaIdBotones")],
+                ['text' => $tr('Confirmo que voy ✅'), 'callback_data' => self::boton("cc:$citaIdBotones")],
+                ['text' => $tr('Cancelar cita'), 'callback_data' => self::boton("cx:$citaIdBotones")],
             ]]];
         }
         return $this->api('sendMessage', $datos) !== null;

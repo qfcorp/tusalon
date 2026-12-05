@@ -128,7 +128,7 @@ function usuario(): ?array
         return $u = null;
     }
     $st = db()->prepare(
-        'SELECT u.id, u.nombre, u.email, u.rol, u.profesional_id, u.salon_id,
+        'SELECT u.id, u.nombre, u.email, u.rol, u.profesional_id, u.salon_id, u.idioma, s.idioma AS salon_idioma,
                 s.nombre AS salon, s.slug, s.plan_codigo, s.estado, s.prueba_hasta, s.activo_hasta,
                 s.pausa_tipo, s.pausa_motivo, s.modulos_extra, s.modulos_quitados, s.modulos_demo, s.precio_acordado,
                 p.tipo AS tipo_profesional
@@ -400,3 +400,60 @@ function ip_visitante(): string
 {
     return substr((string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
 }
+
+// ---------------------------------------------------------------------
+// Idiomas (Tukán Idiomas v2): español, inglés, francés, portugués e italiano. La página se arma en español y se traduce al final con
+// idiomas/xx.php. Idioma: ?lang= (y se recuerda en una cookie) › el de la persona (usuarios.idioma) › el del salón (salones.idioma) › español.
+// ---------------------------------------------------------------------
+require_once RAIZ . '/src/tukan_idiomas.php';
+
+/** Idioma del salón (por su id), o el del salón del momento (sesión o enlace público ?s=). 'es' si no hay. */
+function idioma_salon(?int $salonId = null): string
+{
+    static $cache = [];
+    try {
+        if ($salonId === null) {
+            $u = empty($_SESSION['usuario_id']) ? null : usuario();
+            if ($u) return in_array($u['salon_idioma'] ?? '', array_keys(tukan_idiomas()), true) ? $u['salon_idioma'] : 'es';
+            $slug = (string) ($_GET['s'] ?? '');
+            if ($slug === '') return 'es';
+            $k = 's:' . $slug;
+            if (!isset($cache[$k])) { $st = db()->prepare('SELECT idioma FROM salones WHERE slug = ?'); $st->execute([$slug]); $cache[$k] = (string) $st->fetchColumn(); }
+        } else {
+            $k = 'i:' . $salonId;
+            if (!isset($cache[$k])) { $st = db()->prepare('SELECT idioma FROM salones WHERE id = ?'); $st->execute([$salonId]); $cache[$k] = (string) $st->fetchColumn(); }
+        }
+    } catch (\Throwable) { return 'es'; }
+    return isset(tukan_idiomas()[$cache[$k]]) ? $cache[$k] : 'es';
+}
+
+/** Texto para un cliente en SU idioma (el del cliente; si no tiene, el del salón). Para WhatsApp, Telegram y correos. */
+function tr_cliente(string $texto, ?string $idiomaCliente = null, ?int $salonId = null): string
+{
+    $l = $idiomaCliente && isset(tukan_idiomas()[$idiomaCliente]) ? $idiomaCliente : idioma_salon($salonId);
+    return implode("\n", array_map(fn ($linea) => tukan_tr($linea, $l), explode("\n", $texto)));   // línea por línea: no se pierden los saltos del mensaje
+}
+
+/** Textos que escribe el JavaScript (TR('…') en public/assets/*.js), para tukan_idioma_js(). */
+function frases_js(): array { static $f = null; return $f ??= array_values(array_filter(array_map('trim', @file(RAIZ . '/idiomas/frases_js.txt') ?: []))); }
+
+/** Nombres del mes (0 = enero) y del día (0 = domingo) en el idioma de la pantalla. */
+function mes_nombre(int $i): string { static $m = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']; return tukan_tr($m[$i]); }
+function dia_nombre(int $i): string { static $d = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado']; return tukan_tr($d[$i]); }
+
+/** «5 de diciembre» (en otros idiomas: «5 December»). */
+function dia_mes(\DateTimeInterface $d): string
+{
+    return (int) $d->format('j') . (tukan_idioma_actual() === 'es' ? ' de ' : ' ') . mes_nombre((int) $d->format('n') - 1);
+}
+
+tukan_idioma_config([
+    'dir'       => RAIZ . '/idiomas',
+    'usuario'   => fn () => empty($_SESSION['usuario_id']) ? null : (usuario()['idioma'] ?? null),
+    'guardar'   => function (string $l): void {
+        if (!empty($_SESSION['usuario_id'])) { db()->prepare('UPDATE usuarios SET idioma = ? WHERE id = ?')->execute([$l, (int) $_SESSION['usuario_id']]); }
+    },
+    'defecto'   => fn () => getenv('IDIOMA_PRUEBA') ?: idioma_salon(),
+    'faltantes' => getenv('IDIOMA_FALTANTES') ?: null,   // SOLO en pruebas
+]);
+tukan_idioma_iniciar();   // si el idioma no es español, la página se traduce al final (JSON, PDF y descargas no)

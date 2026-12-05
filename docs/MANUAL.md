@@ -108,3 +108,6 @@ Con este módulo, cada venta cobrada sale como **factura electrónica autorizada
 
 ## Súper usuario
 El súper usuario de Tukán entra por el login normal del programa (también en la app de iPhone) escribiendo su correo, su clave y su código de 2 pasos del Panel Tukán. La clave y el código se revisan en el Panel Tukán; el programa no los guarda.
+
+## Idiomas
+El botón 🌐 cambia TuSalón entre español, inglés, francés, portugués e italiano; cada persona elige el suyo. En **Horario y reservas en línea → Idioma del salón** el dueño elige el idioma de lo que recibe su cliente (WhatsApp, Telegram, recordatorios y confirmaciones). Lo que escribe el salón (nombres, servicios, notas) no se traduce. Los textos legales y los documentos del SRI siguen en español. Más detalle: `docs/IDIOMAS.md`. El manual y la presentación en PDF se regeneran con esta sección cuando haya navegador (pendiente).

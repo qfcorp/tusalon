@@ -7,6 +7,8 @@ Dirección: **tusalon.tukanec.com** (servidor qfcorp). Web de la marca: tukansof
 
 Un mismo local puede tener 4 tipos de peluquero a la vez: dueño que atiende, empleado (sueldo y/o comisión), porcentaje (50/50, 60/40) y alquiler de puesto.
 
+- **Idiomas (4 dic 2026):** español, inglés, francés, portugués e italiano con el botón 🌐 (Tukán Idiomas v2). El salón elige el idioma de lo que ve su cliente. Cómo funciona y cómo agregar frases: [docs/IDIOMAS.md](docs/IDIOMAS.md).
+
 **Todo es por módulos** y **todo se pide demo**:
 - Cada salón tiene la **base** (agenda, clientes, servicios, equipo con los 4 tipos, cuentas del equipo, cobros y caja, horarios, hasta 3 personas) y los **módulos** que contrate. Cada módulo se enciende o se apaga por salón y su precio es por cotización; **apagar nunca borra datos**.
 - **Administradores (21 oct 2026):** el dueño puede crear **hasta 4 administradores** (rol `admin`) con su mismo nivel en todo el programa. Son cuentas de acceso: no atienden citas, **no cuentan en el límite de personas** y no dependen de ningún módulo. Se crean en el menú → Equipo → **Administradores** (`/?r=administradores`, también desde Equipo). Lo único exclusivo del dueño es su cuenta: nadie más la cambia ni la desactiva (es la identidad del salón ante Tukán).

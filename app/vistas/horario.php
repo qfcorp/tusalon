@@ -29,10 +29,10 @@
             <div class="fila-horario">
                 <label class="opcion" style="padding:8px 10px">
                     <input type="checkbox" name="abierto[<?= $i ?>]" value="1" <?= $h ? 'checked' : '' ?>>
-                    <span><strong><?= Agenda::DIAS[$i] ?></strong></span>
+                    <span><strong><?= ucfirst(dia_nombre($i)) ?></strong></span>
                 </label>
-                <input type="time" name="abre[<?= $i ?>]" value="<?= e($h['abre'] ?? '09:00') ?>" aria-label="Abre el <?= Agenda::DIAS[$i] ?>">
-                <input type="time" name="cierra[<?= $i ?>]" value="<?= e($h['cierra'] ?? '19:00') ?>" aria-label="Cierra el <?= Agenda::DIAS[$i] ?>">
+                <input type="time" name="abre[<?= $i ?>]" value="<?= e($h['abre'] ?? '09:00') ?>" aria-label="Abre el <?= ucfirst(dia_nombre($i)) ?>">
+                <input type="time" name="cierra[<?= $i ?>]" value="<?= e($h['cierra'] ?? '19:00') ?>" aria-label="Cierra el <?= ucfirst(dia_nombre($i)) ?>">
             </div>
         <?php endfor; ?>
         <div class="fila-campos" style="margin-top:12px">
@@ -156,4 +156,13 @@
     </div>
     <button class="tk-boton boton boton-ancho" type="submit">Guardar anticipo</button>
     <?php endif; ?>
+</form>
+
+<form method="post" class="tk-tarjeta bloque" id="idioma" style="max-width:820px">
+    <?= campo_csrf() ?><input type="hidden" name="accion" value="idioma">
+    <h2>Idioma del salón</h2>
+    <p class="suave">Es el idioma de lo que ve tu cliente si no eligió otro: la página de reservas, los mensajes de WhatsApp y de Telegram. Cada persona puede elegir el suyo con el botón 🌐.</p>
+    <div class="tk-campo campo"><label for="idioma_salon">Idioma</label>
+        <select id="idioma_salon" name="idioma"><?= tukan_idioma_opciones((string) (usuario()['salon_idioma'] ?? 'es')) ?></select></div>
+    <button class="tk-boton boton boton-ancho" type="submit">Guardar idioma</button>
 </form>

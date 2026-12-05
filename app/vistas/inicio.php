@@ -13,7 +13,7 @@ $hechos = count(array_filter(array_column($pasos, 2)));
 ?>
 <div class="tk-saludo">
     <h1><?= $emoji ?> <?= $saludo ?>, <?= e($nombre) ?> 👋</h1>
-    <p><?= ucfirst($dias[(int) date('w')]) ?> <?= (int) date('j') ?> de <?= $meses[(int) date('n')] ?> · Tus citas, la caja y lo que tienes que hacer hoy</p>
+    <p><?= ucfirst(dia_nombre((int) date('w'))) ?> <?= e(dia_mes(new DateTimeImmutable('today'))) ?> · Tus citas, la caja y lo que tienes que hacer hoy</p>
 </div>
 
 <?php require __DIR__ . '/_tiras.php'; ?>

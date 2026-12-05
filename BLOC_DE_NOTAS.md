@@ -2,6 +2,13 @@
 
 Última actualización: 29 de noviembre de 2026
 
+## 4 dic 2026 — Idiomas: español, inglés, francés, portugués e italiano (Tukán Idiomas v2)
+- TuSalón se puede usar en los cinco idiomas: cada persona elige el suyo con el botón 🌐 y cada salón elige el idioma de lo que ve su cliente (columna salones.idioma, migración 017). Botón 🌐 en la barra, en la pantalla de entrar y en las páginas públicas. Pieza compartida sin cambios (versión 2).
+- Diccionarios en `idiomas/`: inglés 2110 de 2110 frases (completo); francés 327, portugués 321, italiano 326 (solo lo ya traducido en TuVocalía, Flota Tukán y WhatsApp Tukán; lo demás sale en español).
+- WhatsApp, Telegram, recordatorios, confirmaciones y pedido de calificación salen en el idioma del cliente o, si no tiene, del salón (línea por línea). Se agregaron mes_nombre(), dia_nombre() y dia_mes(). La prueba del iPhone ya no sigue los enlaces del selector de idioma. Pruebas: tests/prueba_idiomas.php, tests/recorrido_idiomas.sh (57 pantallas; solo quedan sin traducir los textos legales y los datos de ejemplo).
+- Cómo agregar frases y cómo probar: `docs/IDIOMAS.md`. Pruebas: `php bin/idiomas.php` y la prueba de idiomas del repositorio.
+- Pendiente: traducir fr/pt/it lo que falta; regenerar el manual y la presentación en PDF con la sección de idiomas (el generador necesita navegador).
+
 ## 29 nov 2026 — Conector con el Panel Tukán Central: consulta de SOLO LECTURA para el bot de soporte (agenda del día)
 - Nueva operación de «ejecutar» (firmada v2 como las demás, con `cliente_id`): **`consultar_agenda_dia`** (datos: `fecha` opcional AAAA-MM-DD, por defecto hoy). Usa `Agenda::delDia`: citas del día con cliente, servicios, profesional, estado y precio; las canceladas/rechazadas no salen en la lista pero se cuentan («1 cancelada»).
 - Devuelve `resultado.mensajes` = lista de textos listos para WhatsApp (cada uno de 3500 letras o menos, máximo 6, español, emojis simples; si no caben dice «…y N más»), `total`, `citas` (lista estructurada) y `total_servicios`. Sin citas: «No hay citas agendadas para hoy / ese día». Fecha mala: 422 `datos.fecha`.

@@ -63,5 +63,8 @@ php tests/prueba_demos_auto.php || FALLO=1
 echo
 echo "==================== prueba_app_ios (app de iPhone: cómo se reconoce, sin lo de Google Play) ===================="
 php tests/prueba_app_ios.php || FALLO=1
+echo
+echo "==================== prueba_idiomas (español, inglés, francés, portugués e italiano) ===================="
+php tests/prueba_idiomas.php || FALLO=1
 [ "$FALLO" -eq 0 ] && echo "TODO BIEN" || echo "HAY FALLAS"
 [ "$FALLO" -eq 0 ]

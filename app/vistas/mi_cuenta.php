@@ -18,7 +18,7 @@ $slugUrl = e(rawurlencode($salon['slug'])); ?>
     <?php else: ?>
         <ul class="lista">
             <?php foreach ($proximas as $c): $ini = new DateTimeImmutable($c['inicio']); ?>
-                <li><div><div class="principal-linea"><?= Agenda::DIAS[(int) $ini->format('w')] ?> <?= $ini->format('j/n') ?> · <?= $ini->format('H:i') ?></div>
+                <li><div><div class="principal-linea"><?= ucfirst(dia_nombre((int) $ini->format('w'))) ?> <?= $ini->format('j/n') ?> · <?= $ini->format('H:i') ?></div>
                     <div class="linea-sub"><?= e($c['servicios']) ?> con <?= e($c['profesional']) ?></div></div>
                     <div style="text-align:right">
                         <span class="etq etq-<?= e($c['estado']) ?>"><?= $c['estado'] === 'pendiente' ? 'Por confirmar' : 'Confirmada' ?></span>

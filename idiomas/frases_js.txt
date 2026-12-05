@@ -1,0 +1,24 @@
+Buscando horas libres…
+Confirmando tu pago con Google…
+Elige con quién quieres tu cita.
+Elige peluquero, servicio y día para ver las horas libres.
+Elige tu plan. El pago lo hace Google Play.
+Elige un servicio.
+Elige un servicio…
+Elige una hora para tu cita.
+Ese día no se atiende.
+Ese peluquero no hace el servicio que tenías elegido. Elige otro servicio.
+Google Play no está disponible en este celular. Actualiza Play Store e intenta de nuevo.
+Las horas de este día se están confirmando para otros clientes. Prueba otro día u otro peluquero.
+Los planes todavía no están disponibles en Google Play.
+No quedan horas libres ese día. Prueba otro día u otro peluquero.
+No se completó el pago.
+No se pudieron cargar las horas. Revisa tu conexión.
+No se pudieron cargar los precios. Revisa tu internet e intenta de nuevo.
+No se pudo cargar Payphone. Recarga la página.
+No se pudo confirmar el pago. Escríbenos.
+Para pagar con Google Play, abre TuSalón desde la app instalada desde Play Store.
+Se cortó la conexión. Abre esta página otra vez: tu pago se registra solo.
+Total
+no atiende
+texto

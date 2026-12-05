@@ -19,7 +19,7 @@ $waSalon = $salon['telefono'] ? WhatsApp::enlace($salon['telefono'], 'Hola, te e
 <section class="bloque confirmacion">
     <h2><?= e(explode(' ', trim((string) $cita['cliente']))[0]) ?>, esta es tu cita</h2>
     <ul class="lista">
-        <li><span>Día</span><strong><?= Agenda::DIAS[(int) $ini->format('w')] ?> <?= (int) $ini->format('j') ?> de <?= $meses[(int) $ini->format('n')] ?></strong></li>
+        <li><span>Día</span><strong><?= ucfirst(dia_nombre((int) $ini->format('w'))) ?> <?= e(dia_mes($ini)) ?></strong></li>
         <li><span>Hora</span><strong><?= $ini->format('H:i') ?></strong></li>
         <li><span>Con</span><strong><?= e($cita['profesional']) ?></strong></li>
         <li><span>Servicio</span><strong><?= e(implode(' + ', array_column($cita['lista_servicios'], 'nombre'))) ?></strong></li>
@@ -70,7 +70,7 @@ $waSalon = $salon['telefono'] ? WhatsApp::enlace($salon['telefono'], 'Hola, te e
         <div id="pp-button" style="margin:12px 0"></div>
         <script>
             window.addEventListener('load', function () {
-                if (typeof PPaymentButtonBox === 'undefined') { document.getElementById('pp-button').textContent = 'No se pudo cargar Payphone. Recarga la página.'; return; }
+                if (typeof PPaymentButtonBox === 'undefined') { document.getElementById('pp-button').textContent = TR('No se pudo cargar Payphone. Recarga la página.'); return; }
                 new PPaymentButtonBox(<?= json_encode($payphone, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>).render('pp-button');
             });
         </script>

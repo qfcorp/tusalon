@@ -31,6 +31,7 @@ final class WhatsApp
     public static function enlace(?string $telefono, string $mensaje): ?string
     {
         $n = self::normalizarTelefono($telefono);
+        if (function_exists('tr_cliente')) $mensaje = tr_cliente($mensaje);   // en el idioma del salón (lo que le llega al cliente)
         return $n === null ? null : 'https://wa.me/' . $n . '?text=' . rawurlencode($mensaje);
     }
 

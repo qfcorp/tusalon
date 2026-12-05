@@ -65,7 +65,7 @@ $diaAnterior = '';
             <ul class="lista">
                 <?php foreach ($proximas as $c):
                     $ini = new DateTimeImmutable($c['inicio']);
-                    $dia = $ini->format('Y-m-d') === date('Y-m-d') ? 'Hoy' : Agenda::DIAS[(int) $ini->format('w')] . ' ' . $ini->format('j/n'); ?>
+                    $dia = $ini->format('Y-m-d') === date('Y-m-d') ? 'Hoy' : ucfirst(dia_nombre((int) $ini->format('w'))) . ' ' . $ini->format('j/n'); ?>
                     <?php if ($dia !== $diaAnterior): $diaAnterior = $dia; ?>
                         <li style="justify-content:flex-start"><strong><?= e($dia) ?></strong></li>
                     <?php endif; ?>

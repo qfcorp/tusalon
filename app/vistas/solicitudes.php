@@ -29,7 +29,7 @@ use TuSalon\Agenda;
                     <div style="flex:1;min-width:220px">
                         <div class="principal-linea"><?= e($c['cliente']) ?> · <?= e($c['servicios']) ?></div>
                         <div class="linea-sub">
-                            <?= Agenda::DIAS[(int) $ini->format('w')] ?> <?= $ini->format('j/n') ?> a las <?= $ini->format('H:i') ?>
+                            <?= ucfirst(dia_nombre((int) $ini->format('w'))) ?> <?= $ini->format('j/n') ?> a las <?= $ini->format('H:i') ?>
                             · con <?= e($c['profesional']) ?> · <?= dinero($c['precio']) ?>
                         </div>
                         <?php if ($c['anticipo_estado'] !== 'no'): ?>

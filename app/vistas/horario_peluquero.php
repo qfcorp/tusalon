@@ -24,12 +24,12 @@
                 <div class="fila-horario-prof">
                     <label class="opcion" style="padding:8px 10px">
                         <input type="checkbox" name="trabaja[<?= $i ?>]" value="1" <?= $h ? 'checked' : '' ?>>
-                        <span><strong><?= Agenda::DIAS[$i] ?></strong></span></label>
+                        <span><strong><?= ucfirst(dia_nombre($i)) ?></strong></span></label>
                     <div class="horas-prof">
                         <label>Entra <input type="time" name="abre[<?= $i ?>]" value="<?= e($h['abre'] ?? '09:00') ?>"></label>
                         <label>Sale <input type="time" name="cierra[<?= $i ?>]" value="<?= e($h['cierra'] ?? '19:00') ?>"></label>
-                        <label>Almuerzo <input type="time" name="alm_desde[<?= $i ?>]" value="<?= e($h['almuerzo_desde'] ?? '') ?>" aria-label="Almuerzo desde el <?= Agenda::DIAS[$i] ?>"></label>
-                        <label>hasta <input type="time" name="alm_hasta[<?= $i ?>]" value="<?= e($h['almuerzo_hasta'] ?? '') ?>" aria-label="Almuerzo hasta el <?= Agenda::DIAS[$i] ?>"></label>
+                        <label>Almuerzo <input type="time" name="alm_desde[<?= $i ?>]" value="<?= e($h['almuerzo_desde'] ?? '') ?>" aria-label="Almuerzo desde el <?= ucfirst(dia_nombre($i)) ?>"></label>
+                        <label>hasta <input type="time" name="alm_hasta[<?= $i ?>]" value="<?= e($h['almuerzo_hasta'] ?? '') ?>" aria-label="Almuerzo hasta el <?= ucfirst(dia_nombre($i)) ?>"></label>
                     </div>
                 </div>
             <?php endfor; ?>

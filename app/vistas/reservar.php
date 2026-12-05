@@ -29,7 +29,7 @@ $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oc
             <h2>¡Tu cita está reservada!</h2>
         <?php endif; ?>
         <ul class="lista">
-            <li><span>Día</span><strong><?= Agenda::DIAS[(int) $ini->format('w')] ?> <?= (int) $ini->format('j') ?> de <?= $meses[(int) $ini->format('n')] ?></strong></li>
+            <li><span>Día</span><strong><?= ucfirst(dia_nombre((int) $ini->format('w'))) ?> <?= e(dia_mes($ini)) ?></strong></li>
             <li><span>Hora</span><strong><?= $ini->format('H:i') ?></strong></li>
             <li><span>Con</span><strong><?= e($confirmada['profesional']) ?></strong></li>
             <li><span>Servicio</span><strong><?= e(implode(' + ', array_column($confirmada['lista_servicios'], 'nombre'))) ?></strong></li>

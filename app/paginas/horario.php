@@ -5,7 +5,16 @@ $sid = (int) $u['salon_id'];
 $agenda = new Agenda(db());
 $error = null;
 
-if (es_post() && ($_POST['accion'] ?? '') === 'anticipo') {
+if (es_post() && ($_POST['accion'] ?? '') === 'idioma') {
+    verificar_csrf();
+    $l = (string) ($_POST['idioma'] ?? 'es');
+    if (isset(tukan_idiomas()[$l])) {
+        db()->prepare('UPDATE salones SET idioma = ? WHERE id = ?')->execute([$l, $sid]);
+        aviso('Idioma del salón guardado.');
+    }
+    header('Location: ' . url('horario') . '#idioma');
+    exit;
+} elseif (es_post() && ($_POST['accion'] ?? '') === 'anticipo') {
     verificar_csrf();
     try {
         if (!modulo('anticipos')) throw new RuntimeException('El anticipo en línea no está en tu plan.');
