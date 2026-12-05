@@ -90,9 +90,9 @@ $nuevo = function (string $nombre, string $plan, bool $pagado = true) use ($db):
 titulo('1. Catálogo, base y dependencias');
 $todos = Modulos::ids();
 $ids = array_values(array_diff($todos, Modulos::FUERA_DE_PLANES));   // los que entran en los planes ('*')
-check('16 módulos; todos entran en los planes menos la factura electrónica (TuFactura se vende aparte; el Asistente IA viene en Completa = *)', [16, 15, ['facturacion']], [count($todos), count($ids), Modulos::FUERA_DE_PLANES]);
+check('17 módulos; todos entran en los planes menos la factura electrónica (TuFactura se vende aparte; el Asistente IA viene en Completa = *; Avisos de Tukán va en todos)', [17, 16, ['facturacion']], [count($todos), count($ids), Modulos::FUERA_DE_PLANES]);
 check('Cada módulo con ícono, nombre, grupo conocido, descripción, precio y descuento', true, array_filter(Modulos::CATALOGO, fn($m) =>
-    $m[0] === '' || mb_strlen($m[1]) < 3 || !isset(Modulos::GRUPOS[$m[2]]) || mb_strlen($m[3]) < 20 || ($m[4] <= 0 && !in_array($m[1], ['Asistente IA', 'Factura electrónica con TuFactura'], true)) || $m[5] < 0 || $m[5] > $m[4]) === []);
+    $m[0] === '' || mb_strlen($m[1]) < 3 || !isset(Modulos::GRUPOS[$m[2]]) || mb_strlen($m[3]) < 20 || ($m[4] <= 0 && !in_array($m[1], ['Asistente IA', 'Factura electrónica con TuFactura', 'Avisos de Tukán'], true)) || $m[5] < 0 || $m[5] > $m[4]) === []);
 check('Asistente IA: grupo Extras y $3 en el catálogo (en Básica es extra; en Completa, incluido)', ['extras', 3.0, 0.0], [Modulos::CATALOGO['asistente_ia'][2], Modulos::CATALOGO['asistente_ia'][4], Modulos::CATALOGO['asistente_ia'][5]]);
 check('Solo el Asistente IA y la factura electrónica no cuentan entre los módulos a elegir (TuSalón no tiene sedes; Telegram es un módulo normal)', ['facturacion', 'asistente_ia'], Modulos::FUERA_DEL_CUPO);
 check('Las dependencias existen y no se depende de uno mismo', true, array_filter(Modulos::CATALOGO, fn($m) => array_diff($m[6], $ids) !== []) === []
@@ -110,7 +110,7 @@ check('limpiar(): ids válidos, sin repetir, en orden del catálogo', ['reservas
 // ---------------------------------------------------------------------------------------------
 titulo('2. Migración 008: los planes de hoy pasan a ser base + módulos (sin perder nada)');
 $pl = $mods->planes();
-check('Básica = solo la base; Completa = todos los módulos', [[], $ids], [$pl['basica']['modulos'], $pl['completa']['modulos']]);
+check('Básica = la base y Avisos de Tukán (va en todos los planes); Completa = todos los módulos', [['avisos_tukan'], $ids], [$pl['basica']['modulos'], $pl['completa']['modulos']]);
 // Simular una base anterior a la 008 con un salón Completa y uno Básica pagados
 $sB = $nuevo('Barbería Básica Vieja', 'basica');
 $sC = $nuevo('Salón Completa Viejo', 'completa');
@@ -120,7 +120,7 @@ $db->exec('DROP TABLE modulos, modulos_cambios, pedidos_modulos, pedidos_demo');
 $db->exec(file_get_contents(RAIZ . '/db/migraciones/008_modulos.sql'));
 foreach (glob(RAIZ . '/db/migraciones/*_demos_auto.sql') ?: [] as $mDemo) $db->exec(file_get_contents($mDemo));   // columnas nuevas del pedido de demo (migración posterior)
 $mods->olvidar();
-check('Después de migrar: Completa sigue con todo y Básica con la base', [$ids, []], [$mods->activos($sC), $mods->activos($sB)]);
+check('Después de migrar: Completa sigue con todo y Básica con la base y Avisos de Tukán', [$ids, ['avisos_tukan']], [$mods->activos($sC), $mods->activos($sB)]);
 check('… y pagan lo mismo que antes ($35 y $25)', [35.0, 25.0], [$mods->detalle($mods->salon($sC))['mensual'], $mods->detalle($mods->salon($sB))['mensual']]);
 $db->exec("UPDATE planes SET modulos = 'reservas_linea' WHERE codigo = 'completa'");
 $db->exec(file_get_contents(RAIZ . '/db/migraciones/008_modulos.sql'));
@@ -173,7 +173,7 @@ check('El mismo pago sin salón: solo el plan', 125.0, $planes->cotizar('basica'
 $msg = lanza(fn() => $mods->cambiar($s, [], ['reservas_linea'], false, '', 'x'));
 check('No se apaga Reservas si Anticipo lo necesita', true, str_contains($msg, 'lo necesita'));
 $r = $mods->cambiar($s, [], ['anticipos', 'reservas_linea'], false, '', 'x');
-check('Apagar los dos juntos sí', ['inventario'], $r['detalle']['activos']);
+check('Apagar los dos juntos sí', ['inventario', 'avisos_tukan'], $r['detalle']['activos']);
 $c = $nuevo('Salón Completa Quita', 'completa');
 $r = $mods->cambiar($c, [], ['gastos_sri', 'puntos'], false, 'No usa', 'x');
 check('Completa quitando gastos ($1,50) y puntos ($1): $32,50', [['puntos', 'gastos_sri'], 2.5, 32.5], [$r['detalle']['quitados'], $r['detalle']['descuento'], $r['detalle']['mensual']]);
@@ -282,7 +282,7 @@ check('Pedido de otro salón → 404 (aislamiento)', [404, 'no_encontrado'], [$e
 titulo('8. Conector v2: modulos, cliente.modulos, cambiar_modulos, guardar_modulos, finanzas.por_modulo');
 $planes->suscribir($b, 'basica', 'mensual', new DateTimeImmutable('today'), 'transferencia');   // paga: cuenta en mensual_estimado y MRR
 $r = $pedir('modulos');
-check('modulos: base, catálogo (con la factura electrónica) y planes', [200, count(Modulos::BASE), 16, ['basica', 'completa']], [$r[0], count($r[1]['base']), count($r[1]['modulos']), array_column($r[1]['planes'], 'codigo')]);
+check('modulos: base, catálogo (con la factura electrónica) y planes', [200, count(Modulos::BASE), 17, ['basica', 'completa']], [$r[0], count($r[1]['base']), count($r[1]['modulos']), array_column($r[1]['planes'], 'codigo')]);
 check('… cada módulo con la forma del Anexo B', ['id', 'nombre', 'icono', 'descripcion', 'precio_mensual', 'descuento', 'depende_de', 'grupo', 'grupo_nombre', 'orden'], array_keys($r[1]['modulos'][0]));
 $cl = $pedir('cliente', ['id' => (string) $b])[1]['cliente'];
 check('cliente.modulos: los extra del salón', ['ficha_tecnica', 'equipo_ilimitado'], $cl['modulos']['extra']);
@@ -306,7 +306,7 @@ check('Apagar uno que otro necesita → 422 y no cambia', [422, true], [$r[0], $
 check('Otro salón no cambia (aislamiento)', false, $mods->activo($sB, 'recepcion'));
 $r = $ej('guardar_modulos', ['modulos' => [['id' => 'reservas_linea', 'precio_mensual' => 6.5, 'descripcion' => 'Reservas en línea desde tu enlace propio']],
                                'planes' => ['basica' => ['telegram']]]);
-check('guardar_modulos: precio y plan', [200, 6.5, ['telegram']], [$r[0], (new Modulos($db))->catalogo()['reservas_linea']['precio_mensual'], (new Modulos($db))->planes()['basica']['modulos']]);
+check('guardar_modulos: precio y plan (Avisos de Tukán se queda en el plan)', [200, 6.5, ['telegram', 'avisos_tukan']], [$r[0], (new Modulos($db))->catalogo()['reservas_linea']['precio_mensual'], (new Modulos($db))->planes()['basica']['modulos']]);
 check('… el salón Básica gana Telegram (del plan) sin pagar extra', [true, 25.0], [(new Modulos($db))->activo($sB, 'telegram'), (new Modulos($db))->detalle((new Modulos($db))->salon($sB))['mensual']]);
 check('… sin cambios la segunda vez', true, $ej('guardar_modulos', ['modulos' => [['id' => 'reservas_linea', 'precio_mensual' => 6.5, 'descripcion' => 'Reservas en línea desde tu enlace propio']], 'planes' => ['basica' => ['telegram']]])[1]['sin_cambios']);
 check('… plan que no existe → 422', 422, $ej('guardar_modulos', ['planes' => ['oro' => []]])[0]);
@@ -391,7 +391,7 @@ check('El registro público es "Solicitar demo" y no crea salones', [true, false
 
 // ---------------------------------------------------------------------------------------------
 titulo('12. Planes de $20 y $45 (migración 011): Básica con 3 módulos a elegir, Completa con todo');
-check('Con la base recién instalada: Básica $12,99 (base + 3 a elegir, $5 cada uno más) y Completa $25 con todo (migraciones 012 y 014)', [12.99, [], 3, 5.0, 25.0, 0, null, true],
+check('Con la base recién instalada: Básica $12,99 (base + 3 a elegir, $5 cada uno más) y Completa $25 con todo (migraciones 012 y 014)', [12.99, ['avisos_tukan'], 3, 5.0, 25.0, 0, null, true],
       [$pl20['basica']['precio_mensual'], $pl20['basica']['modulos'], (int) $pl20['basica']['modulos_elegir'], (float) $pl20['basica']['precio_modulo_extra'],
        $pl20['completa']['precio_mensual'], (int) $pl20['completa']['modulos_elegir'], $pl20['completa']['precio_modulo_extra'], in_array('asistente_ia', $pl20['completa']['modulos'], true)]);
 $db->exec("DELETE FROM ajustes WHERE clave = 'planes_20_45'");
@@ -401,11 +401,11 @@ $demoVieja = $nuevo('Barbería Básica en demo', 'basica', false);
 $db->exec(file_get_contents(RAIZ . '/db/migraciones/011_planes_20_45.sql'));
 $mods->olvidar();
 $pl = $mods->planes();
-check('La migración deja Básica $20 (base + 3 a elegir, $5 cada uno más) y Completa $45', [20.0, '', 3, 5.0, 45.0, 0, 3.0],
+check('La migración deja Básica $20 (base + 3 a elegir, $5 cada uno más) y Completa $45', [20.0, 'avisos_tukan', 3, 5.0, 45.0, 0, 3.0],
       [(float) $pl['basica']['precio_mensual'], implode(',', $pl['basica']['modulos']), (int) $pl['basica']['modulos_elegir'], (float) $pl['basica']['precio_modulo_extra'],
        (float) $pl['completa']['precio_mensual'], (int) $pl['completa']['modulos_elegir'], $mods->catalogo()['asistente_ia']['precio_mensual']]);
 $dv = $mods->detalle($mods->salon($viejo));
-check('Quien ya pagaba Básica conserva lo que traía su plan: pasa a ser uno de sus 3 elegidos (paga $20)', [['ficha_tecnica'], ['ficha_tecnica'], 2, 20.0],
+check('Quien ya pagaba Básica conserva lo que traía su plan: pasa a ser uno de sus 3 elegidos (paga $20)', [['ficha_tecnica', 'avisos_tukan'], ['ficha_tecnica'], 2, 20.0],
       [$dv['activos'], $dv['elegidos'], $dv['por_elegir'], $dv['mensual']]);
 check('Una demo no recibe extras (sigue con todo encendido)', '', (string) $db->query("SELECT modulos_extra FROM salones WHERE id = $demoVieja")->fetchColumn());
 $db->exec("UPDATE planes SET precio_mensual = 22 WHERE codigo = 'basica'");

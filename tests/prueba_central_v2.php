@@ -276,7 +276,7 @@ check('El pago anulado no cuenta', [0.0, 0], [$por[$P1]['pagos']['total'], $por[
 check('Uso', ['Peluqueros' => 1, 'Citas (30 días)' => 0, 'Clientes' => 1], $x['uso']);
 check('Ficha en el súper panel', "/?r=admin_salon&id=$A2", $x['ir']);
 check('Origen', ['central', 'super'], [$x['origen'], $por[$O1]['origen']]);
-check('cliente.modulos (§B.2): Básica pagada = solo la base', [[], [], [], [], 25.0, 0.0, 0.0, null, 25.0],
+check('cliente.modulos (§B.2): Básica pagada = la base y Avisos de Tukán (incluido en todos los planes, sin precio)', [['avisos_tukan'], [], [], ['avisos_tukan'], 25.0, 0.0, 0.0, null, 25.0],
       [$x['modulos']['del_plan'], $x['modulos']['extra'], $x['modulos']['quitados'], $x['modulos']['activos'], $x['modulos']['precio_plan'],
        $x['modulos']['precio_extra'], $x['modulos']['descuento'], $x['modulos']['precio_acordado'], $x['modulos']['mensual']]);
 check('cliente.modulos: una demo ve todos (menos la factura electrónica, que va a pedido)', array_values(array_diff(TuSalon\Modulos::ids(), TuSalon\Modulos::SOLO_A_PEDIDO)), $por[$P1]['modulos']['activos']);
@@ -351,7 +351,7 @@ check('planes: meses gratis', [0, 1, 2], array_column($r['planes'][0]['precios']
 check('planes: clientes por plan', [6, 6], array_column($r['planes'], 'clientes'));
 check('planes: límites', ['Personas que atienden' => '3'], $r['planes'][0]['limites']);
 check('planes: ajustes', ['dias_prueba' => 3, 'dias_demo' => 3, 'dias_gracia' => 3, 'dias_gracia_demo' => 0, 'registro_abierto' => false], $r['ajustes']);
-check('planes: módulos de cada plan (Básica = base, Completa = todos, con el Asistente IA)', [[], array_values(array_diff(TuSalon\Modulos::ids(), TuSalon\Modulos::FUERA_DE_PLANES))], array_column($r['planes'], 'modulos'));
+check('planes: módulos de cada plan (Básica = base + Avisos de Tukán, Completa = todos, con el Asistente IA)', [['avisos_tukan'], array_values(array_diff(TuSalon\Modulos::ids(), TuSalon\Modulos::FUERA_DE_PLANES))], array_column($r['planes'], 'modulos'));
 
 // ---------------------------------------------------------------------------------------------
 titulo('7. solicitudes (§5.8, §5.9): registros nuevos y recordatorios');
