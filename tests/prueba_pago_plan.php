@@ -80,7 +80,7 @@ $opciones = function (int $sid) use ($planes, $mods, $fila, $Modulos): array {
     $mods->olvidar();
     return TukanPagoPlan::opciones($mods->planes(), $planes->periodos(), fn(string $pl, string $per) => $planes->cotizar($pl, $per, $sid),
         fn(string $per) => $planes->textoPeriodo($per), (string) $s['plan_codigo'], $s['precio_acordado'] !== null,
-        count(array_diff($Modulos::ids(), $Modulos::FUERA_DE_PLANES)));
+        count(array_diff($Modulos::ids(), $Modulos::FUERA_DE_PLANES)), $Modulos::INCLUIDOS_EN_TODOS);
 };
 $html = fn(int $sid, string $vuelta = '') => TukanPagoPlan::html($estado($sid), $opciones($sid), '<input type="hidden" name="csrf" value="x">', '/?r=mi_plan', $Modulos::esDemo($fila($sid)), $vuelta);
 $hoy = new DateTimeImmutable('today');

@@ -47,7 +47,7 @@ require_once dirname(__DIR__, 2) . '/src/TukanPagoPlan.php';
 $pagoPuede = es_dueno_o_admin($u) && !en_app_tienda() && !in_array($u['estado'] ?? '', ['suspendido', 'cancelado'], true);
 $pagoOpciones = fn(): array => TukanPagoPlan::opciones($mods->planes(), planes()->periodos(),
     fn(string $pl, string $per) => planes()->cotizar($pl, $per, $sid), fn(string $per) => planes()->textoPeriodo($per),
-    (string) $u['plan_codigo'], ($u['precio_acordado'] ?? null) !== null && $u['precio_acordado'] !== '', count(array_diff(\TuSalon\Modulos::ids(), \TuSalon\Modulos::FUERA_DE_PLANES)));
+    (string) $u['plan_codigo'], ($u['precio_acordado'] ?? null) !== null && $u['precio_acordado'] !== '', count(array_diff(\TuSalon\Modulos::ids(), \TuSalon\Modulos::FUERA_DE_PLANES)), \TuSalon\Modulos::INCLUIDOS_EN_TODOS);
 // «Te sugerimos el Completo» (decisión de Dimitry, 10 nov 2026): si con su plan y sus módulos paga igual o más que el Completo (o le
 // faltan $5 o menos), se le avisa con el botón «Pasarme al Completo». $sugerir($m) = cómo quedaría si además agrega el módulo $m.
 $modTotal = count(array_diff(\TuSalon\Modulos::ids(), \TuSalon\Modulos::FUERA_DE_PLANES));

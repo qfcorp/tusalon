@@ -59,7 +59,7 @@ final class TukanPagoPlan
      * $planes = Modulos::planes(); $periodos = Planes::periodos(); $cotizar = fn(plan, período) => Planes::cotizar(...) de ESTE cliente;
      * $texto = fn(período) => «Paga 5, recibe 6»; $soloActual = tiene precio acordado con Tukán (solo se ofrece su plan).
      */
-    public static function opciones(array $planes, array $periodos, callable $cotizar, callable $texto, string $planActual, bool $soloActual, int $modulosTotal = 0): array
+    public static function opciones(array $planes, array $periodos, callable $cotizar, callable $texto, string $planActual, bool $soloActual, int $modulosTotal = 0, array $incluidosEnTodos = []): array
     {
         $r = [];
         foreach ($planes as $codigo => $pl) {
@@ -75,7 +75,7 @@ final class TukanPagoPlan
             }
             if (!$precios) continue;
             $elegir = (int) ($pl['modulos_elegir'] ?? 0);
-            $n = count(array_diff($pl['modulos'] ?? [], Modulos::INCLUIDOS_EN_TODOS));   // «Avisos de Tukán» va en todos los planes: no cuenta como módulo que se vende
+            $n = count(array_diff($pl['modulos'] ?? [], $incluidosEnTodos));   // «Avisos de Tukán» va en todos los planes: no cuenta como módulo que se vende
             $incluye = $n > 0 ? ($modulosTotal > 0 && count($pl['modulos'] ?? []) >= $modulosTotal ? 'Todos los módulos' : $n . ' módulos incluidos')
                 : ($elegir > 0 ? 'La base + ' . $elegir . ' módulos a tu elección' : 'La base');
             $r[$codigo] = ['codigo' => $codigo, 'nombre' => (string) ($pl['nombre'] ?? $codigo), 'incluye' => $incluye,
