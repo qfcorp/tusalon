@@ -1,6 +1,13 @@
 # Bloc de notas — TuSalón (software de peluquerías y barberías, marca Tukán)
 
-Última actualización: 4 de diciembre de 2026
+Última actualización: 11 de diciembre de 2026
+
+## 11 dic 2026 — Bienvenida de Tukán conectada (saludo con WhatsApp de soporte a los salones nuevos)
+- `src/tukan_bienvenida.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_bienvenida_config()` en `app/bootstrap.php` (junto a Avisos) y `tukan_bienvenida_html()` en `app/vistas/_diseno.php` antes de `</body>`. `usuario()` ahora trae `salones.creado_en` como `salon_creado_en`: es la fecha de creación del salón (sale 30 días).
+- Solo dueño y administradores; no: peluqueros, recepción, el salón de ejemplo de Google, el súper usuario mirando un salón. En la app de iPhone sí sale.
+- Módulo `bienvenida_tukan` (sin precio, `Modulos::INCLUIDOS_EN_TODOS`, se apaga por salón): lo tienen los salones existentes y nuevos sin migración. Nombre y descripción en en/fr/pt/it (`bin/idiomas.php` OK). Manual: sección «Bienvenida de Tukán» en el capítulo 14 (PDF sin rehacer).
+- Pruebas: `tests/prueba_web_bienvenida.sh` (nueva, 24 OK); en `prueba_modulos.php` y `prueba_central_v2.php` los módulos de Básica ahora incluyen `bienvenida_tukan` (18 módulos). Siguen igual que antes las fallas viejas (`run_tests.php`: fechas fijas de citas/bloqueos y el texto largo de Notificaciones.php:95; `prueba_modulos.php`: «gratis»).
+- Pendiente: desplegar (`git pull && sudo bash deploy/instalar.sh`; no hay migraciones ni carpetas nuevas).
 
 ## 4 dic 2026 — Avisos de Tukán conectados (después de los pilotos TuFlota y TuVocalía)
 - `src/tukan_avisos.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_avisos_config()` e `tukan_avisos_iniciar()` en `app/bootstrap.php` (antes del idioma) y la campanita en `app/vistas/_diseno.php`.

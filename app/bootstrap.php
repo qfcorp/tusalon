@@ -129,7 +129,7 @@ function usuario(): ?array
     }
     $st = db()->prepare(
         'SELECT u.id, u.nombre, u.email, u.rol, u.profesional_id, u.salon_id, u.idioma, s.idioma AS salon_idioma,
-                s.nombre AS salon, s.slug, s.plan_codigo, s.estado, s.prueba_hasta, s.activo_hasta,
+                s.nombre AS salon, s.creado_en AS salon_creado_en, s.slug, s.plan_codigo, s.estado, s.prueba_hasta, s.activo_hasta,
                 s.pausa_tipo, s.pausa_motivo, s.modulos_extra, s.modulos_quitados, s.modulos_demo, s.precio_acordado,
                 p.tipo AS tipo_profesional
            FROM usuarios u JOIN salones s ON s.id = u.salon_id
@@ -436,6 +436,29 @@ function avisos_tukan_salon_de_ejemplo(int $salonId): bool
     return $cache[$salonId];
 }
 tukan_avisos_iniciar();   // atiende ?tukan_avisos=lista|evento (JSON) y termina; va ANTES del idioma para que no se traduzca
+
+// ---------------------------------------------------------------------
+// Bienvenida de Tukán (copia sin cambios de tukan-central/compartido/tukan_bienvenida.php; guía: compartido/LEEME_BIENVENIDA.md).
+// Cuando alguien crea un salón (demo o prueba), el DUEÑO o administrador ve una vez una ventana «estamos para ayudarte en tus primeros pasos»
+// con un botón al WhatsApp de soporte de Tukán, y después un botoncito «¿Ayuda?» mientras el salón tenga 30 días o menos. Mismas exclusiones que
+// Avisos de Tukán: peluqueros, recepción, el salón de ejemplo de Google, el súper usuario mirando un salón. En la app de iPhone SÍ se muestra
+// (es un contacto de soporte, no una compra). La fecha es la de creación del SALÓN (salones.creado_en). Módulo «bienvenida_tukan» (todos los planes).
+// ---------------------------------------------------------------------
+require_once RAIZ . '/src/tukan_bienvenida.php';
+tukan_bienvenida_config([
+    'programa' => 'TuSalón',
+    'usuario'  => function (): ?array {
+        if (empty($_SESSION['usuario_id']) || !empty($_SESSION['admin_viendo'])) return null;
+        $u = usuario();
+        if (!$u || !es_dueno_o_admin($u) || avisos_tukan_salon_de_ejemplo((int) $u['salon_id'])) return null;
+        return ['id' => (string) $u['id'], 'nombre' => (string) $u['nombre']];
+    },
+    'cliente'  => function (): ?array {
+        $u = usuario();
+        return $u ? ['ref' => (string) $u['salon_id'], 'nombre' => (string) $u['salon'], 'creado' => (string) $u['salon_creado_en']] : null;
+    },
+    'activo'   => fn(): bool => modulo('bienvenida_tukan'),   // el módulo por salón (sin precio, en todos los planes)
+]);
 
 // ---------------------------------------------------------------------
 // Idiomas (Tukán Idiomas v2): español, inglés, francés, portugués e italiano. La página se arma en español y se traduce al final con

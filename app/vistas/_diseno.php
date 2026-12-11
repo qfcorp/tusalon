@@ -142,5 +142,6 @@ $iniciales = 'Ts';
 <?php endif; ?>
 <script src="/assets/tukan-ui.js?v=1" defer></script>
 <script src="/assets/app.js?v=11" defer></script>
+<?= $u ? tukan_bienvenida_html() /* Bienvenida de Tukán: solo salones nuevos, solo dueño y administradores */ : '' ?>
 </body>
 </html>
