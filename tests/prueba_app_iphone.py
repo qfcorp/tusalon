@@ -70,6 +70,7 @@ def chk(cond, nombre):
 
 def visible(h):
     """Lo que ve la persona + los atributos que llevan a otro lado o se leen (href, action, value de botones, placeholder, title, alt)."""
+    h = re.sub(r'(?is)<!--notr--><div id="tkb".*?<!--/notr-->', ' ', h)   # Bienvenida de Tukán (11 dic 2026): contacto de soporte, sí sale en el iPhone
     h = re.sub(r'(?is)<(script|style|template)\b.*?</\1>', ' ', h)
     h = re.sub(r'(?is)<!--.*?-->', ' ', h)
     attrs = ' '.join(m.group(2) for m in re.finditer(r'\b(href|action|placeholder|title|alt|aria-label|content|src)="([^"]*)"', h))
