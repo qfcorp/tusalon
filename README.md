@@ -58,6 +58,13 @@ Peluqueros, recepción, el salón de ejemplo del revisor de Google, el súper us
 - Prueba: `PGPASSWORD=prueba bash tests/prueba_web_avisos.sh` (necesita `../tukan-central`; navegador real; 44 pruebas). Manual: capítulo 14, «Avisos de Tukán».
 - No tiene CSP propia (nginx no pone `Content-Security-Policy`); si algún día se agrega, debe dejar `img-src` el origen del Panel y `connect-src 'self'`.
 
+
+## Bienvenida de Tukán (11 dic 2026)
+Cuando alguien crea un salón (demo o prueba), el **dueño o administrador** ve una ventana «estamos para ayudarte en tus primeros pasos» con un botón al WhatsApp de soporte de Tukán (098 366 2181), y después un botoncito «¿Ayuda?» mientras el salón tenga 30 días o menos.
+- Pieza compartida `src/tukan_bienvenida.php` (copia sin cambios de `tukan-central/compartido/`; `php src/tukan_bienvenida.php probar` dice «BIENVENIDA: FUNCIONA»). Se configura en `app/bootstrap.php` (junto a Avisos de Tukán) y se dibuja una vez en `app/vistas/_diseno.php`, antes de `</body>`.
+- La fecha es `salones.creado_en` (el usuario de `usuario()` la trae como `salon_creado_en`). Mismas exclusiones que Avisos: peluqueros, recepción, el salón de ejemplo de Google y el súper usuario mirando un salón; en la app de iPhone SÍ sale (es soporte, no una compra).
+- Módulo **`bienvenida_tukan`** (👋 «Bienvenida de Tukán», precio 0, `Modulos::INCLUIDOS_EN_TODOS`: lo traen todos los planes y todos los salones, nuevos y existentes, sin migración; se apaga por salón desde el Panel).
+- Prueba: `bash tests/prueba_web_bienvenida.sh` (24 comprobaciones por HTTP, base propia). Manual: capítulo 14, «Bienvenida de Tukán» (el PDF se rehace con `bash docs/manual/generar/generar.sh`).
 ## Direcciones
 | Quién | Dirección |
 |---|---|

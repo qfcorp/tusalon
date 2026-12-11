@@ -64,9 +64,9 @@ final class Modulos
 
     /**
      * Módulos que TODO plan trae (aunque su lista de módulos esté vacía o nombre solo unos pocos), sin precio y sin ser «extra»:
-     * se pueden apagar por salón desde el Panel Tukán (entonces cuentan como «quitados», con descuento 0). Avisos de Tukán (4 dic 2026).
+     * se pueden apagar por salón desde el Panel Tukán (entonces cuentan como «quitados», con descuento 0). Avisos de Tukán (4 dic 2026) y Bienvenida de Tukán (11 dic 2026).
      */
-    public const INCLUIDOS_EN_TODOS = ['avisos_tukan'];
+    public const INCLUIDOS_EN_TODOS = ['avisos_tukan', 'bienvenida_tukan'];
 
     /** Personas que atienden sin el módulo "equipo_ilimitado" (si el plan no pone otro número). */
     public const PERSONAS_SIN_MODULO = 3;
@@ -109,6 +109,9 @@ final class Modulos
         // Incluido en Completa ('*'). En Básica es un extra de $5 al mes que no cuenta entre los módulos a elegir (migración 011).
         'avisos_tukan' => ['🔔', 'Avisos de Tukán', 'extras',
             'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.', 0.0, 0.0, []],
+        // Bienvenida de Tukán (11 dic 2026): saludo con botón de WhatsApp de soporte al dueño de un salón recién creado. Sin precio, en todos los planes.
+        'bienvenida_tukan' => ['👋', 'Bienvenida de Tukán', 'extras',
+            'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.', 0.0, 0.0, []],
         'asistente_ia' => ['✨', 'Asistente IA', 'extras',
             'Arma la cita a partir del mensaje de WhatsApp del cliente con una hora libre de tu agenda, escribe el mensaje para los clientes que no vuelven y responde las dudas al instante.', 3.0, 0.0, []],
     ];
