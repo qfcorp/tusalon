@@ -23,7 +23,10 @@ if ($u) {
         if (($u['tipo_profesional'] ?? '') === 'alquiler' && modulo('clientes_privados', $u)) {
             $grupos['Mi trabajo'][] = ['mis_clientes', '👥', 'Mis clientes'];
         }
-        $grupos['Ayuda'] = [['ayuda', '❓', 'Ayuda']];
+        $grupos['Ayuda'] = array_values(array_filter([
+            modulo('acortador', $u) ? ['acortador', '🔗', 'Achicar enlaces'] : null,
+            ['ayuda', '❓', 'Ayuda'],
+        ]));
     } elseif (es_recepcion($u)) {
         $grupos['Principal'] = [
             ['inicio', '📊', 'Inicio'],
@@ -37,6 +40,7 @@ if ($u) {
         ];
         $grupos['Ayuda'] = array_values(array_filter([
             modulo('asistente_ia') ? ['asistente', '✨', 'Asistente IA'] : null,
+            modulo('acortador') ? ['acortador', '🔗', 'Achicar enlaces'] : null,
             ['ayuda', '❓', 'Ayuda'],
         ]));
     } else {   // dueño y administradores
@@ -70,6 +74,7 @@ if ($u) {
             ['horario', '🕘', 'Horario y reservas en línea'],
             ['completa', '💳', 'Mi plan'],
             modulo('asistente_ia') ? ['asistente', '✨', 'Asistente IA'] : null,
+            modulo('acortador') ? ['acortador', '🔗', 'Achicar enlaces'] : null,
             ['ayuda', '❓', 'Ayuda'],
         ]));
     }
@@ -143,5 +148,6 @@ $iniciales = 'Ts';
 <script src="/assets/tukan-ui.js?v=1" defer></script>
 <script src="/assets/app.js?v=11" defer></script>
 <?= $u ? tukan_bienvenida_html() /* Bienvenida de Tukán: solo salones nuevos, solo dueño y administradores */ : '' ?>
+<?= $u ? tukan_acortador_html() /* Achicar enlaces: botón bajo las cajas de texto y enlaces achicados en los botones de WhatsApp */ : '' ?>
 </body>
 </html>

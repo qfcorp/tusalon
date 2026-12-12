@@ -2,6 +2,12 @@
 
 Última actualización: 11 de diciembre de 2026
 
+## 12 dic 2026 — 🔗 Achicar enlaces (acortador propio de Tukán) conectado
+- `src/tukan_acortador.php` (copia sin cambios, versión 1) + `tukan_acortador_config()` en `app/bootstrap.php`, ruta `acortador` (`app/paginas/acortador.php`: POST con CSRF → JSON, CSRF malo → JSON 403; GET → pantalla), menú «🔗 Achicar enlaces» (dueño/admin en Configuración; recepción y peluquero en Ayuda) solo con el módulo encendido, `tukan_acortador_html()` en `_diseno.php` antes de `</body>` (solo con sesión). Módulo `acortador` en `INCLUIDOS_EN_TODOS` (sin migración). Textos «Achicar enlaces» en en/fr/pt/it.
+- Sin automático en correos (el único correo es el de la demo con contraseña) ni en WhatsApp por API (TuSalón no tiene; Telegram no se toca).
+- Pruebas: `tests/prueba_web_acortador.sh` (nueva, 36 OK, acortador falso); `prueba_modulos.php`/`prueba_central_v2.php` cuentan 19 módulos; `prueba_app_iphone.py` acepta el aviso de soporte de la pieza y los enlaces `ir.tukansoftware.com/…`. Siguen las fallas viejas (`run_tests.php` fechas y Notificaciones.php:95; `prueba_modulos.php` «gratis»).
+- Pendiente: en el servidor `bash deploy/conectar_acortador.sh` (Panel) una vez y desplegar TuSalón. Manual: sección «🔗 Achicar enlaces» en el capítulo 14 (PDF sin rehacer).
+
 ## 11 dic 2026 — Bienvenida de Tukán conectada (saludo con WhatsApp de soporte a los salones nuevos)
 - `src/tukan_bienvenida.php` (copia sin cambios de tukan-central/compartido, versión 1) + `tukan_bienvenida_config()` en `app/bootstrap.php` (junto a Avisos) y `tukan_bienvenida_html()` en `app/vistas/_diseno.php` antes de `</body>`. `usuario()` ahora trae `salones.creado_en` como `salon_creado_en`: es la fecha de creación del salón (sale 30 días).
 - Solo dueño y administradores; no: peluqueros, recepción, el salón de ejemplo de Google, el súper usuario mirando un salón. En la app de iPhone sí sale.
