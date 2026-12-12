@@ -2127,3 +2127,6 @@ Avisos de Tukán
 Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes; se puede apagar.
 Bienvenida de Tukán
 Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.
+Achicar enlaces
+Achicar enlaces · TuSalón
+Convierte un enlace largo en uno corto, con su código QR, y achica automáticamente los enlaces de los mensajes de WhatsApp. Va en todos los planes; se puede apagar.

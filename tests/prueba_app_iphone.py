@@ -37,7 +37,7 @@ PROHIBIDO = [
     (r'cotiz', 'cotizar'), (r'\brecarg', 'recarga'), (r'renov\w* (el|tu|su|mi|de) (plan|cuenta|sistema|programa|suscrip)', 'renovar el plan'), (r'Renovar (ahora|mi plan)', 'renovar'),
     (r'\bIVA al mes\b', 'IVA al mes'), (r'r=registro\b', 'registro de negocios'), (r'/manual\.pdf', 'PDF del manual'),
     (r'/primeros_pasos\.pdf', 'PDF de primeros pasos'), (r'Manual_\w+\.pdf', 'PDF del manual'), (r'Presentaci[oó]n\.pdf', 'PDF de presentación'),
-    (r'tukansoftware\.com/(?!terminos|privacidad)', 'web de ventas de Tukán'), (r'\bcomprar\b', 'comprar'), (r'transferencia a Tuk', 'pago a Tukán'),
+    (r'(?<!ir\.)tukansoftware\.com/(?!terminos|privacidad)', 'web de ventas de Tukán'), (r'\bcomprar\b', 'comprar'), (r'transferencia a Tuk', 'pago a Tukán'),
     (r'(?-i:\bPaga\b)', '«Paga»'), (r'(?-i:\bPagar\b) (el|tu|su|mi) (plan|sistema|programa|m[oó]dulo)', 'pagar el software'),
     (r'(pague|pag[aá]|pagar)\w* (a|con) Tuk', 'pagar a Tukán'), (r'factura de Tuk', 'factura de Tukán'), (r'\bpor el sistema\b', 'cobro del sistema'),
     (r'sede[s]? (extra|de m[aá]s|adicional)', 'sede extra'), (r'm[oó]dulos? (extra|adicional)', 'módulo extra'),
@@ -71,6 +71,9 @@ def chk(cond, nombre):
 def visible(h):
     """Lo que ve la persona + los atributos que llevan a otro lado o se leen (href, action, value de botones, placeholder, title, alt)."""
     h = re.sub(r'(?is)<!--notr--><div id="tkb".*?<!--/notr-->', ' ', h)   # Bienvenida de Tukán (11 dic 2026): contacto de soporte, sí sale en el iPhone
+    # Achicar enlaces (12 dic 2026): es una herramienta, sí sale en el iPhone. Si el servidor no tiene el acortador conectado, la pieza muestra
+    # «Escríbanos por WhatsApp» (contacto de soporte, no de ventas); los enlaces cortos ir.tukansoftware.com/… no son la web de ventas.
+    h = re.sub(r'(?is)<div class="tka-caja"><h2>🔗[^<]*</h2><p>[^<]*</p></div>', ' ', h)
     h = re.sub(r'(?is)<(script|style|template)\b.*?</\1>', ' ', h)
     h = re.sub(r'(?is)<!--.*?-->', ' ', h)
     attrs = ' '.join(m.group(2) for m in re.finditer(r'\b(href|action|placeholder|title|alt|aria-label|content|src)="([^"]*)"', h))

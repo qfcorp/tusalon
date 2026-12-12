@@ -65,6 +65,11 @@ Cuando alguien crea un salón (demo o prueba), el **dueño o administrador** ve 
 - La fecha es `salones.creado_en` (el usuario de `usuario()` la trae como `salon_creado_en`). Mismas exclusiones que Avisos: peluqueros, recepción, el salón de ejemplo de Google y el súper usuario mirando un salón; en la app de iPhone SÍ sale (es soporte, no una compra).
 - Módulo **`bienvenida_tukan`** (👋 «Bienvenida de Tukán», precio 0, `Modulos::INCLUIDOS_EN_TODOS`: lo traen todos los planes y todos los salones, nuevos y existentes, sin migración; se apaga por salón desde el Panel).
 - Prueba: `bash tests/prueba_web_bienvenida.sh` (24 comprobaciones por HTTP, base propia). Manual: capítulo 14, «Bienvenida de Tukán» (el PDF se rehace con `bash docs/manual/generar/generar.sh`).
+## 🔗 Achicar enlaces (12 dic 2026)
+Acortador propio de Tukán (YOURLS): pantalla **menú → 🔗 Achicar enlaces** (`/?r=acortador`: GET la pantalla, POST los pedidos con el CSRF → JSON), botón bajo las cajas de texto y botones `wa.me` con los enlaces achicados. Dueño, administradores, recepción y peluqueros lo usan; los Ajustes, solo dueño y administradores.
+- Pieza `src/tukan_acortador.php` (copia sin cambios de `tukan-central/compartido/`, versión 1), configurada en `app/bootstrap.php` (junto a la Bienvenida) y dibujada en `app/vistas/_diseno.php` antes de `</body>`. Módulo **`acortador`** (🔗, precio 0, `Modulos::INCLUIDOS_EN_TODOS`, se apaga por salón; sin migración: la pieza crea sus 2 tablas `tukan_acortador_*` sola).
+- TuSalón no manda correos a sus clientes (el único es el de la demo, con la contraseña: ese NO se achica) ni mensajes por la API de WhatsApp (los de Telegram no se tocan).
+- Servidor: `/etc/tukan-acortador.env` con `deploy/conectar_acortador.sh` del Panel Tukán Central (lo lee www-data). Prueba: `bash tests/prueba_web_acortador.sh` (acortador falso).
 ## Direcciones
 | Quién | Dirección |
 |---|---|

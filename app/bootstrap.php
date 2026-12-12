@@ -461,6 +461,26 @@ tukan_bienvenida_config([
 ]);
 
 // ---------------------------------------------------------------------
+// Achicar enlaces (copia sin cambios de tukan-central/compartido/tukan_acortador.php; guía: compartido/LEEME_ACORTADOR.md; 12 dic 2026).
+// «🔗 Achicar enlaces» con el acortador propio de Tukán (YOURLS): pantalla ?r=acortador (GET la pantalla, POST los pedidos con el CSRF),
+// botón bajo las cajas de texto y los botones «Enviar por WhatsApp» (wa.me) con los enlaces achicados. Lo usa quien tenga sesión en un salón
+// (dueño, administradores, recepción y peluqueros); los Ajustes, solo el dueño y los administradores. El súper usuario mirando un salón lo usa
+// como ese salón. Módulo «acortador» (sin precio, en todos los planes, se apaga por salón). Si el acortador no contesta, todo sale con el enlace largo.
+// Servidor: /etc/tukan-acortador.env (deploy/conectar_acortador.sh del Panel Tukán Central).
+// ---------------------------------------------------------------------
+require_once RAIZ . '/src/tukan_acortador.php';
+tukan_acortador_config([
+    'programa'   => 'TuSalón',
+    'pdo'        => fn(): PDO => db(),
+    'cliente'    => fn(): ?string => ($u = usuario()) ? (string) $u['salon_id'] : null,
+    'usuario'    => fn(): ?string => ($u = usuario()) ? (string) $u['id'] : null,
+    'activo'     => fn(): bool => modulo('acortador'),   // el módulo por salón (sin precio, en todos los planes)
+    'admin'      => fn(): bool => es_dueno_o_admin(usuario()),
+    'url'        => '/?r=acortador',
+    'csrf'       => fn(): string => token_csrf(), 'csrf_campo' => 'csrf',
+]);
+
+// ---------------------------------------------------------------------
 // Idiomas (Tukán Idiomas v2): español, inglés, francés, portugués e italiano. La página se arma en español y se traduce al final con
 // idiomas/xx.php. Idioma: ?lang= (y se recuerda en una cookie) › el de la persona (usuarios.idioma) › el del salón (salones.idioma) › español.
 // ---------------------------------------------------------------------

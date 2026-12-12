@@ -64,9 +64,10 @@ final class Modulos
 
     /**
      * Módulos que TODO plan trae (aunque su lista de módulos esté vacía o nombre solo unos pocos), sin precio y sin ser «extra»:
-     * se pueden apagar por salón desde el Panel Tukán (entonces cuentan como «quitados», con descuento 0). Avisos de Tukán (4 dic 2026) y Bienvenida de Tukán (11 dic 2026).
+     * se pueden apagar por salón desde el Panel Tukán (entonces cuentan como «quitados», con descuento 0). Avisos de Tukán (4 dic 2026), Bienvenida de Tukán (11 dic 2026)
+     * y Achicar enlaces (12 dic 2026).
      */
-    public const INCLUIDOS_EN_TODOS = ['avisos_tukan', 'bienvenida_tukan'];
+    public const INCLUIDOS_EN_TODOS = ['avisos_tukan', 'bienvenida_tukan', 'acortador'];
 
     /** Personas que atienden sin el módulo "equipo_ilimitado" (si el plan no pone otro número). */
     public const PERSONAS_SIN_MODULO = 3;
@@ -112,6 +113,9 @@ final class Modulos
         // Bienvenida de Tukán (11 dic 2026): saludo con botón de WhatsApp de soporte al dueño de un salón recién creado. Sin precio, en todos los planes.
         'bienvenida_tukan' => ['👋', 'Bienvenida de Tukán', 'extras',
             'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.', 0.0, 0.0, []],
+        // Achicar enlaces (12 dic 2026): acortador propio de Tukán (src/tukan_acortador.php). Sin precio, en todos los planes.
+        'acortador' => ['🔗', 'Achicar enlaces', 'extras',
+            'Convierte un enlace largo en uno corto, con su código QR, y achica automáticamente los enlaces de los mensajes de WhatsApp. Va en todos los planes; se puede apagar.', 0.0, 0.0, []],
         'asistente_ia' => ['✨', 'Asistente IA', 'extras',
             'Arma la cita a partir del mensaje de WhatsApp del cliente con una hora libre de tu agenda, escribe el mensaje para los clientes que no vuelven y responde las dudas al instante.', 3.0, 0.0, []],
     ];
@@ -134,6 +138,7 @@ final class Modulos
         'paquetes' => 'paquetes_regalo', 'tarjetas' => 'paquetes_regalo', 'puntos' => 'puntos', 'ficha' => 'ficha_tecnica',
         'ficha_foto' => 'ficha_tecnica', 'comprobante' => 'anticipos', 'gastos' => 'gastos_sri', 'recepcion' => 'recepcion',
         'mis_clientes' => 'clientes_privados', 'administradores' => '', 'ayuda' => '', 'asistente' => 'asistente_ia',
+        'acortador' => 'acortador',
         // panel de Tukán (no es de un salón)
         'admin' => '', 'admin_salones' => '', 'admin_salon' => '', 'admin_nuevo' => '', 'admin_planes' => '', 'admin_ver' => '',
         'admin_volver' => '', 'admin_salir' => '', 'admin_faq' => '', 'admin_demo_correo' => '',
