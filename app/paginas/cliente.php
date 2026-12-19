@@ -20,6 +20,24 @@ if (es_post() && ($_POST['accion'] ?? '') === 'perdonar' && $id) {
     aviso('Listo. Sus faltas anteriores ya no cuentan y puede volver a reservar en línea.');
     redirigir('cliente', ['id' => $id]);
 }
+// Cobro por no venir: cobrar o perdonar las multas pendientes desde la ficha
+if (es_post() && $id && in_array($_POST['accion'] ?? '', ['multa_cobrar', 'multa_perdonar'], true) && modulo('cobro_no_show')) {
+    verificar_csrf();
+    try {
+        $mul = new TuSalon\Multas($pdo);
+        if ($_POST['accion'] === 'multa_cobrar') {
+            $cobrado = $mul->cobrar($sid, $id, (string) ($_POST['metodo'] ?? 'efectivo'));
+            aviso($cobrado > 0 ? 'Multa cobrada: ' . dinero($cobrado) . '. Entró a la caja de hoy.' : 'No tenía multas por cobrar.');
+        } else {
+            if (!es_dueno_o_admin($u)) throw new RuntimeException('Solo el dueño puede perdonar una multa.');
+            $mul->perdonar($sid, (int) ($_POST['multa'] ?? 0));
+            aviso('Multa perdonada.');
+        }
+    } catch (RuntimeException $e) {
+        aviso($e->getMessage(), 'error');
+    }
+    redirigir('cliente', ['id' => $id]);
+}
 if (es_post()) {
     verificar_csrf();
     foreach (['nombre', 'telefono', 'email', 'alergias', 'notas'] as $k) {
@@ -89,4 +107,5 @@ if ($id && !es_recepcion($u) && (modulo('ficha_tecnica') || modulo('paquetes_reg
         'fichas'   => (int) $st->fetchColumn(),
     ];
 }
-vista('cliente', compact('cliente', 'id', 'error', 'historial', 'faltas', 'maxFaltas', 'fidelidad'), 'Cliente · TuSalón');
+$multasCliente = $id && modulo('cobro_no_show') ? (new TuSalon\Multas($pdo))->deCliente($sid, $id) : [];
+vista('cliente', compact('cliente', 'id', 'error', 'historial', 'faltas', 'maxFaltas', 'fidelidad', 'multasCliente'), 'Cliente · TuSalón');

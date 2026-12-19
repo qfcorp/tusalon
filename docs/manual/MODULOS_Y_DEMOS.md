@@ -15,6 +15,8 @@ Lo demás son **módulos**: cada uno se enciende o se apaga para tu salón. El p
 | 💳 Anticipo en línea | El cliente paga una parte al reservar (necesita Reservas en línea) |
 | 🎨 Ficha técnica de color | La fórmula de cada tinte con fotos de antes y después |
 | 🔁 Clientes por recuperar | Quién dejó de venir, con el WhatsApp listo |
+| ⏳ Lista de espera | Quien quiere un día lleno se anota; si alguien cancela, le avisas por WhatsApp y el primero que confirma se queda con la hora |
+| 🚫 Cobro por no venir | Tu política de cancelación: si no llega o cancela tarde, su anticipo se queda como multa o se la cobras en su próxima visita |
 | 👥 Personas ilimitadas | Más de 3 personas que atienden |
 | 📱 Portal y app del peluquero | Cada peluquero ve sus citas y lo que gana en su celular |
 | 🔒 Clientes privados de quien alquila | Los clientes propios del que alquila el puesto (necesita el Portal) |

@@ -19,7 +19,8 @@ final class Anticipos
     public const MODOS = ['no' => 'No pedir anticipo', 'todos' => 'A todos los clientes',
                           'nuevos' => 'Solo a clientes nuevos', 'faltas' => 'Solo a quienes ya faltaron'];
     public const ESTADOS = ['no' => 'Sin anticipo', 'pendiente' => 'Anticipo por pagar', 'por_revisar' => 'Comprobante por revisar',
-                            'pagado' => 'Anticipo pagado', 'rechazado' => 'Comprobante rechazado', 'usado' => 'Anticipo descontado'];
+                            'pagado' => 'Anticipo pagado', 'rechazado' => 'Comprobante rechazado', 'usado' => 'Anticipo descontado',
+                            'retenido' => 'Anticipo retenido como multa'];   // Cobro por no venir (Multas)
 
     public function __construct(private PDO $db, private ?string $carpeta = null) {}
 

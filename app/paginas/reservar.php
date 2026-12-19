@@ -130,6 +130,9 @@ $confirmada = null;
 if (isset($_GET['ok']) && !empty($_SESSION['ultima_reserva'])) {
     $confirmada = $agenda->cita($sid, (int) $_SESSION['ultima_reserva']);
 }
+// Cobro por no venir: la política se ve al reservar. Lista de espera: «¿No encontraste hora? Anótate».
+$politica = (new TuSalon\Multas(db()))->textoPolitica($sid);
+$conEspera = modulos()->activo($sid, 'lista_espera');
 vista_publica('reservar', compact('salon', 'profesionales', 'servicios', 'horario', 'd', 'error', 'confirmada', 'clienteSesion',
-                                  'porProfesional', 'diasProfesional', 'citaVieja'),
+                                  'porProfesional', 'diasProfesional', 'citaVieja', 'politica', 'conEspera'),
               'Reserva tu cita · ' . $salon['nombre']);

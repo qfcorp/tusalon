@@ -296,8 +296,20 @@ $q('UPDATE notificaciones SET leida = true, creada_en = now() - interval \'1 day
 $pm = $manana->modify('+1 day');
 if ((int) $pm->format('w') === 0) $pm = $pm->modify('+1 day');
 $libres = fn(int $p, int $min) => $agenda->horasLibres($sid, $p, $pm->format('Y-m-d'), $min);
-$sol1 = $agenda->reservarOnline($sid, $carlos, $pm->format('Y-m-d'), $libres($carlos, 45)[6] ?? '11:00', [$serv['combo']], 'Pedro Ortiz', '0993456789');
-$sol2 = $agenda->reservarOnline($sid, $ana, $pm->format('Y-m-d'), $libres($ana, 90)[8] ?? '15:00', [$serv['tinte']], 'Camila Ríos', '0987654321');
+// Reserva en línea en una hora que de verdad esté libre (prefiere la hora n.º $i del día; si no, prueba las demás
+// y luego con el dueño): según el día de la semana y la duración real del servicio pueden quedar pocas horas.
+$reservarDemo = function (int $p, int $i, int $sv, string $nom, string $tel) use ($agenda, $sid, $pm, $libres, $dueno) {
+    foreach ([$p, $dueno] as $prof) {
+        $hs = $libres($prof, 30);
+        if (isset($hs[$i])) $hs = array_merge([$hs[$i]], $hs);
+        foreach ($hs as $h) {
+            try { return $agenda->reservarOnline($sid, $prof, $pm->format('Y-m-d'), $h, [$sv], $nom, $tel); } catch (RuntimeException) {}
+        }
+    }
+    throw new RuntimeException("No quedó ninguna hora libre para la reserva de ejemplo de $nom");
+};
+$sol1 = $reservarDemo($carlos, 6, $serv['combo'], 'Pedro Ortiz', '0993456789');
+$sol2 = $reservarDemo($ana, 8, $serv['tinte'], 'Camila Ríos', '0987654321');
 // Camila es nueva: le tocó anticipo del 30 % y ya subió el comprobante
 $comp = $foto('comprobante.png');
 if (($comp['error'] ?? 1) === UPLOAD_ERR_OK) (new Anticipos($db))->subirComprobante($sol2, $comp, 'transferencia', '000123456');
@@ -318,6 +330,17 @@ require_once RAIZ . '/src/TukanLegal.php';
 TukanLegal::aceptar($db, (string) $sid, 'demo@tusalon.tukanec.com');
 TukanLegal::aceptar($db, (string) $b['salon_id'], 'basica@tusalon.tukanec.com');
 
+// ---------------------------------------------------------------- 14. Cobro por no venir y Lista de espera (19 dic 2026)
+$mul = new \TuSalon\Multas($db);
+$mul->guardarConfig($sid, ['multa_tipo' => 'fijo', 'multa_valor' => '5', 'horas_cancelacion' => 2, 'multa_cancela_tarde' => '1',
+                           'multa_texto' => 'Si tienes una emergencia, escríbenos.']);
+$mul->registrar($sid, $cf, 'no_vino');   // la falta de Luis: $5 por cobrar en su próxima visita
+$le = new \TuSalon\ListaEspera($db);
+$espera1 = $le->anotar($sid, ['cliente_id' => $cli['sofia'], 'fecha' => $m, 'servicio_id' => $serv['corte'], 'profesional_id' => $dueno, 'desde' => '09:00', 'hasta' => '12:00']);
+$espera2 = $le->anotar($sid, ['nombre' => 'Daniela Ortiz', 'telefono' => '0991237788', 'fecha' => $m, 'servicio_id' => $serv['dama'], 'desde' => '15:00', 'hasta' => '19:00'], 'online');
+$huecos2 = $le->huecos($le->fila($sid, (int) $espera2['id']));
+if ($huecos2) $le->ofrecer($sid, (int) $espera2['id'], $huecos2[0]['profesional_id'], $huecos2[0]['hora']);
+
 // ---------------------------------------------------------------- Datos para las capturas
 $tok = fn(int $id) => (string) $q('SELECT token FROM citas WHERE id = ?', [$id])->fetchColumn();
 $atendida = (int) $q("SELECT c.id FROM citas c WHERE c.salon_id = ? AND c.estado = 'atendida' AND c.cliente_id = ? AND NOT EXISTS (SELECT 1 FROM calificaciones k WHERE k.cita_id = c.id) ORDER BY c.inicio DESC LIMIT 1", [$sid, $cli['andrea']])->fetchColumn();
@@ -327,5 +350,6 @@ $salidas = [
     'CITA_ANTICIPO' => $sol2, 'TOKEN_CITA' => $tok($citasManana['andrea'] ?? $citasManana['pedro']), 'TOKEN_ATENDIDA' => $tok($atendida),
     'CLIENTE_MARIA' => $cli['maria'], 'CLIENTE_LUIS' => $cli['luis'], 'CLIENTE_ANDREA' => $cli['andrea'], 'PROD_SHAMPOO' => $prod['shampoo'],
     'TARJETA' => $tarjetaId, 'ANA' => $ana, 'CARLOS' => $carlos, 'SLUG_BASICA' => $b['slug'], 'PEDRO' => $cli['pedro'], 'CITA_COBRAR' => $citasManana['pedro'] ?? 0, 'MES' => $hoy->format('Y-m'),
+    'TOKEN_ESPERA' => $espera2['token'], 'MES_FALTA' => $hoy->modify('-4 days')->format('Y-m'),
 ];
 foreach ($salidas as $k => $v) echo "$k=$v\n";

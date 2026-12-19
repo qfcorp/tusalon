@@ -23,6 +23,8 @@ Un mismo local puede tener 4 tipos de peluquero a la vez: dueño que atiende, em
 | 💳 Anticipo en línea (transferencia/DeUna o Payphone) | Reservas en línea |
 | 🎨 Ficha técnica de color | — |
 | 🔁 Clientes por recuperar | — |
+| ⏳ Lista de espera (avisar por WhatsApp cuando se libera una hora; el primero que confirma se la queda) | — (con Reservas en línea, el cliente se anota solo) |
+| 🚫 Cobro por no venir (política de cancelación, multa con el anticipo o en la próxima visita) | — (con Anticipo en línea, el anticipo se queda como multa) |
 | 👥 Personas ilimitadas (sin él: hasta 3) | — |
 | 📱 Portal y app del peluquero | — |
 | 🔒 Clientes privados de quien alquila | Portal del peluquero |
@@ -65,6 +67,11 @@ Cuando alguien crea un salón (demo o prueba), el **dueño o administrador** ve 
 - La fecha es `salones.creado_en` (el usuario de `usuario()` la trae como `salon_creado_en`). Mismas exclusiones que Avisos: peluqueros, recepción, el salón de ejemplo de Google y el súper usuario mirando un salón; en la app de iPhone SÍ sale (es soporte, no una compra).
 - Módulo **`bienvenida_tukan`** (👋 «Bienvenida de Tukán», precio 0, `Modulos::INCLUIDOS_EN_TODOS`: lo traen todos los planes y todos los salones, nuevos y existentes, sin migración; se apaga por salón desde el Panel).
 - Prueba: `bash tests/prueba_web_bienvenida.sh` (24 comprobaciones por HTTP, base propia). Manual: capítulo 14, «Bienvenida de Tukán» (el PDF se rehace con `bash docs/manual/generar/generar.sh`).
+## ⏳ Lista de espera y 🚫 Cobro por no venir (19 dic 2026)
+Dos módulos normales (`lista_espera` y `cobro_no_show`, $5 al mes, entran entre los 3 a elegir de Básica y vienen en Completa). Migración `db/migraciones/018_lista_espera_multas.sql` (también al final de `db/schema.sql`).
+- **Lista de espera** (`src/ListaEspera.php`, pantalla `?r=lista_espera` para dueño, administradores y recepción; página pública `?r=espera&s=<salón>` para anotarse y `?r=espera&t=<token>` para tomar el turno). Las horas que le sirven a cada persona salen de `Agenda::horasLibres` (horario, almuerzo, vacaciones, anticipación); la cita cancelada o «no asistió» muestra a quién avisar y el aviso de la cancelación lo menciona. «Avisar» deja el WhatsApp de un toque (`WhatsApp::enlace`) y, si el cliente conectó su Telegram y el módulo de Telegram está encendido, se lo manda por ahí. Tomar el turno usa `Agenda::crearCita` (bloquea al peluquero): el primero que confirma se queda con la hora.
+- **Cobro por no venir** (`src/Multas.php`, pantalla `?r=multas`: política y reporte del mes). Usa el plazo de siempre (`salones.horas_cancelacion`) y agrega `multa_tipo`/`multa_valor`/`multa_cancela_tarde`/`multa_texto`. «No asistió» (`Agenda::cambiarEstado`) o «Canceló tarde» (`Agenda::cancelarTarde`, o el cliente con su enlace aceptando la multa) crean la multa de la cita: con anticipo pagado, el anticipo queda `retenido` como multa; sin anticipo, queda pendiente y se cobra al cobrar su próxima visita (`Cobro::registrar` con `cobrar_multas`, ingreso `multa` en la caja) o desde su ficha. Reabrir la cita la anula. Lo que ya había con las faltas (contarlas, bloquear reservas en línea tras N faltas, perdonarlas, anticipo «solo a quienes ya faltaron») sigue igual.
+
 ## 🔗 Achicar enlaces (12 dic 2026)
 Acortador propio de Tukán (YOURLS): pantalla **menú → 🔗 Achicar enlaces** (`/?r=acortador`: GET la pantalla, POST los pedidos con el CSRF → JSON), botón bajo las cajas de texto y botones `wa.me` con los enlaces achicados. Dueño, administradores, recepción y peluqueros lo usan; los Ajustes, solo dueño y administradores.
 - Pieza `src/tukan_acortador.php` (copia sin cambios de `tukan-central/compartido/`, versión 1), configurada en `app/bootstrap.php` (junto a la Bienvenida) y dibujada en `app/vistas/_diseno.php` antes de `</body>`. Módulo **`acortador`** (🔗, precio 0, `Modulos::INCLUIDOS_EN_TODOS`, se apaga por salón; sin migración: la pieza crea sus 2 tablas `tukan_acortador_*` sola).

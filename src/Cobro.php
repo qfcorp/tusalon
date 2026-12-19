@@ -24,7 +24,7 @@ final class Cobro
      * @param array $d salon_id, profesional_id, cliente_id?, cita? (array de Agenda::cita), fecha?,
      *                 servicios [servicio_id => precio], productos [producto_id => cantidad],
      *                 metodo_pago, cobrado_por, propina,
-     *                 paquetes [servicio_id => paquete_cliente_id], tarjeta_codigo, tarjeta_monto, puntos,
+     *                 paquetes [servicio_id => paquete_cliente_id], tarjeta_codigo, tarjeta_monto, puntos, cobrar_multas (bool),
      *                 (productos, paquetes, tarjetas y puntos solo si el salón tiene encendido su módulo: Modulos)
      * @return array venta_id, total, ya_pagado, a_cobrar, puntos_ganados, detalle
      */
@@ -164,6 +164,11 @@ final class Cobro
             $ganados = $clienteId && $tiene('puntos') && $falta > 0 ? $fid->ganarPuntos($sid, (int) $clienteId, $falta, $ventaId) : 0;
 
             if ($cita) (new Agenda($this->db))->cambiarEstado($sid, (int) $cita['id'], 'atendida');
+            // 8) Cobro por no venir: las multas pendientes del cliente, si el salón las cobra en esta visita (entran a la caja local)
+            $multasCobradas = 0.0;
+            if (!empty($d['cobrar_multas']) && $clienteId && $tiene('cobro_no_show')) {
+                $multasCobradas = (new Multas($this->db))->cobrar($sid, (int) $clienteId, $metodo, null, $fecha);
+            }
             if ($propia) $this->db->commit();
             return [
                 'venta_id'       => $ventaId,
@@ -173,6 +178,7 @@ final class Cobro
                 'propina'        => $propina,
                 'puntos_ganados' => $ganados,
                 'puntos_usados'  => $puntosUsados,
+                'multas'         => $multasCobradas,
                 'detalle'        => ['paquete' => $pagadoPaquete, 'anticipo' => $pagadoAnticipo, 'tarjeta' => $pagadoTarjeta,
                                      'puntos' => $pagadoPuntos, 'tarjeta_saldo' => $tarjeta['saldo'] ?? null],
             ];
