@@ -71,6 +71,9 @@ PANTALLAS = [
     ('41_no_en_plan_celular', 'basica', '/?r=inventario', 390, None, False),
     ('43_ayuda_celular', 'dueno', '/?r=ayuda', 390, 'preguntar_ayuda', False),
     ('44_asistente_compu', 'dueno', '/?r=asistente', 1280, None, False),
+    ('45_lista_espera', 'dueno', '/?r=lista_espera', 1280, None, True),
+    ('46_espera_cliente_celular', 'publico', '/?r=espera&t={TOKEN_ESPERA}', 390, None, False),
+    ('47_multas', 'dueno', '/?r=multas&mes={MES_FALTA}', 1280, None, True),
 ]
 
 

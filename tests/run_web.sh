@@ -7,7 +7,7 @@
 #   tests/prueba_web_modulos.sh (Anexo B: módulos y "todo se pide demo") y tests/prueba_web_ia.sh (IA de Tukán y correo de la demo, con la
 #   API de Anthropic y el SMTP de mentira de tests/falsos/), tests/prueba_web_google_play.sh (cuenta del revisor de Google, modo app
 #   sin pagos por fuera y assetlinks). Con CAPTURAS=<carpeta> también saca las capturas.
-# Uso: PGPASSWORD=prueba bash tests/run_web.sh            (o: bash tests/run_web.sh central  para solo el conector; super = solo el ingreso del super usuario por el login; pago = solo pagar el plan con tarjeta; ios = solo la app de iPhone; iphone = revisión estricta de todas las pantallas para la App Store)
+# Uso: PGPASSWORD=prueba bash tests/run_web.sh            (o: bash tests/run_web.sh central  para solo el conector; super = solo el ingreso del super usuario por el login; pago = solo pagar el plan con tarjeta; ios = solo la app de iPhone; espera = solo Lista de espera y Cobro por no venir; iphone = revisión estricta de todas las pantallas para la App Store)
 # Requiere PostgreSQL local con el usuario tusalon (clave prueba) que pueda crear bases.
 # Variables opcionales: DB (base de prueba, se borra), PUERTO (sitio principal, 8099), PUERTO_SIM, PUERTO_APAGADA, PUERTO_IA, PUERTO_SMTP y
 # (prueba_web_central.sh) PUERTO_SIN, PUERTO_SOLO y PUERTO_CON (si no, puertos libres al azar; fíjalos si otros procesos comparten la máquina).
@@ -78,6 +78,13 @@ if [ "${1:-}" = "tufactura" ]; then   # solo la factura electrónica con TuFactu
   echo "==================== prueba_web_tufactura ===================="
   bash tests/prueba_web_tufactura.sh || FALLO=1
   if grep -qiE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log; then echo "Avisos de PHP:"; grep -iE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log | head; FALLO=1; fi
+  [ "$FALLO" -eq 0 ] && echo "TODO BIEN" || echo "HAY FALLAS"
+  exit "$FALLO"
+fi
+if [ "${1:-}" = "espera" ]; then   # solo Lista de espera y Cobro por no venir (19 dic 2026)
+  echo "==================== prueba_web_lista_espera_multas ===================="
+  bash tests/prueba_web_lista_espera_multas.sh || FALLO=1
+  if grep -qiE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log; then echo "Avisos de PHP:"; grep -iE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log | head -20; FALLO=1; fi
   [ "$FALLO" -eq 0 ] && echo "TODO BIEN" || echo "HAY FALLAS"
   exit "$FALLO"
 fi
@@ -158,6 +165,10 @@ if [ "${1:-}" != "central" ]; then
 fi
 echo; echo "==================== prueba_web_tufactura (factura electrónica con TuFactura) ===================="
 bash tests/prueba_web_tufactura.sh || FALLO=1
+if [ "${1:-}" != "central" ]; then
+  echo; echo "==================== prueba_web_lista_espera_multas (Lista de espera y Cobro por no venir) ===================="
+  bash tests/prueba_web_lista_espera_multas.sh || FALLO=1
+fi
 echo
 if grep -qiE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log; then
   echo "AVISOS DE PHP en los sitios de prueba:"; grep -hiE "fatal|warning|deprecated|notice" "$TMPW"/servidor*.log | sort | uniq -c | head -30

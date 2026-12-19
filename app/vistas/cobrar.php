@@ -130,6 +130,14 @@ $valorPunto = (float) ($puntos['valor'] ?? 0);
         </div>
     </fieldset>
 
+    <?php if (!empty($multasPend)): $totalMultas = array_sum(array_map(fn($m) => (float) $m['pendiente'], $multasPend)); /* Cobro por no venir */ ?>
+    <div class="tk-aviso aviso" style="margin-bottom:12px" data-multas-pendientes>
+        <p style="margin:0 0 6px">🚫 <strong><?= e($cliente['nombre'] ?? 'Este cliente') ?> tiene <?= count($multasPend) === 1 ? 'una multa pendiente' : count($multasPend) . ' multas pendientes' ?>: <?= dinero($totalMultas) ?></strong>
+            <small>(<?php foreach ($multasPend as $i => $m): ?><?= $i ? ', ' : '' ?><?= e(mb_strtolower(TuSalon\Multas::MOTIVOS[$m['motivo']])) ?> el <?= (new DateTimeImmutable($m['inicio']))->format('d/m') ?><?php endforeach; ?>)</small></p>
+        <label class="opcion" style="margin:0"><input type="checkbox" name="cobrar_multas" value="1" <?= $d['cobrar_multas'] ? 'checked' : '' ?>>
+            <span><strong>Cobrar también la multa (<?= dinero($totalMultas) ?>)</strong><small>Se suma a lo de hoy y entra a la caja del local con el mismo método de pago.</small></span></label>
+    </div>
+    <?php endif; ?>
     <div class="resumen-cobro" aria-live="polite">
         <span>Total</span><span id="total-servicios" class="monto">$0,00</span>
         <span id="fila-prepago" hidden>Ya pagado</span><span id="total-prepago" class="monto" hidden>$0,00</span>

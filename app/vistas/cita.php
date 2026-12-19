@@ -87,8 +87,12 @@ $boton = fn(string $estado, string $texto, string $clase = 'boton-claro', string
                     <p class="suave">Este cliente no tiene celular. Agrégalo en <a href="<?= e(url('clientes')) ?>">Clientes</a> para mandarle recordatorios.</p>
                 <?php endif; ?>
                 <?php if ($cita['estado'] === 'reservada') echo $boton('confirmada', 'Marcar como confirmada'); ?>
-                <?= $boton('no_asistio', 'No asistió', 'boton-peligro', '¿Marcar que el cliente no llegó?') ?>
+                <?= $boton('no_asistio', 'No asistió', 'boton-peligro', '¿Marcar que el cliente no llegó?' . ($multaPosible > 0 ? ' Se le carga la multa de ' . dinero($multaPosible) . '.' : '')) ?>
                 <?= $boton('cancelada', 'Cancelar cita', 'boton-peligro', '¿Cancelar esta cita?') ?>
+                <?php if ($multaPosible > 0 && !es_peluquero($u)): /* Cobro por no venir */ ?>
+                    <form method="post" style="display:inline"><?= campo_csrf() ?><input type="hidden" name="accion" value="cancelo_tarde">
+                        <button class="tk-boton boton boton-peligro" type="submit" data-confirmar="¿El cliente avisó tarde? La cita se cancela y se le carga la multa de <?= e(dinero($multaPosible)) ?>.">Canceló tarde (multa <?= dinero($multaPosible) ?>)</button></form>
+                <?php endif; ?>
             <?php elseif ($cita['estado'] === 'atendida'): ?>
                 <p>Esta cita ya se cobró. Puedes verla en <a href="<?= e(url('caja', ['fecha' => $ini->format('Y-m-d')])) ?>">la caja de ese día</a>.</p>
                 <?php if (empty($cita['privado_oculto'])): ?><a class="tk-boton secundario boton boton-claro" href="<?= e(url('fotos', ['cita' => $cita['id']])) ?>">Fotos del servicio</a><?php endif; ?>
@@ -99,7 +103,22 @@ $boton = fn(string $estado, string $texto, string $clase = 'boton-claro', string
                     <a class="tk-boton ok boton boton-wa" href="<?= e($waCalificar) ?>" target="_blank" rel="noopener">Pedir calificación por WhatsApp</a>
                 <?php endif; ?>
             <?php else: ?>
-                <?= $boton('reservada', 'Volver a abrir la cita') ?>
+                <?php if ($multa && $multa['estado'] !== 'anulada'): /* Cobro por no venir */ ?>
+                    <p class="tk-aviso aviso" data-multa-cita>🚫 <?= e(texto_multa($multa)) ?>
+                        <?php if ($cita['cliente_id'] && empty($cita['privado_oculto'])): ?><br><a href="<?= e(url('cliente', ['id' => $cita['cliente_id']])) ?>">Ver su ficha</a><?php endif; ?></p>
+                <?php endif; ?>
+                <?= $boton('reservada', 'Volver a abrir la cita', 'boton-claro', $multa && $multa['estado'] !== 'anulada' ? '¿Volver a abrir la cita? Su multa se anula.' : '') ?>
+            <?php endif; ?>
+            <?php if ($enEspera): /* Lista de espera: quién puede tomar la hora que quedó libre */ ?>
+                <div class="tk-aviso aviso" data-lista-espera-cita>
+                    <p style="margin:0 0 8px">⏳ <strong><?= count($enEspera) === 1 ? '1 persona de la lista de espera puede' : count($enEspera) . ' personas de la lista de espera pueden' ?> tomar esta hora</strong></p>
+                    <?php foreach ($enEspera as $le): ?>
+                        <form method="post" action="<?= e(url('lista_espera')) ?>" style="margin-bottom:6px"><?= campo_csrf() ?>
+                            <input type="hidden" name="accion" value="avisar"><input type="hidden" name="espera" value="<?= (int) $le['id'] ?>">
+                            <input type="hidden" name="profesional" value="<?= (int) $le['oferta_prof'] ?>"><input type="hidden" name="hora" value="<?= e($le['hora']) ?>">
+                            <button class="tk-boton ok boton boton-wa boton-ancho" type="submit">Avisar a <?= e($le['nombre']) ?> · <?= e($le['hora']) ?></button></form>
+                    <?php endforeach; ?>
+                </div>
             <?php endif; ?>
             <a class="tk-boton secundario boton boton-claro" href="<?= e(url('agenda', ['fecha' => $ini->format('Y-m-d')])) ?>">Ver la agenda del día</a>
         </div>

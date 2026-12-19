@@ -536,3 +536,21 @@ tukan_idioma_config([
     'faltantes' => getenv('IDIOMA_FALTANTES') ?: null,   // SOLO en pruebas
 ]);
 tukan_idioma_iniciar();   // si el idioma no es español, la página se traduce al final (JSON, PDF y descargas no)
+
+/** Cobro por no venir: «Multa de $5,00: por cobrar en su próxima visita.» (o del anticipo, cobrada, perdonada). */
+function texto_multa(array $m): string
+{
+    if ($m['estado'] === 'anulada') return '';
+    $t = 'Multa de ' . dinero($m['monto']);
+    $pend = (float) $m['pendiente'] > 0 && $m['estado'] === 'pendiente';
+    if ((float) $m['del_anticipo'] > 0) {
+        $t .= ': se quedó el anticipo de ' . dinero($m['del_anticipo']) . ($pend ? ' y quedan ' . dinero($m['pendiente']) . ' por cobrar en su próxima visita' : '');
+    } elseif ($pend) {
+        $t .= ': por cobrar en su próxima visita';
+    } elseif ($m['estado'] === 'cobrada') {
+        $t .= ': cobrada';
+    } elseif ($m['estado'] === 'perdonada') {
+        $t .= ': perdonada';
+    }
+    return $t . '.';
+}

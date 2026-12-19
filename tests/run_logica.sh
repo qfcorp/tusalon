@@ -66,5 +66,8 @@ php tests/prueba_app_ios.php || FALLO=1
 echo
 echo "==================== prueba_idiomas (español, inglés, francés, portugués e italiano) ===================="
 php tests/prueba_idiomas.php || FALLO=1
+echo
+echo "==================== prueba_lista_espera_multas (módulos Lista de espera y Cobro por no venir, 19 dic 2026) ===================="
+php tests/prueba_lista_espera_multas.php || FALLO=1
 [ "$FALLO" -eq 0 ] && echo "TODO BIEN" || echo "HAY FALLAS"
 [ "$FALLO" -eq 0 ]

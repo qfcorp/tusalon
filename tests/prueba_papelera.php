@@ -286,7 +286,7 @@ check('Todas las páginas públicas (' . count($publicas) . ') están cubiertas 
       array_values(array_diff($publicas, array_keys(Papelera::RUTAS_PUBLICAS), Papelera::PUBLICAS_SIN_SALON)));
 $pedidos = ['reservar' => ['s' => $A['slug']], 'horas' => ['s' => $A['slug']], 'cliente_entrar' => ['s' => $A['slug']], 'cliente_salir' => ['s' => $A['slug']],
             'mi_cuenta' => ['s' => $A['slug']], 'foto' => ['id' => (string) $A['foto_id']], 'confirmar' => ['t' => $A['token']],
-            'payphone' => ['clientTransactionId' => 'TS' . $A['cita'] . '-0a1b2c3d']];
+            'payphone' => ['clientTransactionId' => 'TS' . $A['cita'] . '-0a1b2c3d'], 'espera' => ['s' => $A['slug']]];
 $mal = [];
 foreach (Papelera::RUTAS_PUBLICAS as $ruta => $_) if ($pap->salonDeRuta($ruta, $pedidos[$ruta] ?? []) !== $A['id']) $mal[] = $ruta;
 check('Cada página pública encuentra su salón por su enlace (' . count(Papelera::RUTAS_PUBLICAS) . ')', [], $mal);

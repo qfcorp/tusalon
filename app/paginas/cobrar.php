@@ -60,14 +60,18 @@ $clientes = (!$cita && ($conPaquetes || $conPuntos)) ? clientes_para_elegir($sid
 $productos = $conInventario ? (new Inventario($pdo))->paraVender($sid) : [];
 $puntos = $conPuntos ? $fid->configPuntos($sid) : ['activo' => false];
 $anticipo = $cita ? (new Anticipos($pdo))->disponible($cita) : 0.0;
+// Cobro por no venir: multas que el cliente debe de una falta o cancelación tardía (se cobran en esta visita)
+$multasPend = ($clienteId && $cliente && modulo('cobro_no_show')) ? (new TuSalon\Multas($pdo))->pendientesDe($sid, $clienteId) : [];
 
-$d = ['metodo_pago' => 'efectivo', 'propina' => '0', 'tarjeta_codigo' => '', 'tarjeta_monto' => '', 'puntos' => '', 'productos' => [], 'paquetes' => []];
+$d = ['metodo_pago' => 'efectivo', 'propina' => '0', 'tarjeta_codigo' => '', 'tarjeta_monto' => '', 'puntos' => '', 'productos' => [], 'paquetes' => [],
+      'cobrar_multas' => true];
 if (es_post()) {
     verificar_csrf();
     $profId = (int) ($_POST['profesional_id'] ?? 0);
     $marcados = array_map('intval', (array) ($_POST['servicio'] ?? []));
     $precios = (array) ($_POST['precio'] ?? []);
     $d = array_merge($d, array_intersect_key($_POST, $d));
+    $d['cobrar_multas'] = !empty($_POST['cobrar_multas']);
     try {
         if (!in_array($profId, array_map('intval', array_column($profesionales, 'id')), true)) {
             throw new RuntimeException('Elige quién atendió.');
@@ -86,10 +90,12 @@ if (es_post()) {
             'paquetes' => array_filter((array) ($_POST['paquetes'] ?? [])),
             'tarjeta_codigo' => (string) ($_POST['tarjeta_codigo'] ?? ''), 'tarjeta_monto' => (string) ($_POST['tarjeta_monto'] ?? ''),
             'puntos' => (int) ($_POST['puntos'] ?? 0),
+            'cobrar_multas' => $multasPend && $d['cobrar_multas'],
         ]);
         $msg = 'Cobro registrado.';
         if ($r['ya_pagado'] > 0) $msg .= ' Ya estaba pagado ' . dinero($r['ya_pagado']) . '; se cobró hoy ' . dinero($r['a_cobrar'] + $r['propina']) . '.';
         if ($r['detalle']['tarjeta_saldo'] !== null) $msg .= ' A la tarjeta de regalo le quedan ' . dinero($r['detalle']['tarjeta_saldo']) . '.';
+        if ($r['multas'] > 0) $msg .= ' También se cobró la multa pendiente de ' . dinero($r['multas']) . '.';
         if ($r['puntos_ganados'] > 0) $msg .= " {$cliente['nombre']} ganó {$r['puntos_ganados']} puntos.";
         aviso($msg);
         redirigir('caja');
@@ -101,4 +107,4 @@ if (es_post()) {
     }
 }
 vista('cobrar', compact('cita', 'profesionales', 'servicios', 'seleccion', 'profElegido', 'error', 'preciosCita', 'completa', 'conInventario', 'conPaquetes', 'conPuntos',
-                        'cliente', 'clientes', 'paquetes', 'productos', 'puntos', 'anticipo', 'd'), 'Cobrar · TuSalón');
+                        'cliente', 'clientes', 'paquetes', 'productos', 'puntos', 'anticipo', 'd', 'multasPend'), 'Cobrar · TuSalón');

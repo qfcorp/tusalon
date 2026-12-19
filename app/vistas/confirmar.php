@@ -24,6 +24,9 @@ $waSalon = $salon['telefono'] ? WhatsApp::enlace($salon['telefono'], 'Hola, te e
         <li><span>Con</span><strong><?= e($cita['profesional']) ?></strong></li>
         <li><span>Servicio</span><strong><?= e(implode(' + ', array_column($cita['lista_servicios'], 'nombre'))) ?></strong></li>
         <li><span>Valor a cancelar</span><strong><?= dinero($valor) ?></strong></li>
+        <?php if ($cita['anticipo_estado'] === 'retenido'): ?>
+            <li><span>Anticipo</span><strong><?= dinero($cita['anticipo']) ?> (se quedó como multa)</strong></li>
+        <?php endif; ?>
         <?php if (in_array($cita['anticipo_estado'], ['pagado', 'usado'], true)): ?>
             <li><span>Anticipo pagado</span><strong>✅ <?= dinero($cita['anticipo']) ?> (pagas <?= dinero(max(0, $valor - (float) $cita['anticipo'])) ?> en el salón)</strong></li>
         <?php endif; ?>
@@ -41,11 +44,19 @@ $waSalon = $salon['telefono'] ? WhatsApp::enlace($salon['telefono'], 'Hola, te e
                 <?php if (!empty($conReservas)): ?><a class="boton boton-claro boton-ancho" href="/?r=reservar&amp;s=<?= e($slugUrl) ?>&amp;cambia=<?= e($token) ?>">Cambiar día u hora</a><?php endif; ?>
                 <form method="post"><?= campo_csrf() ?><input type="hidden" name="accion" value="cancelar">
                     <button class="boton boton-peligro boton-ancho" type="submit" data-confirmar="¿Seguro que quieres cancelar tu cita?">Cancelar mi cita</button></form>
-                <?php if ((int) $salon['horas_cancelacion'] > 0): ?>
+                <?php if ($politica): ?>
+                    <p class="suave" data-politica>🚫 <?= e($politica) ?></p>
+                <?php elseif ((int) $salon['horas_cancelacion'] > 0): ?>
                     <p class="suave">Puedes cancelar o cambiar hasta <?= (int) $salon['horas_cancelacion'] ?> <?= (int) $salon['horas_cancelacion'] === 1 ? 'hora' : 'horas' ?> antes.</p>
                 <?php endif; ?>
+            <?php elseif ($multaTarde !== null): /* Cobro por no venir: cancelar tarde aceptando la multa */ ?>
+                <p class="suave"><?= e($noCancelar) ?></p>
+                <p class="aviso" data-politica>🚫 <?= e($politica) ?></p>
+                <form method="post"><?= campo_csrf() ?><input type="hidden" name="accion" value="cancelar_con_multa">
+                    <button class="boton boton-peligro boton-ancho" type="submit" data-confirmar="Ya pasó el plazo para cancelar sin multa. ¿Cancelar igual? Se aplica la multa de <?= e(dinero($multaTarde)) ?>.">Cancelar con multa (<?= dinero($multaTarde) ?>)</button></form>
             <?php else: ?>
                 <p class="suave"><?= e($noCancelar) ?></p>
+                <?php if ($politica): ?><p class="suave" data-politica>🚫 <?= e($politica) ?></p><?php endif; ?>
             <?php endif; ?>
             <?php if ($waSalon): ?><a class="boton boton-wa boton-ancho" href="<?= e($waSalon) ?>">Escribir al salón</a><?php endif; ?>
         </div>

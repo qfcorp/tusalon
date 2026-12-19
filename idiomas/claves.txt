@@ -2130,3 +2130,176 @@ Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por Wh
 Achicar enlaces
 Achicar enlaces · TuSalón
 Convierte un enlace largo en uno corto, con su código QR, y achica automáticamente los enlaces de los mensajes de WhatsApp. Va en todos los planes; se puede apagar.
+Lista de espera
+Cobro por no venir
+Faltas y multas
+Anota a quien quiere un día sin hora libre. Si alguien cancela, el programa te muestra a quién avisar y le deja listo el WhatsApp con su enlace: el primero que confirma se queda con la hora.
+Tu política de cancelación: hasta cuántas horas antes se cancela sin multa y cuánto se cobra. Si no llega o cancela tarde, su anticipo se queda como multa o la deuda se le cobra en su próxima visita.
+⏳ Lista de espera
+Quién quiere un día sin hora libre. Cuando se libera una hora que le sirve, avísale con un toque: el primero que confirma se la queda.
+🧹 Limpiar la lista
+¿Borrar de la lista los días pasados y las que ya se cerraron?
+Esperando ({n})
+Nadie está esperando. Anota aquí a quien quiere un día lleno.
+Nadie está esperando. Anota aquí a quien quiere un día lleno, o comparte el enlace para que se anoten solos.
+Esperando
+Avisado
+Tomó el turno
+Se borró
+Quitado
+· se anotó en línea
+Sin servicio
+con cualquiera
+a cualquier hora
+📲 Le ofreciste las
+Si confirma, la cita aparece sola en la agenda.
+Enlace para tomar el turno:
+Horas libres que le sirven:
+Avisar: {s} con {s}
+Todavía no hay una hora libre que le sirva. Cuando alguien cancele, aparece aquí.
+Quitar de la lista
+¿Quitar a {s} de la lista?
+Anotar en la lista
+Otro (escribe su nombre y celular)
+Día que quiere
+Con cualquiera
+Anotar en la lista de espera
+Tus clientes también se pueden anotar solos desde tu página de reservas o con este enlace:
+Con «Reservas en línea» encendido, tus clientes también se pueden anotar solos.
+Ya cerradas
+Día pasado
+Listo: {s} quedó en la lista de espera del {n}.
+Toca «Enviar por WhatsApp» para mandarle el mensaje.
+No tiene celular: pásale el enlace.
+También le llegó por Telegram.
+Quitado de la lista.
+No había nada que limpiar.
+Lista limpia: se borraron {n} de días pasados o ya cerradas.
+Esa persona ya no está en la lista.
+Esa hora ya no está libre. Elige otra.
+Ese día ya pasó.
+Elige un día de los próximos 60 días.
+Revisa las horas de la franja.
+La hora «hasta» debe ser después de «desde».
+Ese peluquero no hace ese servicio. Elige otro o «Con cualquiera».
+Ese peluquero no existe en este salón.
+Ya estás en la lista de espera varias veces. Escribe al salón por WhatsApp.
+⏳ {s} se anotó en la lista de espera para el {n}.
+⏳ {n} persona de la lista de espera puede tomar esta hora
+⏳ {n} personas de la lista de espera pueden tomar esta hora
+Avisar a {s} · {n}
+No encontramos este enlace
+¿No encontraste hora? Anótate
+Si alguien cancela, te avisamos por WhatsApp con un enlace para tomar la hora. Se la queda el primero que confirma.
+¿Qué día quieres?
+¿A qué hora te sirve?
+Te escribiremos por WhatsApp si se libera una hora.
+Anotarme en la lista de espera
+Volver a reservar
+¡Se liberó una hora para ti!
+Se la queda el primero que confirma.
+✅ Tomar el turno
+Ya tomaste tu turno
+Ver mi cita
+{s}, estás en la lista de espera
+Si se libera una hora que te sirve, el salón te avisa por WhatsApp con este mismo enlace. Guárdalo.
+Ya no la necesito: salir de la lista
+¿Salir de la lista de espera?
+Ya no estás en la lista de espera
+Si todavía quieres una cita, reserva otra hora o escribe al salón.
+Ver horas libres
+¡Listo! Quedaste en la lista de espera.
+¡Listo! La hora es tuya. Te esperamos.
+Saliste de la lista de espera.
+Ya no estás en la lista de espera.
+Ya tomaste este turno.
+Este enlace no es válido.
+Todavía no hay una hora para ti. Te avisaremos.
+Esa hora ya pasó. Sigues en la lista de espera.
+Esa hora ya la tomó otra persona. Sigues en la lista de espera: te avisaremos si se libera otra.
+Para anotarte, acepta la política de privacidad.
+Ya te anotaste varias veces. Si necesitas algo más, escribe al salón por WhatsApp.
+No se pudo anotar.
+⏳ ¿No hay una hora que te sirva?
+Anótate en la lista de espera
+y te avisamos si alguien cancela.
+🚫 Faltas y multas
+Tu política de cancelación y lo que cobraste a quienes no vinieron o cancelaron tarde.
+Mes anterior
+Mes siguiente
+Multas puestas
+Cobradas
+· con el anticipo que ya pagaron
+· cobradas en caja
+Por cobrar
+Perdonadas
+No hay multas en este mes.
+No vino
+Canceló tarde
+Cobrada
+Perdonada
+Perdonar
+¿Perdonar esta multa?
+Tu política
+Se puede cancelar sin multa hasta
+Hasta la hora de la cita
+Es el mismo plazo del enlace de la cita (Horario y reservas en línea).
+La multa es
+Un valor fijo ($)
+Un % del valor de la cita
+(0 = sin multa)
+Cancelar tarde también tiene multa
+El cliente puede cancelar desde su enlace después del plazo, aceptando la multa (así la hora se libera para la lista de espera).
+Algo más para tus clientes
+Ej.: Si tienes una emergencia, escríbenos.
+Guardar política
+Así la ven tus clientes
+Sin multa: tus clientes no ven ninguna política. Pon un valor mayor a 0 para empezar.
+Cómo funciona
+Si el cliente no llega, marca la cita como
+; si avisó tarde, usa
+Si pagó un anticipo, el anticipo se queda como multa (ya está en tu caja).
+Si no hubo anticipo, la multa queda en su ficha y te avisamos al cobrarle su próxima visita.
+Si te equivocaste, vuelve a abrir la cita: la multa se anula. También puedes perdonarla.
+Política guardada.
+Con multa de 0 no se cobra nada.
+Multa perdonada.
+Elige si la multa es un valor fijo o un porcentaje.
+La multa no puede ser negativa.
+El porcentaje de la multa debe estar entre 0 % y 100 %.
+La multa fija debe estar entre $0 y $500.
+Las horas para cancelar sin multa deben estar entre 0 y 72.
+Esa multa ya no está por cobrar.
+Solo el dueño puede perdonar una multa.
+Para cobrar por cancelar tarde, configura tu multa en Faltas y multas.
+Multa de ${n}: por cobrar en su próxima visita.
+Multa de ${n}: cobrada.
+Multa de ${n}: perdonada.
+Multa de ${n}: se quedó el anticipo de ${n}.
+Multa de ${n}: se quedó el anticipo de ${n} y quedan ${n} por cobrar en su próxima visita.
+🚫 Multa de ${n}: por cobrar en su próxima visita.
+Marcada como no asistió. Multa de ${n}: por cobrar en su próxima visita.
+Cita cancelada por aviso tarde. Multa de ${n}: por cobrar en su próxima visita.
+Canceló tarde (multa ${n})
+Ver su ficha
+Cobrar también la multa (${n})
+Se suma a lo de hoy y entra a la caja del local con el mismo método de pago.
+🚫 {s} tiene una multa pendiente: ${n}
+🚫 {s} tiene {n} multas pendientes: ${n}
+También se cobró la multa pendiente de ${n}.
+🚫 Multas
+🚫 Multas: debe ${n}
+Cobrar la multa ahora
+O se cobra sola en su próxima visita (te avisamos al cobrar).
+Multa cobrada: ${n}. Entró a la caja de hoy.
+No tenía multas por cobrar.
+Cancelar con multa (${n})
+Tu cita quedó cancelada. Gracias por avisar. Según la política del salón, se aplica la multa por cancelar tarde.
+(se quedó como multa)
+Anticipo retenido como multa
+🚫 Puedes cancelar sin multa hasta {n} horas antes de tu cita. Si no llegas o cancelas después, se cobra ${n}.
+🚫 Puedes cancelar sin multa hasta {n} horas antes de tu cita. Si no llegas o cancelas después, se cobra ${n}. Si pagaste un anticipo, se queda como multa.
+🚫 Puedes cancelar sin multa hasta {n} horas antes de tu cita. Si no llegas o cancelas después, se cobra ${n}. Si pagaste un anticipo, se queda como multa. {s}
+Puedes cancelar sin multa hasta {n} horas antes de tu cita. Si no llegas o cancelas después, se cobra ${n}. Si pagaste un anticipo, se queda como multa.
+Hola {s}, se liberó una hora en {s}:
+Si la quieres, tómala aquí; se la queda el primero que confirma:

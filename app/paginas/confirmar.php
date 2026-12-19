@@ -33,6 +33,10 @@ if (es_post()) {
         } elseif ($accion === 'cancelar') {
             $agenda->cancelarPorCliente((int) $cita['id']);
             $_SESSION['aviso_cliente'] = 'Tu cita quedó cancelada. Gracias por avisar.';
+        } elseif ($accion === 'cancelar_con_multa') {
+            // Cobro por no venir: fuera del plazo, el cliente puede cancelar aceptando la multa (la hora se libera)
+            $agenda->cancelarPorCliente((int) $cita['id'], null, true);
+            $_SESSION['aviso_cliente'] = 'Tu cita quedó cancelada. Gracias por avisar. Según la política del salón, se aplica la multa por cancelar tarde.';
         } elseif ($accion === 'comprobante' && $conAnticipos) {
             (new TuSalon\Anticipos(db()))->subirComprobante((int) $cita['id'], $_FILES['comprobante'] ?? [],
                 (string) ($_POST['metodo'] ?? 'transferencia'), (string) ($_POST['referencia'] ?? ''));
@@ -70,5 +74,10 @@ if ($conAnticipos && in_array($cita['anticipo_estado'], ['pendiente', 'rechazado
     }
 }
 $calificacion = $calif->deCita((int) $cita['id']);
-vista_publica('confirmar', compact('cita', 'salon', 'aviso', 'avisoError', 'google', 'noCancelar', 'calificacion', 'token', 'anticipoConf', 'payphone', 'conReservas'),
+// Cobro por no venir: la política del salón y, fuera del plazo, cancelar aceptando la multa
+$multasObj = new TuSalon\Multas(db());
+$politica = $multasObj->textoPolitica((int) $cita['salon_id']);
+$multaTarde = $noCancelar !== null ? $multasObj->multaPorCancelarTarde($cita) : null;
+vista_publica('confirmar', compact('cita', 'salon', 'aviso', 'avisoError', 'google', 'noCancelar', 'calificacion', 'token', 'anticipoConf', 'payphone', 'conReservas',
+                                   'politica', 'multaTarde'),
               'Tu cita · ' . $salon['nombre']);

@@ -34,10 +34,11 @@ if ($u) {
             ['solicitudes', '🔔', 'Solicitudes', $globo],
             ['caja', '💵', 'Caja'],
         ];
-        $grupos['Clientes'] = [
+        $grupos['Clientes'] = array_values(array_filter([
             ['clientes', '👥', 'Clientes'],
             ['avisos_clientes', '📣', 'Avisos a clientes'],
-        ];
+            modulo('lista_espera') ? ['lista_espera', '⏳', 'Lista de espera'] : null,
+        ]));
         $grupos['Ayuda'] = array_values(array_filter([
             modulo('asistente_ia') ? ['asistente', '✨', 'Asistente IA'] : null,
             modulo('acortador') ? ['acortador', '🔗', 'Achicar enlaces'] : null,
@@ -53,6 +54,7 @@ if ($u) {
         $grupos['Clientes y ventas'] = array_values(array_filter([
             ['clientes', '👥', 'Clientes'],
             ['avisos_clientes', '📣', 'Avisos a clientes'],
+            modulo('lista_espera') ? ['lista_espera', '⏳', 'Lista de espera'] : null,
             modulo('inventario') ? ['inventario', '📦', 'Inventario'] : null,
             modulo('paquetes_regalo') ? ['paquetes', '🎁', 'Paquetes'] : null,
             modulo('paquetes_regalo') ? ['tarjetas', '🎟️', 'Tarjetas de regalo'] : null,
@@ -66,6 +68,7 @@ if ($u) {
         ]));
         $grupos['Dinero'] = array_values(array_filter([
             modulo('reportes') ? ['reporte', '📈', 'Reporte del mes'] : null,
+            modulo('cobro_no_show') ? ['multas', '🚫', 'Faltas y multas'] : null,
             modulo('gastos_sri') ? ['gastos', '🧾', 'Gastos y facturas'] : null,
             modulo('facturacion') || !en_app_ios() ? ['tufactura', '🧾', 'Factura electrónica'] : null,   // iPhone: solo si ya la tiene
         ]));

@@ -380,6 +380,7 @@ final class Papelera
         'foto' => ['id', 'SELECT salon_id FROM fotos WHERE id = ?::bigint'],
         'confirmar' => ['t', 'SELECT salon_id FROM citas WHERE token = ?'],
         'payphone' => ['clientTransactionId', 'SELECT salon_id FROM citas WHERE id = ?::bigint'],
+        'espera' => ['s|t', 'SELECT id FROM salones WHERE slug = ?|SELECT salon_id FROM lista_espera WHERE token = ?'],
     ];
 
     public function salonDeRuta(string $ruta, array $get): ?int

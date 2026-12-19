@@ -74,6 +74,27 @@
                     <button class="tk-boton secundario chico boton boton-claro boton-chico" type="submit">Perdonar faltas</button></form>
             </div>
         <?php endif; ?>
+        <?php if (!empty($multasCliente)): $pend = array_filter($multasCliente, fn($m) => $m['estado'] === 'pendiente' && (float) $m['pendiente'] > 0); /* Cobro por no venir */ ?>
+            <div class="aviso <?= $pend ? 'aviso-error' : '' ?>" style="margin-bottom:14px" data-multas-cliente>
+                <strong>🚫 Multas<?= $pend ? ': debe ' . dinero(array_sum(array_map(fn($m) => (float) $m['pendiente'], $pend))) : '' ?></strong>
+                <ul class="lista" style="margin:6px 0">
+                    <?php foreach ($multasCliente as $m): if ($m['estado'] === 'anulada') continue; ?>
+                        <li><span><?= e(TuSalon\Multas::MOTIVOS[$m['motivo']]) ?> · <?= (new DateTimeImmutable($m['inicio']))->format('d/m/Y') ?><br><small><?= e(texto_multa($m)) ?></small></span>
+                            <span><span class="etq etq-<?= $m['estado'] === 'cobrada' ? 'confirmada' : ($m['estado'] === 'pendiente' ? 'pendiente' : 'cancelada') ?>"><?= e(TuSalon\Multas::ESTADOS[$m['estado']]) ?></span>
+                            <?php if ($m['estado'] === 'pendiente' && es_dueno_o_admin($u)): ?>
+                                <form method="post" style="margin-top:4px"><?= campo_csrf() ?><input type="hidden" name="accion" value="multa_perdonar"><input type="hidden" name="multa" value="<?= (int) $m['id'] ?>">
+                                    <button class="tk-boton secundario chico boton boton-claro boton-chico" type="submit" data-confirmar="¿Perdonar esta multa?">Perdonar</button></form>
+                            <?php endif; ?></span></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php if ($pend): ?>
+                    <form method="post" class="tk-acciones acciones"><?= campo_csrf() ?><input type="hidden" name="accion" value="multa_cobrar">
+                        <select name="metodo" aria-label="Cómo pagó la multa" style="width:auto"><?php foreach (metodos_pago() as $k => $v): ?><option value="<?= $k ?>"><?= $v ?></option><?php endforeach; ?></select>
+                        <button class="tk-boton chico boton boton-chico" type="submit">Cobrar la multa ahora</button></form>
+                    <small>O se cobra sola en su próxima visita (te avisamos al cobrar).</small>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
         <h2>Visitas</h2>
         <?php if (!$historial): ?>
             <p class="suave">Todavía no tiene citas.</p>

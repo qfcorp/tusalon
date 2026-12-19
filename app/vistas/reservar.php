@@ -35,7 +35,7 @@ $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oc
             <li><span>Servicio</span><strong><?= e(implode(' + ', array_column($confirmada['lista_servicios'], 'nombre'))) ?></strong></li>
             <li><span>Valor</span><strong><?= dinero(array_sum(array_column($confirmada['lista_servicios'], 'precio'))) ?></strong></li>
         </ul>
-        <p class="suave">Si no puedes venir, avisa al salón con tiempo.</p>
+        <p class="suave"><?= !empty($politica) ? '🚫 ' . e($politica) : 'Si no puedes venir, avisa al salón con tiempo.' ?></p>
         <div class="acciones">
             <?php if ($waSalon): ?><a class="boton boton-wa" href="<?= e($waSalon) ?>">Escribir al salón</a><?php endif; ?>
             <a class="boton boton-claro" href="/?r=reservar&amp;s=<?= e(rawurlencode($salon['slug'])) ?>">Reservar otra cita</a>
@@ -106,6 +106,9 @@ $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oc
         <p class="suave" id="horas-estado" aria-live="polite">Elige peluquero, servicio y día para ver las horas libres.</p>
         <div class="horas-libres" id="horas" data-elegida="<?= e($d['hora']) ?>"></div>
         <noscript><p>Activa JavaScript en tu navegador para ver las horas libres.</p></noscript>
+        <?php if (!empty($conEspera)): ?>
+            <p class="suave" style="margin-top:10px" data-enlace-espera>⏳ ¿No hay una hora que te sirva? <a href="/?r=espera&amp;s=<?= e(rawurlencode($salon['slug'])) ?>" id="enlace-espera">Anótate en la lista de espera</a> y te avisamos si alguien cancela.</p>
+        <?php endif; ?>
     </fieldset>
 
     <fieldset class="bloque paso">
@@ -156,6 +159,7 @@ $meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oc
         <?= TukanLegal::casillaCliente(url('privacidad'), !empty($_POST['acepta_privacidad'])) ?>
         <?php endif; ?>
         <div class="trampa" aria-hidden="true"><label for="sitio_web">No llenar</label><input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+        <?php if (!empty($politica)): ?><p class="aviso" data-politica>🚫 <?= e($politica) ?></p><?php endif; ?>
         <button class="boton boton-ancho" type="submit" id="btn-reservar">Reservar cita</button>
     </fieldset>
 </form>

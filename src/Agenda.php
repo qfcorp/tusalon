@@ -333,16 +333,40 @@ final class Agenda
         return null;
     }
 
-    public function cancelarPorCliente(int $citaId, ?\DateTimeImmutable $ahora = null): void
+    /**
+     * El cliente cancela desde su enlace. Fuera del plazo solo puede si el salón cobra multa por cancelar tarde (módulo
+     * «Cobro por no venir») y él la acepta ($aceptaMulta): la cita se cancela y le queda la multa.
+     */
+    public function cancelarPorCliente(int $citaId, ?\DateTimeImmutable $ahora = null, bool $aceptaMulta = false): void
     {
         $st = $this->db->prepare('SELECT salon_id FROM citas WHERE id = ?');
         $st->execute([$citaId]);
         $cita = $this->cita((int) $st->fetchColumn(), $citaId);
         if (!$cita) throw new RuntimeException('No se encontró la cita.');
-        if ($motivo = $this->motivoNoCancelar($cita, $ahora)) throw new RuntimeException($motivo);
+        $tarde = false;
+        if ($motivo = $this->motivoNoCancelar($cita, $ahora)) {
+            $multas = new Multas($this->db);
+            if (!$aceptaMulta || $multas->multaPorCancelarTarde($cita, $ahora) === null) throw new RuntimeException($motivo);
+            $tarde = true;
+        }
+        $sid = (int) $cita['salon_id'];
         $this->db->prepare("UPDATE citas SET estado = 'cancelada', cancelada_por = 'cliente', expira_en = NULL WHERE id = ?")->execute([$citaId]);
-        (new Notificaciones($this->db))->avisoSimple((int) $cita['salon_id'], (int) $cita['profesional_id'], $citaId,
-            self::nombreParaAvisos($cita) . " canceló su cita del " . (new \DateTimeImmutable($cita['inicio']))->format('d/m H:i') . " con {$cita['profesional']}. La hora quedó libre.");
+        if ($tarde) (new Multas($this->db))->registrar($sid, $citaId, 'cancelo_tarde');
+        (new Notificaciones($this->db))->avisoSimple($sid, (int) $cita['profesional_id'], $citaId,
+            self::nombreParaAvisos($cita) . ($tarde ? ' canceló tarde (con multa) su cita del ' : ' canceló su cita del ') . (new \DateTimeImmutable($cita['inicio']))->format('d/m H:i')
+            . " con {$cita['profesional']}. La hora quedó libre." . ListaEspera::textoParaAviso($this->db, $sid, $citaId));
+    }
+
+    /** El salón anota que el cliente avisó tarde (fuera del plazo de la política): la cita se cancela «por el cliente» y le queda la multa. */
+    public function cancelarTarde(int $salonId, int $citaId): ?array
+    {
+        $multas = new Multas($this->db);
+        if (!$multas->activa($salonId)) throw new RuntimeException('Para cobrar por cancelar tarde, configura tu multa en Faltas y multas.');
+        $st = $this->db->prepare("UPDATE citas SET estado = 'cancelada', cancelada_por = 'cliente', expira_en = NULL
+                                   WHERE id = ? AND salon_id = ? AND estado IN ('pendiente','reservada','confirmada')");
+        $st->execute([$citaId, $salonId]);
+        if ($st->rowCount() !== 1) throw new RuntimeException('Esta cita ya no está activa.');
+        return $multas->registrar($salonId, $citaId, 'cancelo_tarde');
     }
 
     public function confirmarPorCliente(int $citaId): void
@@ -637,11 +661,20 @@ final class Agenda
         if (!in_array($estado, self::ESTADOS, true)) {
             throw new RuntimeException('Estado no válido.');
         }
+        $st = $this->db->prepare('SELECT estado FROM citas WHERE id = ? AND salon_id = ?');
+        $st->execute([$citaId, $salonId]);
+        $antes = $st->fetchColumn();
         $st = $this->db->prepare("UPDATE citas SET estado = ?, cancelada_por = CASE WHEN ? = 'cancelada' THEN 'salon' ELSE NULL END
                                    WHERE id = ? AND salon_id = ?");
         $st->execute([$estado, $estado, $citaId, $salonId]);
         if ($st->rowCount() !== 1) {
             throw new RuntimeException('No se encontró la cita.');
+        }
+        // Cobro por no venir: «No asistió» deja la multa; volver a abrir la cita la anula
+        if ($estado === 'no_asistio' && $antes !== 'no_asistio') {
+            (new Multas($this->db))->registrar($salonId, $citaId, 'no_vino');
+        } elseif (in_array($estado, ['reservada', 'confirmada', 'atendida'], true) && in_array($antes, ['no_asistio', 'cancelada'], true)) {
+            (new Multas($this->db))->anularDeCita($salonId, $citaId);
         }
     }
 

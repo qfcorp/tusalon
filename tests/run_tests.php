@@ -16,6 +16,8 @@ require __DIR__ . '/../src/Profesionales.php';
 require __DIR__ . '/../src/Liquidacion.php';
 require __DIR__ . '/../src/FacturasRecibidas.php';
 require __DIR__ . '/../src/Agenda.php';
+require __DIR__ . '/../src/Multas.php';        // Cobro por no venir (19 dic 2026): Agenda lo usa al marcar «No asistió»
+require __DIR__ . '/../src/ListaEspera.php';   // Lista de espera (19 dic 2026): Agenda la menciona al avisar una cancelación
 require __DIR__ . '/../src/Notificaciones.php';
 require __DIR__ . '/../src/WhatsApp.php';
 require __DIR__ . '/../src/Telegram.php';

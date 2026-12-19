@@ -85,6 +85,11 @@ final class Modulos
             'Guarda la fórmula de cada tinte (marca, tono, oxidante, tiempo) con fotos de antes y después, para repetirla igual la próxima vez.', 5.0, 1.0, []],
         'recuperar_clientes' => ['🔁', 'Clientes por recuperar', 'clientes',
             'Lista de los clientes que hace semanas no vienen, con el mensaje de WhatsApp listo para invitarlos a volver.', 5.0, 1.0, []],
+        // Lista de espera y Cobro por no venir (19 dic 2026): módulos normales de $5, entran entre los «a elegir» de Básica y en Completa ('*').
+        'lista_espera' => ['⏳', 'Lista de espera', 'clientes',
+            'Anota a quien quiere un día sin hora libre. Si alguien cancela, el programa te muestra a quién avisar y le deja listo el WhatsApp con su enlace: el primero que confirma se queda con la hora.', 5.0, 1.0, []],
+        'cobro_no_show' => ['🚫', 'Cobro por no venir', 'clientes',
+            'Tu política de cancelación: hasta cuántas horas antes se cancela sin multa y cuánto se cobra. Si no llega o cancela tarde, su anticipo se queda como multa o la deuda se le cobra en su próxima visita.', 5.0, 1.0, []],
         'equipo_ilimitado' => ['👥', 'Personas ilimitadas', 'equipo',
             'Agrega todos los peluqueros que necesites. Sin este módulo, hasta 3 personas (contando al dueño).', 5.0, 2.0, []],
         'portal_peluquero' => ['📱', 'Portal y app del peluquero', 'equipo',
@@ -138,7 +143,7 @@ final class Modulos
         'paquetes' => 'paquetes_regalo', 'tarjetas' => 'paquetes_regalo', 'puntos' => 'puntos', 'ficha' => 'ficha_tecnica',
         'ficha_foto' => 'ficha_tecnica', 'comprobante' => 'anticipos', 'gastos' => 'gastos_sri', 'recepcion' => 'recepcion',
         'mis_clientes' => 'clientes_privados', 'administradores' => '', 'ayuda' => '', 'asistente' => 'asistente_ia',
-        'acortador' => 'acortador',
+        'acortador' => 'acortador', 'lista_espera' => 'lista_espera', 'espera' => 'lista_espera', 'multas' => 'cobro_no_show',
         // panel de Tukán (no es de un salón)
         'admin' => '', 'admin_salones' => '', 'admin_salon' => '', 'admin_nuevo' => '', 'admin_planes' => '', 'admin_ver' => '',
         'admin_volver' => '', 'admin_salir' => '', 'admin_faq' => '', 'admin_demo_correo' => '',
